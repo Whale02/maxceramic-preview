@@ -1,0 +1,7 @@
+/* factory-first opening chapter. No new visible hero controls. */
+body.cinematic-home .base-hero-slide{transition:opacity 1.65s cubic-bezier(.44,0,.22,1)!important}
+body.cinematic-home .base-hero-slide img{filter:saturate(.89) contrast(1.045)!important;object-position:center center!important}
+body.cinematic-home .hero .base-hero-media:after{background:linear-gradient(90deg,rgba(3,7,7,.78) 0%,rgba(4,8,9,.43) 41%,rgba(4,7,8,.12) 77%),linear-gradient(0deg,rgba(5,8,9,.60) 0%,transparent 58%)!important}
+body.cinematic-home .base-hero-slide:first-child img{object-position:center 50%!important}
+@media(max-width:700px){body.cinematic-home .base-hero-slide img{object-position:52% center!important}}
+@media(prefers-reduced-motion:reduce){body.cinematic-home .base-hero-slide img{transform:none!important;transition:none!important}}
