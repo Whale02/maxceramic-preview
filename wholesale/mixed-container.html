@@ -17,47 +17,23 @@
 <script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion');</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Container quote for WCs, basins and sets | MaxCeramic","url":"https://www.maxceramic.com/wholesale/mixed-container","description":"Get a container price for WCs, wash basins and sets from our Chaozhou factory. We reply with a pro forma: price per model, carton sizes and loading."}</script>
 <style>
-.tool{padding-top:48px}
-.tool-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:72px;align-items:start}
-.tool section+section{margin-top:64px}
-.tool h2{font-size:24px;margin:0 0 10px}
-.tool p{color:var(--ink2)}
-.tool .tool-note,.tool .help{font-size:15px;color:var(--ink2);margin:16px 0 0}
-.tool .fields{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
-.tool .field{display:flex;flex-direction:column;gap:6px;min-width:0}
-.tool .field.full{grid-column:1/-1}
-.tool label{font-size:15px;color:var(--ink2)}
-.tool input,.tool select,.tool textarea{width:100%;min-height:50px;padding:12px;border:1px solid #b9b9b4;border-radius:0;background:#fff;color:var(--ink);font:400 16px/1.4 var(--f);-webkit-appearance:none;appearance:none}
-.tool select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235e5e5e' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 14px center;padding-right:40px}
-.tool textarea{min-height:120px;resize:vertical}
-.tool input[type=number]{-moz-appearance:textfield}
-.tool input[type=number]::-webkit-inner-spin-button,.tool input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
-.tool input:focus,.tool select:focus,.tool textarea:focus{outline:2px solid var(--green);outline-offset:-1px;border-color:var(--green)}
-.tool input::placeholder,.tool textarea::placeholder{color:#767672}
-.tool-actions{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:24px}
-.tool-text{background:none;border:0;padding:0;min-height:44px;display:inline-flex;align-items:center;color:var(--green);font:500 17px/1.2 var(--f);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;cursor:pointer}
-.tool-text:hover{color:var(--green-deep);text-decoration-thickness:2px}
-.tool-links{display:flex;flex-wrap:wrap;gap:12px 28px}
-.tool-result{position:sticky;top:calc(var(--head) + 76px);border-top:1px solid var(--ink);padding-top:20px}
-.tool .status{font-size:15px;min-height:1.6em;margin:12px 0 0}
-@media(max-width:1000px){.tool-grid{grid-template-columns:1fr;gap:56px}.tool-result{position:static}}
-@media(max-width:640px){.tool .fields{grid-template-columns:1fr}.tool section+section{margin-top:48px}}
-@media print{.tool-actions{display:none!important}.tool-result{position:static}}
-.tool .lines{border-top:1px solid var(--ink);margin-top:16px}
-.tool .line{display:grid;grid-template-columns:minmax(0,1fr) 130px 50px;gap:12px;align-items:end;padding:16px 0;border-bottom:1px solid var(--line)}
-.tool .line .remove{min-height:50px;border:1px solid #b9b9b4;background:#fff;color:var(--ink2);font-size:22px;line-height:1;cursor:pointer}
-.tool .line .remove:hover{border-color:var(--ink);color:var(--ink)}
-.tool .mc-line-spec{grid-column:1/-1}
-.tool .mc-model-suggestions{margin:0;color:var(--ink2)}
-.tool .mc-model-suggestions a{color:var(--green);font-weight:500;text-underline-offset:3px}
-.tool .output{display:none;width:100%;min-height:180px;margin-top:12px}
-.tool .side .card p{font-size:17px;color:var(--ink);margin:0 0 4px}
-.tool .side .card p.tool-note{font-size:15px;color:var(--ink2);margin-top:16px}
-.tool .side strong{font-size:24px;font-weight:600}
-.tool .side-more{margin-top:24px}
-#plannerImportStatus:empty{margin:0}
-@media(max-width:640px){.tool .line{grid-template-columns:minmax(0,1fr) 96px 50px}}
-@media print{.tool .remove,.tool .output{display:none!important}}
+.q{padding-top:40px;padding-bottom:96px}
+.q form{max-width:760px}
+.q h2{font-size:22px;margin:0 0 14px}
+.q-lines{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.q-line{display:grid;grid-template-columns:minmax(0,1fr) 140px 44px;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.q input{width:100%;min-height:48px;padding:10px 12px;border:1px solid #b9b9b4;background:#fff;font:400 17px/1.3 var(--f);color:var(--ink)}
+.q input:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.q-x{width:44px;height:44px;border:0;background:none;font:400 24px/1 var(--f);color:var(--ink2);cursor:pointer}
+.q-x:hover{color:var(--red,#c62d1f)}
+.q-more{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin:16px 0 0}
+.q-more button{border:0;background:none;padding:0;font:500 16px var(--f);color:var(--green);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.q-more a{font-size:16px}
+.q-port{margin-top:40px;max-width:360px}
+.q-port label{display:block;font-size:16px;font-weight:600;margin-bottom:8px}
+.q-send{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+.q-msg{margin:14px 0 0;color:var(--red,#c62d1f);min-height:1.5em}
+@media (max-width:640px){.q-line{grid-template-columns:minmax(0,1fr) 96px 40px;gap:8px}.q-send .btn{width:100%;justify-content:center}}
 </style>
 </head>
 <body class="sub">
@@ -103,42 +79,20 @@
 </header>
 <main id="main" class="pg">
 <nav class="crumbs wrap" aria-label="Breadcrumb"><a href="../">Home</a><span aria-hidden="true">/</span><span aria-current="page">Container quote</span></nav>
-<header class="pg-head wrap tool-hero"><h1>Get a price for your container</h1><p class="pg-lead">Add your models and your port. We reply with the price of each model.</p></header>
-<div class="tool wrap"><div class="tool-grid"><div>
-<p class="tool-note" id="plannerImportStatus" role="status" aria-live="polite"></p>
-<form id="quote-form">
-<section class="section" aria-labelledby="sku-heading"><h2 id="sku-heading">Your models</h2>
-<p class="mc-model-suggestions" aria-label="Best sellers"><span>Add a best seller:</span> <a href="?model=T-168" data-quick-model="T-168">T-168</a>, <a href="?model=T-410" data-quick-model="T-410">T-410</a>, <a href="?model=T-1688" data-quick-model="T-1688">T-1688</a>, <a href="?model=P115" data-quick-model="P115">P115</a></p>
-<div class="lines" id="product-lines"></div>
-<div class="tool-actions"><button class="btn btn-line" id="add-product" type="button">Add a model</button><button class="tool-text" id="clear-products" type="button">Clear the list</button></div>
-<p class="tool-note tool-links"><a class="link" href="../products/">See all models</a><a class="link" href="../products/compare">Compare models</a></p>
+<header class="pg-head wrap"><h1 data-t="h1">Get a price for your container</h1><p class="pg-lead" data-t="lead">Add your models and your port. We reply with the price of each model.</p></header>
+<section class="wrap q" aria-label="Your quote">
+  <form id="quote-form" novalidate>
+    <h2 data-t="models">Your models</h2>
+    <ul class="q-lines" id="lines"></ul>
+    <div class="q-more"><button type="button" id="add-product" data-t="add">+ Add a model</button><a class="link" href="../products/" data-t="all">See all models</a></div>
+    <div class="q-port"><label for="port" data-t="port">Your port</label><input id="port" name="port" maxlength="120" autocomplete="address-level2" placeholder="Lagos"></div>
+    <div class="q-send">
+      <button class="btn" type="button" id="wa-quote"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span data-t="wa">Send on WhatsApp</span></button>
+      <button class="btn btn-line" type="button" id="mail-quote" data-t="mail">Send by email</button>
+    </div>
+    <p class="q-msg" id="quote-msg" role="status" aria-live="polite"></p>
+  </form>
 </section>
-<section class="section" aria-labelledby="shipment-heading"><h2 id="shipment-heading">Your port and container</h2>
-<div class="fields">
-<div class="field"><label for="destination">Country *</label><input required maxlength="100" id="destination" name="destination" autocomplete="country-name" placeholder="Nigeria"></div>
-<div class="field"><label for="port">Port or city</label><input maxlength="120" id="port" name="port" placeholder="Apapa, Lagos"></div>
-<div class="field"><label for="container">Container</label><select id="container" name="container"><option value="Not sure yet">Not sure yet</option><option value="20GP">20GP</option><option value="40HQ">40HQ</option><option value="Less than a container">Less than a container</option><option value="Multiple containers">More than one container</option></select></div>
-<div class="field"><label for="buyers">Buyers in the container</label><select id="buyers" name="buyers"><option value="One importer / consignee">One importer</option><option value="Consolidated orders for multiple buyers (review needed)">Several buyers</option></select></div>
-<div class="field"><label for="terms">Price basis</label><select id="terms" name="terms"><option value="Please advise">FOB or CIF, either</option><option value="FOB China port">FOB China</option><option value="CIF destination port">CIF your port</option></select></div>
-<div class="field"><label for="timing">When you plan to order</label><input maxlength="100" id="timing" name="timing" placeholder="March 2027"></div>
-<div class="field full"><label for="notes">Anything else</label><textarea maxlength="2500" id="notes" name="notes" placeholder="S-trap or P-trap, colours, your logo on the carton, spare parts"></textarea></div>
-</div>
-<p class="help">Each buyer gets their own invoice and bill of lading.</p>
-<p class="tool-note quote-help-strip"><a class="link" href="load-planner">Plan the cartons for each buyer in the load planner</a></p>
-</section>
-<section class="section" aria-labelledby="contact-heading"><h2 id="contact-heading">Your details</h2>
-<div class="fields">
-<div class="field"><label for="company">Company *</label><input required maxlength="150" id="company" name="company" autocomplete="organization" placeholder="Your company name"></div>
-<div class="field"><label for="email">Email *</label><input required type="email" maxlength="200" id="email" name="email" autocomplete="email" placeholder="you@company.com"></div>
-<div class="field full"><label for="phone">WhatsApp number</label><input maxlength="80" id="phone" name="phone" autocomplete="tel" placeholder="+234"></div>
-</div>
-<div class="tool-actions"><button class="btn" type="submit">Send by email</button><button class="btn btn-line" type="button" id="wa-quote">Send on WhatsApp</button><button class="tool-text" type="button" id="copy-quote">Copy the list</button><button class="tool-text" type="button" id="download-quote">Download quote CSV</button></div>
-<p class="status" role="status" id="quote-status" aria-live="polite"></p>
-<textarea class="output" id="quote-output" aria-label="Your list as text" readonly></textarea>
-</section></form></div>
-<aside class="side tool-result" aria-label="Your list"><div class="card"><h2>Your list</h2><p><strong id="summary-models">0</strong> models</p><p><strong id="summary-units">0</strong> pieces</p></div>
-<p class="side-more"><a class="link" href="importer-order-guide">How an order runs, step by step</a></p></aside>
-</div></div>
 <section class="strip" id="contact" aria-labelledby="contact-h">
   <div class="wrap strip-in">
     <div><h2 id="contact-h">Contact our sales team</h2><p>Every number is on WhatsApp. In Chaozhou it is now <span class="clock" data-clock>…</span> (GMT+8).</p><p><a class="strip-link" href="../#verify">How to check us before you pay</a></p></div>
@@ -195,301 +149,94 @@
 <script>
 (function () {
   "use strict";
-  var lines = document.getElementById("product-lines");
-  var form = document.getElementById("quote-form");
-  var output = document.getElementById("quote-output");
-  var status = document.getElementById("quote-status");
-  var FR = new URLSearchParams(window.location.search).get("lang") === "fr";
-  function loadSelected() {
-    try {
-      var saved = JSON.parse(localStorage.getItem("maxceramic-rfq") || "[]");
-      if (!Array.isArray(saved)) return [];
-      return saved.filter(function (x) { return x && typeof x.model === "string" && x.model.trim(); }).slice(0, 30).map(function (x) {
-        return { model: x.model.slice(0, 150), qty: "", spec: typeof x.spec === "string" ? x.spec.slice(0, 240) : "" };
-      });
-    } catch (e) { return []; }
-  }
-  function addLine(value) {
-    if (lines.children.length >= 30) { status.textContent = "Up to 30 lines per list."; return; }
-    value = value || {};
-    var row = document.createElement("div"); row.className = "line";
-    var modelField = document.createElement("div"); modelField.className = "field";
-    var modelLabel = document.createElement("label"); modelLabel.textContent = FR ? "Modèle" : "Model";
-    var model = document.createElement("input"); model.type = "text"; model.placeholder = "T-168"; model.maxLength = 150; model.required = true; model.value = value.model || "";
-    model.id = "item-" + (Math.random().toString(36).slice(2)); modelLabel.htmlFor = model.id;
-    modelField.appendChild(modelLabel); modelField.appendChild(model);
-    var qtyField = document.createElement("div"); qtyField.className = "field";
-    var qtyLabel = document.createElement("label"); qtyLabel.textContent = FR ? "Pièces" : "Pieces"; qtyLabel.htmlFor = model.id + "-qty";
-    var qty = document.createElement("input"); qty.type = "number"; qty.min = "1"; qty.max = "999999"; qty.step = "1"; qty.placeholder = ""; qty.required = false; qty.value = value.qty || ""; qty.id = model.id + "-qty";
-    qtyField.appendChild(qtyLabel); qtyField.appendChild(qty);
-    var remove = document.createElement("button"); remove.type = "button"; remove.className = "remove"; remove.setAttribute("aria-label", "Remove"); remove.textContent = "×";
-    remove.addEventListener("click", function () { if (lines.children.length > 1) row.remove(); else { model.value = ""; qty.value = ""; spec.value = ""; } saveDraft(); });
-    var specField = document.createElement("div"); specField.className = "field mc-line-spec";
-    var specLabel = document.createElement("label");
-    specLabel.textContent = FR ? "Sortie, couleur ou emballage" : "Outlet, colour or packing";
-    var spec = document.createElement("input");
-    spec.type = "text";
-    spec.maxLength = 240;
-    spec.placeholder = "S-trap 300 mm, white";
-    spec.value = typeof value.spec === "string" ? value.spec.slice(0,240) : "";
-    spec.id = model.id + "-spec"; specLabel.htmlFor = spec.id;
-    specField.appendChild(specLabel); specField.appendChild(spec);
-    row.appendChild(modelField); row.appendChild(qtyField); row.appendChild(remove); row.appendChild(specField); lines.appendChild(row);
-  }
-  var DRAFT_KEY = "maxceramic-wholesale-model-draft";
-  function loadDraft() {
-    try {
-      var rows = JSON.parse(localStorage.getItem(DRAFT_KEY) || "[]");
-      return Array.isArray(rows) ? rows.filter(function (x) {
-        return x && typeof x.model === "string" && x.model.trim();
-      }).slice(0, 30).map(function (x) {
-        return { model: x.model.slice(0, 150), qty: /^\d{1,6}$/.test(String(x.qty || "")) ? String(x.qty) : "", spec: typeof x.spec === "string" ? x.spec.slice(0, 240) : "" };
-      }) : [];
-    } catch (e) { return []; }
-  }
-  function saveDraft() {
-    var values = Array.from(lines.querySelectorAll(".line")).map(function (row) {
-      var fields = row.querySelectorAll("input");
-      return { model: fields[0].value.trim().slice(0, 150), qty: fields[1].value.trim(), spec: fields[2].value.trim().slice(0,240) };
-    }).filter(function (x) { return x.model; });
-    try {
-      var prior = JSON.parse(localStorage.getItem("maxceramic-rfq") || "[]");
-      if (!Array.isArray(prior)) prior = [];
-      var shortlist = values.slice(0,30).map(function (item) {
-        var match = prior.find(function (entry) { return entry && entry.model === item.model; });
-        return { model: item.model, type: match && match.type || "Wholesale request", spec: item.spec };
-      });
-      localStorage.setItem(DRAFT_KEY, JSON.stringify(values.slice(0,30)));
-      localStorage.setItem("maxceramic-rfq", JSON.stringify(shortlist));
-    } catch (e) {}
-    var count = document.getElementById("summary-models");
-    var units = document.getElementById("summary-units");
-    if (count) count.textContent = String(values.length);
-    if (units) units.textContent = String(values.reduce(function (sum, item) {
-      return sum + (Number(item.qty) || 0);
-    }, 0));
-  }
-  lines.addEventListener("input", saveDraft);
-  var selected = loadDraft();
-  loadSelected().forEach(function (item) {
-    var found = selected.find(function (x) { return x.model.toLowerCase() === item.model.toLowerCase(); });
-    if (!found) selected.push(item);
-    else if (!found.spec && item.spec) found.spec = item.spec;
-  });
-  var query = new URLSearchParams(window.location.search);
-  var incomingModel = query.get("model");
-  if (query.get("from") === "load-planner") {
-    try {
-      var handoff = JSON.parse(localStorage.getItem("maxceramic-planner-to-quote") || "null");
-      if (handoff && Array.isArray(handoff.rows)) {
-        var buyerGroups = new Set();
-        handoff.rows.slice(0,30).forEach(function (entry) {
-          if (!entry || typeof entry.model !== "string" || !entry.model.trim()) return;
-          var m = entry.model.trim().slice(0,150);
-          if (!selected.some(function (item) { return item.model.toLowerCase() === m.toLowerCase(); })) selected.push({ model:m,qty:"" });
-          if (entry.buyer) buyerGroups.add(String(entry.buyer).trim().slice(0,30));
-        });
-        var packingNote = typeof handoff.summary === "string" ? handoff.summary.slice(0,2000) : "";
-        var notes = document.getElementById("notes");
-        if (notes && packingNote) notes.value = packingNote + (notes.value ? "\n\n" + notes.value : "");
-        if (buyerGroups.size > 1) document.getElementById("buyers").selectedIndex = 1;
-        var imported = document.getElementById("plannerImportStatus");
-        if (imported) imported.textContent = "Cartons from the load planner added to the notes.";
-        localStorage.removeItem("maxceramic-planner-to-quote");
-      }
-    } catch (e) {
-      var problem = document.getElementById("plannerImportStatus");
-      if (problem) problem.textContent = "Could not bring in the cartons from the load planner. Copy them from the planner.";
-    }
-  }
-  if (incomingModel && incomingModel.trim()) {
-    incomingModel = incomingModel.trim().slice(0, 150);
-    if (!selected.some(function (x) { return x.model.toLowerCase() === incomingModel.toLowerCase(); })) {
-      if (selected.length < 30) selected.unshift({ model: incomingModel, qty: "", spec: "" });
-      else status.textContent = "Your list already has 30 product lines. Remove one to add " + incomingModel + ".";
-    }
-  }
-  if (query.get("request") === "drawing" && incomingModel) {
-    var current = selected.find(function (item) {
-      return item.model.toLowerCase() === incomingModel.toLowerCase();
-    });
-    var drawingRequest = "Please send the current technical drawing and configuration options.";
-    if (current && !String(current.spec || "").includes("current technical drawing")) {
-      current.spec = (current.spec ? current.spec + "; " : "") + drawingRequest;
-      current.spec = current.spec.slice(0, 240);
-    }
-  }
-  if (selected.length) selected.slice(0,30).forEach(addLine); else addLine();
-  saveDraft();
-  document.getElementById("clear-products").addEventListener("click", function () {
-    lines.replaceChildren();
-    addLine();
-    try { localStorage.removeItem(DRAFT_KEY); localStorage.removeItem("maxceramic-rfq"); } catch (e) {}
-    var url = new URL(window.location.href);
-    if (url.searchParams.has("model")) {
-      url.searchParams.delete("model");
-      window.history.replaceState(null, "", url.pathname + url.search + url.hash);
-    }
-    saveDraft();
-    status.textContent = "List cleared.";
-  });
-  window.addEventListener("pageshow", function (event) {
-    if (!event.persisted) return;
-    // Browser back/forward cache restores the old DOM; the shortlist may have
-    // changed on another page meanwhile. Re-read the saved model draft only.
-    var latest = loadDraft();
-    lines.replaceChildren();
-    if (latest.length) latest.forEach(addLine); else addLine();
-    saveDraft();
-  });
-  document.getElementById("add-product").addEventListener("click", function () { addLine(); });
-  document.querySelectorAll("[data-quick-model]").forEach(function (link) {
-    link.addEventListener("click", function (e) {
-      var model = link.getAttribute("data-quick-model");
-      if (!model) return;
-      e.preventDefault();
-      var existing = Array.from(lines.querySelectorAll(".line .field:first-child input")).find(function (input) {
-        return input.value.trim().toLowerCase() === model.toLowerCase();
-      });
-      if (existing) {
-        existing.focus();
-        status.textContent = model + " is already in your list.";
-        return;
-      }
-      var blank = Array.from(lines.querySelectorAll(".line .field:first-child input")).find(function (input) { return !input.value.trim(); });
-      if (blank) blank.value = model;
-      else addLine({model:model,qty:""});
-      saveDraft();
-      status.textContent = model + " added.";
-    });
-  });
-  function quoteText() {
-    var f = new FormData(form);
-    var rows = Array.from(lines.querySelectorAll(".line")).map(function (row, i) {
-      var fields = row.querySelectorAll("input");
-      return (i + 1) + ". " + fields[0].value.trim() + " , " +
-        (fields[1].value.trim() ? fields[1].value.trim() + " units" : "quantity to confirm") +
-        (fields[2].value.trim() ? "\n   Configuration / packing: " + fields[2].value.trim() : "");
-    });
-    return ["MaxCeramic wholesale quotation request", "", "Company: " + f.get("company"), "Email: " + f.get("email"),
-      "Phone: " + (f.get("phone") || "Not provided"), "Destination: " + f.get("destination"),
-      "Port / city: " + (f.get("port") || "Not specified"), "Loading plan: " + f.get("container"),
-      "Buyer arrangement: " + f.get("buyers"), "Quote basis: " + f.get("terms"),
-      "Target date: " + (f.get("timing") || "Flexible"), "", "Product lines:", rows.join("\n"),
-      "", "Additional specifications:", f.get("notes") || "None supplied"].join("\n");
-  }
-  function valid(requireContact) {
-    Array.from(lines.querySelectorAll(".line")).forEach(function (row) {
-      var inputs = row.querySelectorAll("input");
-      if (lines.children.length > 1 && !inputs[0].value.trim() && !inputs[1].value.trim() && !inputs[2].value.trim()) row.remove();
-    });
-    saveDraft();
-    var modelInputs = Array.from(lines.querySelectorAll(".line .field:first-child input"));
-    if (!modelInputs.length || !modelInputs.every(function (item) { return item.value.trim(); })) {
-      status.textContent = "Add at least one model.";
-      var first = modelInputs.find(function (item) { return !item.value.trim(); });
-      if (first) first.focus();
-      return false;
-    }
-    var badQty = Array.from(lines.querySelectorAll(".line .field:nth-child(2) input")).find(function (item) {
-      if (!item.value.trim()) return false;
-      var n = Number(item.value);
-      return !Number.isInteger(n) || n < 1 || n > 999999;
-    });
-    if (badQty) {
-      status.textContent = "Pieces must be a whole number.";
-      badQty.focus();
-      return false;
-    }
-    if (requireContact && !form.reportValidity()) {
-      status.textContent = "Fill in country, company and email.";
-      return false;
-    }
-    return true;
-  }
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    if (!valid(true)) return;
-    var subject = "MaxCeramic wholesale quote | " + form.elements.destination.value.trim();
-    var text = quoteText();
-    output.value = text; output.style.display = "block";
-    var draftLink = "mailto:sales@maxceramic.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(text);
-    if (draftLink.length > 1900) {
-      status.textContent = "The list is too long for an email link. Copy it or download the CSV and email it to sales@maxceramic.com.";
-      return;
-    }
-    window.location.href = draftLink;
-    status.textContent = "Check the draft in your email app and send it.";
-  });
-  document.getElementById("download-quote").addEventListener("click", function () {
-    if (!valid(false)) return;
-    var details = new FormData(form);
-    function csvCell(value) {
-      var str = String(value == null ? "" : value);
-      // A downloaded CSV may be opened in spreadsheet software; neutralize formula injection.
-      if (/^\s*[=+\-@]/.test(str)) str = "'" + str;
-      return '"' + str.replace(/"/g, '""') + '"';
-    }
-    var fields = ["Model", "Quantity", "Configuration / finish / packing", "Destination", "Port", "Container", "Buyer arrangement",
-      "Quote basis", "Target timeframe", "Company", "Email", "Phone", "Notes"];
-    var dataRows = Array.from(lines.querySelectorAll(".line")).map(function (row) {
-      var inputs = row.querySelectorAll("input");
-      return [inputs[0].value.trim(), inputs[1].value.trim(), inputs[2].value.trim(), details.get("destination"),
-        details.get("port"), details.get("container"), details.get("buyers"), details.get("terms"),
-        details.get("timing"), details.get("company"), details.get("email"), details.get("phone"), details.get("notes")];
-    });
-    var csv = "\ufeff" + [fields].concat(dataRows).map(function (row) {
-      return row.map(csvCell).join(",");
-    }).join("\r\n");
-    var objectUrl = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
-    var link = document.createElement("a");
-    link.href = objectUrl;
-    link.download = "MaxCeramic-wholesale-quote.csv";
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    setTimeout(function () { URL.revokeObjectURL(objectUrl); }, 3000);
-    status.textContent = "CSV downloaded. Email it to sales@maxceramic.com.";
-  });
-  document.getElementById("copy-quote").addEventListener("click", function () {
-    if (!valid(false)) return;
-    var text = quoteText();
-    output.value = text;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { status.textContent = "Copied."; output.style.display = "none"; }).catch(function () { output.style.display = "block"; output.focus(); output.select(); status.textContent = "Select and copy the list below."; });
-    } else { output.style.display = "block"; output.focus(); output.select(); status.textContent = "Select and copy the list below."; }
-  });
-  document.getElementById("wa-quote").addEventListener("click", function () {
-    if (!valid(false)) return;
-    window.location.href = "https://wa.me/8615989179080?text=" + encodeURIComponent(quoteText());
-  });
-  if (FR) document.addEventListener("DOMContentLoaded", function () {
-    // Runs after assets/wholesale-fr.js, for the words this page has that the shared French file does not.
-    var fr = [
-      [".tool-hero h1", "Demandez le prix de votre conteneur"],
-      [".tool-hero p", "Ajoutez vos modèles et votre port. Nous répondons avec le prix de chaque modèle."],
-      [".mc-model-suggestions span", "Ajouter une meilleure vente :"],
-      ["label[for=phone]", "Numéro WhatsApp"],
-      ["#add-product", "Ajouter un modèle"], ["#clear-products", "Vider la liste"],
-      ["#quote-form button[type=submit]", "Envoyer par e-mail"], ["#wa-quote", "Envoyer sur WhatsApp"],
-      ["#copy-quote", "Copier la liste"], ["#download-quote", "Télécharger le CSV"],
-      ["#quote-form .section:nth-child(2) .help", "Chaque acheteur reçoit sa propre facture et son propre connaissement."],
-      [".quote-help-strip a", "Répartir les cartons par acheteur dans le calculateur de chargement"],
-            [".side-more a", "Comment se déroule une commande"],
-      [".tool-links a:first-child", "Tous les modèles"], [".tool-links a:last-child", "Comparer des modèles"]
-    ];
-    fr.forEach(function (row) { var el = document.querySelector(row[0]); if (el && row[1]) el.textContent = row[1]; });
-    var all = document.querySelector(".tool-links a:first-child"); if (all) all.href = "../fr/produits/";
+  var KEY = "maxceramic-wholesale-model-draft", LEGACY = "maxceramic-rfq", PLAN = "maxceramic-planner-to-quote";
+  var WA = "8615989179080", MAIL = "sales@maxceramic.com";
+  var params = new URLSearchParams(location.search);
+  var FR = params.get("lang") === "fr";
+  var T = FR ? {h1: "Demandez le prix de votre conteneur", lead: "Ajoutez vos modèles et votre port. Nous répondons avec le prix de chaque modèle.",
+               models: "Vos modèles", add: "+ Ajouter un modèle", all: "Tous les modèles", port: "Votre port", wa: "Envoyer sur WhatsApp", mail: "Envoyer par e-mail",
+               model: "Modèle", qty: "Quantité", remove: "Retirer", need: "Ajoutez au moins un modèle.",
+               hello: "Bonjour MaxCeramic, merci de me faire un devis :", portLine: "Port : ", subject: "Demande de devis"}
+           : {model: "Model", qty: "Quantity", remove: "Remove", need: "Add at least one model.",
+               hello: "Hello MaxCeramic, please quote:", portLine: "Port: ", subject: "Quote request"};
+  if (FR) {
+    document.querySelectorAll("[data-t]").forEach(function (el) { var k = el.getAttribute("data-t"); if (T[k]) el.textContent = T[k]; });
+    document.title = "Devis conteneur pour WC, lavabos et ensembles | MaxCeramic";
     var home = document.querySelector(".crumbs a"); if (home) { home.textContent = "Accueil"; home.href = "../fr/"; }
     var here = document.querySelector(".crumbs [aria-current]"); if (here) here.textContent = "Devis conteneur";
-    var units = document.getElementById("summary-units");
-    if (units && units.parentElement) units.parentElement.lastChild.textContent = " pièces";
-    var opt = document.querySelector('#buyers option[value^="Consolidated"]'); if (opt) opt.textContent = "Plusieurs acheteurs";
-    var one = document.querySelector('#buyers option[value^="One importer"]'); if (one) one.textContent = "Un seul importateur";
-    var terms = document.querySelector('#terms option[value="Please advise"]'); if (terms) terms.textContent = "FOB ou CIF, au choix";
+    var all = document.querySelector(".q-more a"); if (all) all.href = "../fr/produits/";
+  }
+  var lines = document.getElementById("lines"), port = document.getElementById("port"), msg = document.getElementById("quote-msg");
+
+  function read(key) { try { var v = JSON.parse(localStorage.getItem(key) || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+  function load() {
+    var seen = {}, out = [];
+    read(KEY).concat(read(LEGACY)).forEach(function (x) {
+      var m = x && typeof x.model === "string" ? x.model.trim().slice(0, 150) : "";
+      if (!m || seen[m.toLowerCase()]) return;
+      seen[m.toLowerCase()] = 1;
+      out.push({model: m, qty: /^\d{1,6}$/.test(String(x.qty || "")) ? String(x.qty) : "", spec: typeof x.spec === "string" ? x.spec.slice(0, 240) : ""});
+    });
+    return out.slice(0, 30);
+  }
+  function rows() {
+    return Array.from(lines.querySelectorAll(".q-line")).map(function (li) {
+      var i = li.querySelectorAll("input");
+      return {model: i[0].value.trim(), qty: i[1].value.trim(), spec: li.getAttribute("data-spec") || ""};
+    }).filter(function (r) { return r.model; });
+  }
+  function save() {
+    try {
+      var r = rows();
+      localStorage.setItem(KEY, JSON.stringify(r));
+      localStorage.setItem(LEGACY, JSON.stringify(r.map(function (x) { return {model: x.model, spec: x.spec}; })));
+    } catch (e) {}
+    if (window.MaxCeramicBuyerList && window.MaxCeramicBuyerList.refresh) window.MaxCeramicBuyerList.refresh();
+  }
+  var n = 0;
+  function addLine(v) {
+    v = v || {};
+    var li = document.createElement("li"); li.className = "q-line"; n++;
+    if (v.spec) li.setAttribute("data-spec", v.spec);
+    var m = document.createElement("input"); m.type = "text"; m.maxLength = 150; m.value = v.model || ""; m.placeholder = "T-168";
+    m.setAttribute("aria-label", T.model); m.id = "model-" + n;
+    var q = document.createElement("input"); q.type = "text"; q.inputMode = "numeric"; q.maxLength = 6; q.value = v.qty || ""; q.placeholder = T.qty;
+    q.setAttribute("aria-label", T.qty);
+    var x = document.createElement("button"); x.type = "button"; x.className = "q-x"; x.textContent = "×"; x.setAttribute("aria-label", T.remove);
+    x.addEventListener("click", function () { li.remove(); if (!lines.children.length) addLine(); save(); });
+    [m, q].forEach(function (el) { el.addEventListener("input", function () { msg.textContent = ""; save(); }); });
+    li.appendChild(m); li.appendChild(q); li.appendChild(x); lines.appendChild(li);
+    return m;
+  }
+  var start = load();
+  var fromUrl = (params.get("model") || "").trim().slice(0, 150);
+  if (fromUrl && !start.some(function (r) { return r.model.toLowerCase() === fromUrl.toLowerCase(); })) start.push({model: fromUrl, qty: "", spec: ""});
+  if (start.length) start.forEach(addLine); else addLine();
+  if (fromUrl) save();
+  document.getElementById("add-product").addEventListener("click", function () { addLine().focus(); });
+
+  function text() {
+    var out = [T.hello];
+    rows().forEach(function (r) { out.push(r.model + (r.qty ? " × " + r.qty : "") + (r.spec ? " (" + r.spec + ")" : "")); });
+    try { var h = JSON.parse(localStorage.getItem(PLAN) || "null"); var cartons = h && (h.summary || h.text); if (typeof cartons === "string" && cartons.trim()) out.push("", cartons.trim().slice(0, 1500)); } catch (e) {}
+    out.push("", T.portLine + port.value.trim());
+    return out.join("\n");
+  }
+  function ready() {
+    if (rows().length) return true;
+    msg.textContent = T.need; var first = lines.querySelector("input"); if (first) first.focus();
+    return false;
+  }
+  document.getElementById("wa-quote").addEventListener("click", function () {
+    if (!ready()) return;
+    window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(text()), "_blank", "noopener");
+  });
+  document.getElementById("mail-quote").addEventListener("click", function () {
+    if (!ready()) return;
+    location.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent(T.subject) + "&body=" + encodeURIComponent(text());
   });
 })();
 </script>
-<script defer src="../assets/wholesale-fr.js"></script><script src="../assets/site.js" defer></script>
+<script src="../assets/site.js" defer></script>
 </body>
 </html>

@@ -77,27 +77,17 @@
     requestAnimationFrame(function () { requestAnimationFrame(function () { h.classList.add("in"); }); });
   });
 
-  /* Languages as flags (founder, 2026-12-16): one flag in the header opens all seven; each goes to the same page in that
+  /* Languages by name in the header (founder, 2026-12-16): the current language opens all seven; each goes to the same page in that
      language where one exists (the page's hreflang links), otherwise to that language's homepage. Without JavaScript the
      plain "Français" / "English" link stays. */
-  (function langFlags() {
+  (function langMenu() {
     var bar = $(".top-bar"), old = $(".top-lang");
     if (!bar) return;
-    var F = {
-      en: '<rect width="60" height="40" fill="#012169"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0L60 40M60 0L0 40" stroke="#C8102E" stroke-width="3"/><path d="M30 0V40M0 20H60" stroke="#fff" stroke-width="12"/><path d="M30 0V40M0 20H60" stroke="#C8102E" stroke-width="7"/>',
-      fr: '<rect width="20" height="40" fill="#0055A4"/><rect x="20" width="20" height="40" fill="#fff"/><rect x="40" width="20" height="40" fill="#EF4135"/>',
-      es: '<rect width="60" height="40" fill="#AA151B"/><rect y="10" width="60" height="20" fill="#F1BF00"/>',
-      pt: '<rect width="60" height="40" fill="#DA291C"/><rect width="24" height="40" fill="#046A38"/><circle cx="24" cy="20" r="7" fill="#FFE900"/>',
-      ar: '<rect width="60" height="40" fill="#006C35"/><rect x="14" y="25" width="32" height="2.5" fill="#fff"/><rect x="18" y="12" width="24" height="7" rx="2" fill="#fff" opacity=".9"/>',
-      pl: '<rect width="60" height="20" fill="#fff"/><rect y="20" width="60" height="20" fill="#DC143C"/>',
-      "zh-CN": '<rect width="60" height="40" fill="#DE2910"/><path fill="#FFDE00" d="M10 6l2.35 7.24h7.6l-6.15 4.47 2.35 7.24L10 20.48l-6.15 4.47 2.35-7.24L.05 13.24h7.6zM20 3l.7 2.2h2.3l-1.85 1.35.7 2.2L20 7.4l-1.85 1.35.7-2.2L17 5.2h2.3zM24 8l.7 2.2h2.3l-1.85 1.35.7 2.2L24 12.4l-1.85 1.35.7-2.2L21 10.2h2.3zM24 15l.7 2.2h2.3l-1.85 1.35.7 2.2L24 19.4l-1.85 1.35.7-2.2L21 17.2h2.3zM20 20l.7 2.2h2.3l-1.85 1.35.7 2.2L20 24.4l-1.85 1.35.7-2.2L17 22.2h2.3z"/>'
-    };
     var L = [["en", "English", ""], ["fr", "Français", "fr/"], ["es", "Español", "es/"], ["pt", "Português", "pt/"],
              ["ar", "العربية", "ar/"], ["pl", "Polski", "pl/"], ["zh-CN", "中文", "zh-CN/"]];
-    function flag(code) { return '<svg class="flag" viewBox="0 0 60 40" aria-hidden="true">' + F[code] + '</svg>'; }
     var lang = (root.lang || "en").toLowerCase();
     var cur = lang.indexOf("zh") === 0 ? "zh-CN" : lang.slice(0, 2);
-    if (!F[cur]) cur = "en";
+    if (!L.some(function (x) { return x[0] === cur; })) cur = "en";
     var alt = {};
     $$('link[rel="alternate"][hreflang]').forEach(function (l) {
       var h = l.getAttribute("hreflang");
@@ -105,9 +95,9 @@
     });
     var box = doc.createElement("details"); box.className = "langs";
     var curName = L.filter(function (x) { return x[0] === cur; })[0][1];
-    box.innerHTML = '<summary>' + flag(cur) + '<span class="langs-code"></span></summary><ul></ul>';
+    box.innerHTML = '<summary><span class="langs-code"></span></summary><ul></ul>';
     $("summary", box).setAttribute("aria-label", "Language: " + curName);
-    $(".langs-code", box).textContent = cur === "zh-CN" ? "中文" : cur.toUpperCase();
+    $(".langs-code", box).textContent = curName;
     var ul = $("ul", box);
     L.forEach(function (x) {
       var li = doc.createElement("li"), a = doc.createElement("a");
@@ -115,7 +105,7 @@
       a.setAttribute("href", (BASE + path) || "./");
       a.setAttribute("hreflang", x[0]); a.setAttribute("lang", x[0]);
       if (x[0] === cur) a.setAttribute("aria-current", "true");
-      a.innerHTML = flag(x[0]); a.appendChild(doc.createTextNode(x[1]));
+      a.textContent = x[1];
       li.appendChild(a); ul.appendChild(li);
     });
     if (old) old.replaceWith(box);
