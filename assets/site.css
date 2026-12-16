@@ -634,4 +634,16 @@ html:not(.js) .globe{display:none}
 .ports-list dd{margin:0;color:var(--ink2)}
 @media (max-width:1000px){.ports{grid-template-columns:minmax(0,1fr);gap:32px}.globe{max-width:480px;margin:0 auto}}
 @media (max-width:640px){.ports-list div{grid-template-columns:110px minmax(0,1fr)}}
+/* Our models in the bathroom: a slow strip of catalogue photos, paused on hover; still with reduced motion */
+.rooms{display:flex;overflow:hidden;gap:20px}
+.rooms-track{display:flex;gap:20px;list-style:none;margin:0;padding:0;flex:none;animation:rooms 70s linear infinite}
+.rooms:hover .rooms-track,.rooms:focus-within .rooms-track{animation-play-state:paused}
+@keyframes rooms{to{translate:calc(-100% - 20px) 0}}
+.rooms li a{display:block;color:var(--ink);text-decoration:none}
+.rooms img{display:block;height:360px;width:auto;background:var(--grey)}
+.rooms strong{display:block;margin-top:12px;font-size:18px;font-weight:600}
+.room-type{display:block;color:var(--ink2);font-size:15px}
+.rooms li a:hover strong{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+@media (max-width:640px){.rooms img{height:240px}}
+@media (prefers-reduced-motion:reduce){.rooms{overflow-x:auto}.rooms-track{animation:none}.rooms-track[aria-hidden]{display:none}}
 
