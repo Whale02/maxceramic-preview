@@ -114,6 +114,20 @@
     doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && box.open) { box.open = false; $("summary", box).focus(); } });
   })();
 
+  /* The globe (assets/globe.js) and its map libraries load only when the section comes near the screen */
+  (function globeLoader() {
+    var g = $("[data-globe]");
+    if (!g || !("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (es) {
+      if (!es.some(function (e) { return e.isIntersecting; })) return;
+      io.disconnect();
+      var a = doc.createElement("script"); a.src = BASE + "assets/globe/geo.min.js";
+      a.onload = function () { var b = doc.createElement("script"); b.src = BASE + "assets/globe.js"; doc.body.appendChild(b); };
+      doc.body.appendChild(a);
+    }, {rootMargin: "600px 0px"});
+    io.observe(g);
+  })();
+
   /* Entrances for what starts below the fold; anything already on screen just shows */
   var revealables = $$(".rise, [data-mosaic], .set-pic");
   if ("IntersectionObserver" in window && !reduce) {

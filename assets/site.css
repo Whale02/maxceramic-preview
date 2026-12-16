@@ -621,3 +621,17 @@ h1,h2,h3{letter-spacing:-.01em}
 .cat-body.no-rail{display:block}
 /* Catalogue pages have their own search beside the filters */
 body:has([data-catalog]) .finder{display:none}
+/* From Chaozhou to your port: the globe and the ports we quote to */
+.ports{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:center}
+.globe{position:relative;aspect-ratio:1;max-width:620px;width:100%;touch-action:pan-y}
+.globe canvas{display:block;cursor:grab}
+.globe canvas:active{cursor:grabbing}
+html:not(.js) .globe{display:none}
+.ports-copy h2{font-size:clamp(28px,2.6vw,38px);letter-spacing:-.01em;font-weight:600;margin:0 0 24px}
+.ports-list{margin:0 0 28px;border-top:1px solid var(--ink)}
+.ports-list div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ports-list dt{font-weight:600}
+.ports-list dd{margin:0;color:var(--ink2)}
+@media (max-width:1000px){.ports{grid-template-columns:minmax(0,1fr);gap:32px}.globe{max-width:480px;margin:0 auto}}
+@media (max-width:640px){.ports-list div{grid-template-columns:110px minmax(0,1fr)}}
+
