@@ -5,7 +5,7 @@
   var me = doc.currentScript || doc.querySelector('script[src$="assets/site.js"]');
   var BASE = me ? me.getAttribute("src").replace(/assets\/site\.js.*$/, "") : "";
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var WA_MAIN = "8617521266852";
+  var WA_MAIN = "8615989179080";
   var FR = /^fr/i.test(root.lang || "");
   var T = FR ? {
     hello: "Bonjour MaxCeramic, j'importe des sanitaires et je souhaite un devis.", list: "Ma liste :", port: "Port : ",
@@ -76,6 +76,53 @@
     }).join(" ");
     requestAnimationFrame(function () { requestAnimationFrame(function () { h.classList.add("in"); }); });
   });
+
+  /* Languages as flags (founder, 2026-12-16): one flag in the header opens all seven; each goes to the same page in that
+     language where one exists (the page's hreflang links), otherwise to that language's homepage. Without JavaScript the
+     plain "Français" / "English" link stays. */
+  (function langFlags() {
+    var bar = $(".top-bar"), old = $(".top-lang");
+    if (!bar) return;
+    var F = {
+      en: '<rect width="60" height="40" fill="#012169"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0L60 40M60 0L0 40" stroke="#C8102E" stroke-width="3"/><path d="M30 0V40M0 20H60" stroke="#fff" stroke-width="12"/><path d="M30 0V40M0 20H60" stroke="#C8102E" stroke-width="7"/>',
+      fr: '<rect width="20" height="40" fill="#0055A4"/><rect x="20" width="20" height="40" fill="#fff"/><rect x="40" width="20" height="40" fill="#EF4135"/>',
+      es: '<rect width="60" height="40" fill="#AA151B"/><rect y="10" width="60" height="20" fill="#F1BF00"/>',
+      pt: '<rect width="60" height="40" fill="#DA291C"/><rect width="24" height="40" fill="#046A38"/><circle cx="24" cy="20" r="7" fill="#FFE900"/>',
+      ar: '<rect width="60" height="40" fill="#006C35"/><rect x="14" y="25" width="32" height="2.5" fill="#fff"/><rect x="18" y="12" width="24" height="7" rx="2" fill="#fff" opacity=".9"/>',
+      pl: '<rect width="60" height="20" fill="#fff"/><rect y="20" width="60" height="20" fill="#DC143C"/>',
+      "zh-CN": '<rect width="60" height="40" fill="#DE2910"/><path fill="#FFDE00" d="M10 6l2.35 7.24h7.6l-6.15 4.47 2.35 7.24L10 20.48l-6.15 4.47 2.35-7.24L.05 13.24h7.6zM20 3l.7 2.2h2.3l-1.85 1.35.7 2.2L20 7.4l-1.85 1.35.7-2.2L17 5.2h2.3zM24 8l.7 2.2h2.3l-1.85 1.35.7 2.2L24 12.4l-1.85 1.35.7-2.2L21 10.2h2.3zM24 15l.7 2.2h2.3l-1.85 1.35.7 2.2L24 19.4l-1.85 1.35.7-2.2L21 17.2h2.3zM20 20l.7 2.2h2.3l-1.85 1.35.7 2.2L20 24.4l-1.85 1.35.7-2.2L17 22.2h2.3z"/>'
+    };
+    var L = [["en", "English", ""], ["fr", "Français", "fr/"], ["es", "Español", "es/"], ["pt", "Português", "pt/"],
+             ["ar", "العربية", "ar/"], ["pl", "Polski", "pl/"], ["zh-CN", "中文", "zh-CN/"]];
+    function flag(code) { return '<svg class="flag" viewBox="0 0 60 40" aria-hidden="true">' + F[code] + '</svg>'; }
+    var lang = (root.lang || "en").toLowerCase();
+    var cur = lang.indexOf("zh") === 0 ? "zh-CN" : lang.slice(0, 2);
+    if (!F[cur]) cur = "en";
+    var alt = {};
+    $$('link[rel="alternate"][hreflang]').forEach(function (l) {
+      var h = l.getAttribute("hreflang");
+      if (h !== "x-default") alt[h] = (l.getAttribute("href") || "").replace(/^https?:\/\/[^/]+\//, "");
+    });
+    var box = doc.createElement("details"); box.className = "langs";
+    var curName = L.filter(function (x) { return x[0] === cur; })[0][1];
+    box.innerHTML = '<summary>' + flag(cur) + '<span class="langs-code"></span></summary><ul></ul>';
+    $("summary", box).setAttribute("aria-label", "Language: " + curName);
+    $(".langs-code", box).textContent = cur === "zh-CN" ? "中文" : cur.toUpperCase();
+    var ul = $("ul", box);
+    L.forEach(function (x) {
+      var li = doc.createElement("li"), a = doc.createElement("a");
+      var path = alt[x[0]] !== undefined ? alt[x[0]] : x[2];
+      a.setAttribute("href", (BASE + path) || "./");
+      a.setAttribute("hreflang", x[0]); a.setAttribute("lang", x[0]);
+      if (x[0] === cur) a.setAttribute("aria-current", "true");
+      a.innerHTML = flag(x[0]); a.appendChild(doc.createTextNode(x[1]));
+      li.appendChild(a); ul.appendChild(li);
+    });
+    if (old) old.replaceWith(box);
+    else { var side = $(".top-side", bar) || bar; side.insertBefore(box, side.firstChild); }
+    doc.addEventListener("click", function (e) { if (box.open && !box.contains(e.target)) box.open = false; });
+    doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && box.open) { box.open = false; $("summary", box).focus(); } });
+  })();
 
   /* Entrances for what starts below the fold; anything already on screen just shows */
   var revealables = $$(".rise, [data-mosaic], .set-pic");
@@ -340,7 +387,7 @@
     });
     doc.addEventListener("click", function (e) { if (!find.contains(e.target)) { box.classList.remove("open"); input.setAttribute("aria-expanded", "false"); } });
   }
-  /* A note from Tina, once per visit, drawn like a WhatsApp chat: after 15 seconds or halfway down the page
+  /* A note from Michael Wu, once per visit, drawn like a WhatsApp chat: after 15 seconds or halfway down the page, never over the banner
      (founder, 2026-12-03 "chat with us on WhatsApp"; the WhatsApp look approved 2026-12-12). No vibration: it can open during a scroll. */
   (function chatPop() {
     var seen; try { seen = sessionStorage.getItem("mc-chatpop"); } catch (_) {}
@@ -351,19 +398,23 @@
                  : (model ? "Send me your port and I will reply with the price of the " + model + " delivered there."
                           : "Send me your port and the models you want, and I will reply with prices delivered there.");
     var shown = false;
+    // never on top of the banner: while the first screen is still in view, wait until the visitor scrolls past it
+    function pastBanner() { return (window.scrollY || 0) > (hero ? hero.offsetHeight : innerHeight) * 0.8; }
     function show() {
-      if (shown) return; shown = true;
+      if (shown) return;
+      if (!pastBanner()) { addEventListener("scroll", function onP() { if (pastBanner()) { removeEventListener("scroll", onP); show(); } }, {passive: true}); return; }
+      shown = true;
       try { sessionStorage.setItem("mc-chatpop", "1"); } catch (_) {}
       var box = doc.createElement("aside");
       box.className = "chatpop"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", FR ? "Discuter sur WhatsApp" : "Chat on WhatsApp");
-      box.innerHTML = '<div class="chatpop-h"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><div><strong>Tina Wu</strong><small></small></div><button type="button" class="chatpop-x"></button></div>' +
+      box.innerHTML = '<div class="chatpop-h"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><div><strong>Michael Wu</strong><small></small></div><button type="button" class="chatpop-x"></button></div>' +
         '<div class="chatpop-b"><p></p></div><a class="btn" data-wa rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg></a>';
-      $("small", box).textContent = FR ? "Ventes, MaxCeramic. Sur WhatsApp" : "Sales, MaxCeramic. On WhatsApp";
+      $("small", box).textContent = FR ? "Responsable export, sur WhatsApp" : "Overseas manager, on WhatsApp";
       $(".chatpop-x", box).textContent = "×"; $(".chatpop-x", box).setAttribute("aria-label", FR ? "Fermer" : "Close");
       $(".chatpop-b p", box).textContent = msg;
       var a = $("a", box); a.appendChild(doc.createTextNode(FR ? "Discuter sur WhatsApp" : "Chat with us on WhatsApp"));
-      a.href = waHref(WA_MAIN, model ? (FR ? "Bonjour Tina, je voudrais le prix du " : "Hello Tina, I would like the price of the ") + model + (FR ? ". Port : " : ". Port: ")
-                                     : (FR ? "Bonjour Tina, mes modèles et mon port : " : "Hello Tina, my models and port: "));
+      a.href = waHref(WA_MAIN, model ? (FR ? "Bonjour Michael, je voudrais le prix du " : "Hello Michael, I would like the price of the ") + model + (FR ? ". Port : " : ". Port: ")
+                                     : (FR ? "Bonjour Michael, mes modèles et mon port : " : "Hello Michael, my models and port: "));
       doc.body.appendChild(box);
       if (floatWa) floatWa.classList.add("hide");
       requestAnimationFrame(function () { requestAnimationFrame(function () { box.classList.add("show"); }); });
