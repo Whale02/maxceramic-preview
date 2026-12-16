@@ -5,10 +5,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Landed cost worksheet for WCs and basins | MaxCeramic</title>
-<meta name="description" content="Add up our price, sea freight, duty, port charges and trucking to see what each WC or basin costs at your warehouse in Lagos, Tema or Abidjan.">
+<meta name="description" content="What each WC or basin costs at your warehouse in Lagos, Tema or Abidjan, with sea freight, duty, port charges and trucking.">
 <meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://www.maxceramic.com/wholesale/landed-cost">
-<meta property="og:type" content="website"><meta property="og:title" content="Landed cost worksheet for WCs and basins | MaxCeramic"><meta property="og:description" content="Add up our price, sea freight, duty, port charges and trucking to see what each WC or basin costs at your warehouse in Lagos, Tema or Abidjan."><meta property="og:url" content="https://www.maxceramic.com/wholesale/landed-cost">
+<meta property="og:type" content="website"><meta property="og:title" content="Landed cost worksheet for WCs and basins | MaxCeramic"><meta property="og:description" content="What each WC or basin costs at your warehouse in Lagos, Tema or Abidjan, with sea freight, duty, port charges and trucking."><meta property="og:url" content="https://www.maxceramic.com/wholesale/landed-cost">
 <link rel="icon" type="image/png" href="../assets/favicon-64.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/libre-franklin-var-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -64,7 +64,6 @@
     </nav>
     <div class="top-side">
       <a class="top-lang" href="../fr/" hreflang="fr" lang="fr">Français</a>
-      <a class="top-wa" data-wa href="https://wa.me/8615989179080" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span>+86 159 8917 9080</span></a>
       <button class="qtab" type="button" data-qtab aria-label="Open your quote list">Quote list <b data-qcount></b></button>
       <button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false" data-menu>Menu</button>
     </div>
@@ -92,12 +91,12 @@
 </header>
 <main id="main" class="pg">
 <nav class="crumbs wrap" aria-label="Breadcrumb"><a href="../">Home</a><span aria-hidden="true">/</span><span aria-current="page">Landed cost worksheet</span></nav>
-<header class="pg-head wrap"><h1>What each piece costs at your warehouse</h1><p class="pg-lead">What each WC or basin costs once it reaches your warehouse.</p></header>
+<header class="pg-head wrap"><h1>What each piece costs at your warehouse</h1></header>
 <div class="tool wrap"><div class="tool-grid"><div>
 <section aria-labelledby="goods-head"><h2 id="goods-head">The goods</h2><div class="fields">
-<div class="field"><label for="goods">Our price for the goods, USD</label><input type="number" id="goods" min="0" step="0.01" inputmode="decimal" placeholder="Total on the pro forma"></div>
-<div class="field"><label for="units">Number of pieces</label><input type="number" id="units" min="1" step="1" inputmode="numeric" placeholder="All models together"></div>
-</div><p class="tool-note">With a CIF price, leave sea freight and insurance empty.</p></section>
+<div class="field"><label for="goods">Our price for the goods, USD</label><input type="number" id="goods" min="0" step="0.01" inputmode="decimal"></div>
+<div class="field"><label for="units">Number of pieces</label><input type="number" id="units" min="1" step="1" inputmode="numeric"></div>
+</div></section>
 <section aria-labelledby="freight-head"><h2 id="freight-head">Freight, USD</h2><div class="fields">
 <div class="field"><label for="freight">Sea freight</label><input type="number" id="freight" min="0" step="0.01" inputmode="decimal"></div>
 <div class="field"><label for="insurance">Insurance</label><input type="number" id="insurance" min="0" step="0.01" inputmode="decimal"></div>
@@ -105,12 +104,12 @@
 <div class="field"><label for="shipping-other">Other freight charges</label><input type="number" id="shipping-other" min="0" step="0.01" inputmode="decimal"></div>
 </div></section>
 <section aria-labelledby="local-head"><h2 id="local-head">At your port, USD</h2><div class="fields">
-<div class="field"><label for="duties">Import duty</label><input type="number" id="duties" min="0" step="0.01" inputmode="decimal" placeholder="Ask your clearing agent"></div>
-<div class="field"><label for="taxes">VAT and other taxes</label><input type="number" id="taxes" min="0" step="0.01" inputmode="decimal" placeholder="Ask your clearing agent"></div>
+<div class="field"><label for="duties">Import duty</label><input type="number" id="duties" min="0" step="0.01" inputmode="decimal"></div>
+<div class="field"><label for="taxes">VAT and other taxes</label><input type="number" id="taxes" min="0" step="0.01" inputmode="decimal"></div>
 <div class="field"><label for="terminal">Port and terminal charges</label><input type="number" id="terminal" min="0" step="0.01" inputmode="decimal"></div>
 <div class="field"><label for="clearance">Clearing agent’s fee</label><input type="number" id="clearance" min="0" step="0.01" inputmode="decimal"></div>
 <div class="field"><label for="inland">Truck to your warehouse</label><input type="number" id="inland" min="0" step="0.01" inputmode="decimal"></div>
-<div class="field"><label for="risk">Set aside for breakage and exchange rate</label><input type="number" id="risk" min="0" step="0.01" inputmode="decimal"></div>
+<div class="field"><label for="risk">Breakage and exchange-rate reserve</label><input type="number" id="risk" min="0" step="0.01" inputmode="decimal"></div>
 </div></section>
 <section aria-labelledby="resale-head"><h2 id="resale-head">Your selling price</h2><div class="fields">
 <div class="field"><label for="sellprice">Selling price per piece, USD</label><input type="number" id="sellprice" min="0" step="0.01" inputmode="decimal"></div>
@@ -121,7 +120,7 @@
 </section>
 </div>
 <aside class="tool-result" aria-labelledby="total-h"><h2 id="total-h">Landed cost</h2>
-<p class="tool-note" id="lc-empty">Totals appear here.</p>
+<p class="tool-note" id="lc-empty">No figures yet.</p>
 <div id="lc-result" hidden>
 <p class="lc-total" id="total">$0.00</p>
 <dl class="tool-figs">
@@ -218,7 +217,7 @@ function update(){
  element("margin").textContent=per!==null&&sell>0?((sell-per)/sell*100).toFixed(1)+"%":"0";
  show("per-unit",per!==null);show("local-unit",per!==null&&localRate>0);
  show("contribution",per!==null&&sell!==null);show("margin",per!==null&&sell>0);
- element("missing-note").textContent=per===null?"Add the number of pieces to see the cost of each one.":sell===null?"Add your selling price to see what you keep on each piece.":"";
+ element("missing-note").textContent=per===null?"Add the number of pieces.":sell===null?"Add your selling price.":"";
  element("lc-result").hidden=!(total>0);element("lc-empty").hidden=total>0;
 }
 ids.forEach(id=>element(id).addEventListener("input",update));

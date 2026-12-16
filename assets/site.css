@@ -41,14 +41,11 @@ p{margin:0 0 16px}
 .top-logo{display:block;flex:none}
 .top-logo img{height:60px;width:auto}
 .top-nav{display:flex;gap:24px;margin-left:8px}
-.top-nav a{font-size:16px;font-weight:500;text-decoration:none;padding:6px 0;border-bottom:1px solid transparent;transition:border-color .12s}
+.top-nav a{font-size:16px;font-weight:500;white-space:nowrap;text-decoration:none;padding:6px 0;border-bottom:1px solid transparent;transition:border-color .12s}
 .top-nav a:hover{border-bottom-color:var(--ink)}
 .top-side{margin-left:auto;display:flex;align-items:center;gap:20px}
 .top-lang{font-size:15px;color:var(--ink2);text-decoration:none}
 .top-lang:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-.top-wa{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:500;text-decoration:none;color:var(--green)}
-.top-wa svg{width:20px;height:20px}
-.top-wa:hover{text-decoration:underline;text-underline-offset:4px}
 .qtab{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 16px;border:1px solid var(--ink);background:#fff;color:var(--ink);font:500 16px/1 var(--f);cursor:pointer;transition:background-color .12s,color .12s}
 .qtab:hover{background:var(--ink);color:#fff}
 .qtab b{font-weight:600;min-width:1ch;display:inline-block}
@@ -195,7 +192,7 @@ main{padding-top:var(--head)}
 /* Guides */
 .guides{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
 .guides li{border-bottom:1px solid var(--line)}
-.guides a{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr) 24px;gap:40px;align-items:baseline;padding:22px 0;text-decoration:none;color:var(--ink)}
+.guides a{display:grid;grid-template-columns:minmax(0,1fr) 24px;gap:40px;align-items:baseline;padding:22px 0;text-decoration:none;color:var(--ink)}
 .guides a:hover strong{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .guides strong{font-size:21px;font-weight:500;letter-spacing:-.01em}
 .guides span{color:var(--ink2);font-size:15px}
@@ -436,7 +433,6 @@ body.sub main{padding-top:calc(var(--head) + 1px)}
 
 @media (max-width:1240px){
   .top-nav{gap:16px}.top-nav a{font-size:15px}
-  .top-wa span{display:none}
   .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .load{gap:56px}
   .step{grid-template-columns:56px minmax(0,1fr)}
@@ -477,7 +473,7 @@ body.sub main{padding-top:calc(var(--head) + 1px)}
   .top-bar{gap:12px}
   .top-logo img{height:44px}
   .top-side{gap:10px}
-  .top-side>.qtab,.top-wa{display:none}
+  .top-side>.qtab{display:none}
   .finder .wrap{height:54px}
   .hero h1{font-size:42px}
   .hero-sub{font-size:18px;margin:20px 0 26px}

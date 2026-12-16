@@ -11,16 +11,16 @@
     hello: "Bonjour MaxCeramic, j'importe des sanitaires et je souhaite un devis.", list: "Ma liste :", port: "Port : ",
     none: "Aucun modèle pour l'instant", models: function (n) { return n + (n === 1 ? " modèle" : " modèles") + ", 40HQ mixte"; },
     cat: "Du catalogue", units: "Unités", unitsOf: "Unités de ", remove: "Retirer ",
-    need: "Indiquez votre nom, votre pays et votre port, pour que nous chiffrions la livraison.",
+    need: "Indiquez votre nom, votre pays et votre port.",
     mail: ["Bonjour MaxCeramic,", "Nom : ", "Société : ", "Pays et port : ", "Je suis : ", "Modèles et quantités :", "Merci de m'envoyer les prix, la taille des cartons et le plan de chargement.", "Demande de devis de "],
-    nofind: "Aucun modèle trouvé. Envoyez-nous le numéro sur WhatsApp, nous vérifions."
+    nofind: "Aucun modèle trouvé. Demandez-nous sur WhatsApp."
   } : {
     hello: "Hello MaxCeramic, I import sanitary ware and would like a quote.", list: "My list:", port: "Port: ",
     none: "No models yet", models: function (n) { return n + (n === 1 ? " model" : " models") + ", 40HQ mixed"; },
     cat: "From the catalogue", units: "Units", unitsOf: "Units of ", remove: "Remove ",
-    need: "Add your name and your country and port, so we can quote delivery.",
+    need: "Add your name, country and port.",
     mail: ["Hello MaxCeramic,", "Name: ", "Company: ", "Country and port: ", "I am: ", "Models and quantities:", "Please send prices, carton sizes and loading.", "Quote request from "],
-    nofind: "No model found. Send us the number on WhatsApp and we will check."
+    nofind: "No model found. Ask us on WhatsApp."
   };
   var WA_HELLO = T.hello;
 
@@ -393,10 +393,10 @@
     var seen; try { seen = sessionStorage.getItem("mc-chatpop"); } catch (_) {}
     if (seen) return;
     var model = $(".pp-model"); model = model ? model.textContent.trim() : "";
-    var msg = FR ? (model ? "Envoyez-moi votre port : je vous réponds avec le prix du " + model + " livré là-bas."
-                          : "Envoyez-moi votre port et les modèles voulus : je vous réponds avec les prix livrés à votre port.")
-                 : (model ? "Send me your port and I will reply with the price of the " + model + " delivered there."
-                          : "Send me your port and the models you want, and I will reply with prices delivered there.");
+    var msg = FR ? (model ? "Quel est votre port ? Je vous envoie le prix du " + model + " livré là-bas."
+                          : "Envoyez-moi vos modèles et votre port, je vous envoie les prix.")
+                 : (model ? "Which port do you ship to? I'll send you the " + model + " price delivered there."
+                          : "Send me your models and port, and I'll send you prices.");
     var shown = false;
     // never on top of the banner: while the first screen is still in view, wait until the visitor scrolls past it
     function pastBanner() { return (window.scrollY || 0) > (hero ? hero.offsetHeight : innerHeight) * 0.8; }
@@ -409,7 +409,7 @@
       box.className = "chatpop"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", FR ? "Discuter sur WhatsApp" : "Chat on WhatsApp");
       box.innerHTML = '<div class="chatpop-h"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><div><strong>Michael Wu</strong><small></small></div><button type="button" class="chatpop-x"></button></div>' +
         '<div class="chatpop-b"><p></p></div><a class="btn" data-wa rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg></a>';
-      $("small", box).textContent = FR ? "Responsable export, sur WhatsApp" : "Overseas manager, on WhatsApp";
+      $("small", box).textContent = FR ? "Responsable export" : "Overseas manager";
       $(".chatpop-x", box).textContent = "×"; $(".chatpop-x", box).setAttribute("aria-label", FR ? "Fermer" : "Close");
       $(".chatpop-b p", box).textContent = msg;
       var a = $("a", box); a.appendChild(doc.createTextNode(FR ? "Discuter sur WhatsApp" : "Chat with us on WhatsApp"));

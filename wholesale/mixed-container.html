@@ -5,17 +5,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Container quote for WCs, basins and sets | MaxCeramic</title>
-<meta name="description" content="List the WCs, basins and sets you want, with rough quantities and your port. We reply with a pro forma: price per model, carton sizes and container loading.">
+<meta name="description" content="Get a container price for WCs, wash basins and sets from our Chaozhou factory. We reply with a pro forma: price per model, carton sizes and loading.">
 <meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://www.maxceramic.com/wholesale/mixed-container">
-<meta property="og:type" content="website"><meta property="og:title" content="Container quote for WCs, basins and sets | MaxCeramic"><meta property="og:description" content="List the WCs, basins and sets you want, with rough quantities and your port. We reply with a pro forma: price per model, carton sizes and container loading."><meta property="og:url" content="https://www.maxceramic.com/wholesale/mixed-container">
+<meta property="og:type" content="website"><meta property="og:title" content="Container quote for WCs, basins and sets | MaxCeramic"><meta property="og:description" content="Get a container price for WCs, wash basins and sets from our Chaozhou factory. We reply with a pro forma: price per model, carton sizes and loading."><meta property="og:url" content="https://www.maxceramic.com/wholesale/mixed-container">
 <link rel="icon" type="image/png" href="../assets/favicon-64.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/libre-franklin-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/buyer-list.css">
 <link rel="stylesheet" href="../assets/site.css">
 <script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion');</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Container quote for WCs, basins and sets | MaxCeramic","url":"https://www.maxceramic.com/wholesale/mixed-container","description":"List the WCs, basins and sets you want, with rough quantities and your port. We reply with a pro forma: price per model, carton sizes and container loading."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Container quote for WCs, basins and sets | MaxCeramic","url":"https://www.maxceramic.com/wholesale/mixed-container","description":"Get a container price for WCs, wash basins and sets from our Chaozhou factory. We reply with a pro forma: price per model, carton sizes and loading."}</script>
 <style>
 .tool{padding-top:48px}
 .tool-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:72px;align-items:start}
@@ -76,7 +76,6 @@
     </nav>
     <div class="top-side">
       <a class="top-lang" href="../fr/" hreflang="fr" lang="fr">Français</a>
-      <a class="top-wa" data-wa href="https://wa.me/8615989179080" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span>+86 159 8917 9080</span></a>
       <button class="qtab" type="button" data-qtab aria-label="Open your quote list">Quote list <b data-qcount></b></button>
       <button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false" data-menu>Menu</button>
     </div>
@@ -135,7 +134,7 @@
 </div>
 <div class="tool-actions"><button class="btn" type="submit">Send by email</button><button class="btn btn-line" type="button" id="wa-quote">Send on WhatsApp</button><button class="tool-text" type="button" id="copy-quote">Copy the list</button><button class="tool-text" type="button" id="download-quote">Download quote CSV</button></div>
 <p class="status" role="status" id="quote-status" aria-live="polite"></p>
-<textarea class="output" id="quote-output" aria-label="Quote request text for manual copying" readonly></textarea>
+<textarea class="output" id="quote-output" aria-label="Your list as text" readonly></textarea>
 </section></form></div>
 <aside class="side tool-result" aria-label="Your list"><div class="card"><h2>Your list</h2><p><strong id="summary-models">0</strong> models</p><p><strong id="summary-units">0</strong> pieces</p></div>
 <p class="side-more"><a class="link" href="importer-order-guide">How an order runs, step by step</a></p></aside>
@@ -211,7 +210,7 @@
     } catch (e) { return []; }
   }
   function addLine(value) {
-    if (lines.children.length >= 30) { status.textContent = "Up to 30 lines per list. Send the rest in a second list."; return; }
+    if (lines.children.length >= 30) { status.textContent = "Up to 30 lines per list."; return; }
     value = value || {};
     var row = document.createElement("div"); row.className = "line";
     var modelField = document.createElement("div"); modelField.className = "field";
@@ -223,7 +222,7 @@
     var qtyLabel = document.createElement("label"); qtyLabel.textContent = FR ? "Pièces" : "Pieces"; qtyLabel.htmlFor = model.id + "-qty";
     var qty = document.createElement("input"); qty.type = "number"; qty.min = "1"; qty.max = "999999"; qty.step = "1"; qty.placeholder = ""; qty.required = false; qty.value = value.qty || ""; qty.id = model.id + "-qty";
     qtyField.appendChild(qtyLabel); qtyField.appendChild(qty);
-    var remove = document.createElement("button"); remove.type = "button"; remove.className = "remove"; remove.setAttribute("aria-label", "Remove product row"); remove.textContent = "×";
+    var remove = document.createElement("button"); remove.type = "button"; remove.className = "remove"; remove.setAttribute("aria-label", "Remove"); remove.textContent = "×";
     remove.addEventListener("click", function () { if (lines.children.length > 1) row.remove(); else { model.value = ""; qty.value = ""; spec.value = ""; } saveDraft(); });
     var specField = document.createElement("div"); specField.className = "field mc-line-spec";
     var specLabel = document.createElement("label");
@@ -231,7 +230,7 @@
     var spec = document.createElement("input");
     spec.type = "text";
     spec.maxLength = 240;
-    spec.placeholder = "e.g. S-trap 300 mm, white";
+    spec.placeholder = "S-trap 300 mm, white";
     spec.value = typeof value.spec === "string" ? value.spec.slice(0,240) : "";
     spec.id = model.id + "-spec"; specLabel.htmlFor = spec.id;
     specField.appendChild(specLabel); specField.appendChild(spec);
@@ -300,14 +299,14 @@
       }
     } catch (e) {
       var problem = document.getElementById("plannerImportStatus");
-      if (problem) problem.textContent = "Unable to import the local packing plan; you can copy it directly from the planner.";
+      if (problem) problem.textContent = "Could not bring in the cartons from the load planner. Copy them from the planner.";
     }
   }
   if (incomingModel && incomingModel.trim()) {
     incomingModel = incomingModel.trim().slice(0, 150);
     if (!selected.some(function (x) { return x.model.toLowerCase() === incomingModel.toLowerCase(); })) {
       if (selected.length < 30) selected.unshift({ model: incomingModel, qty: "", spec: "" });
-      else status.textContent = "Your buying list already has 30 product lines. Remove a line before adding " + incomingModel + ".";
+      else status.textContent = "Your list already has 30 product lines. Remove one to add " + incomingModel + ".";
     }
   }
   if (query.get("request") === "drawing" && incomingModel) {
@@ -332,7 +331,7 @@
       window.history.replaceState(null, "", url.pathname + url.search + url.hash);
     }
     saveDraft();
-    status.textContent = "Model list cleared on this device. Add new products to start again.";
+    status.textContent = "List cleared.";
   });
   window.addEventListener("pageshow", function (event) {
     if (!event.persisted) return;
@@ -361,7 +360,7 @@
       if (blank) blank.value = model;
       else addLine({model:model,qty:""});
       saveDraft();
-      status.textContent = model + " added to your list. Add a quantity when known.";
+      status.textContent = model + " added.";
     });
   });
   function quoteText() {
@@ -387,7 +386,7 @@
     saveDraft();
     var modelInputs = Array.from(lines.querySelectorAll(".line .field:first-child input"));
     if (!modelInputs.length || !modelInputs.every(function (item) { return item.value.trim(); })) {
-      status.textContent = "Enter at least one product model or category."; 
+      status.textContent = "Add at least one model.";
       var first = modelInputs.find(function (item) { return !item.value.trim(); });
       if (first) first.focus();
       return false;
@@ -398,12 +397,12 @@
       return !Number.isInteger(n) || n < 1 || n > 999999;
     });
     if (badQty) {
-      status.textContent = "Enter a positive whole number for each estimated unit quantity, or leave it blank.";
+      status.textContent = "Pieces must be a whole number.";
       badQty.focus();
       return false;
     }
     if (requireContact && !form.reportValidity()) {
-      status.textContent = "Complete the required buyer contact and destination fields to open the email draft.";
+      status.textContent = "Fill in country, company and email.";
       return false;
     }
     return true;
@@ -416,11 +415,11 @@
     output.value = text; output.style.display = "block";
     var draftLink = "mailto:sales@maxceramic.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(text);
     if (draftLink.length > 1900) {
-      status.textContent = "Your request is too long for a reliable email-draft link. Copy the details or download the CSV, then email sales@maxceramic.com.";
+      status.textContent = "The list is too long for an email link. Copy it or download the CSV and email it to sales@maxceramic.com.";
       return;
     }
     window.location.href = draftLink;
-    status.textContent = "Your email application should open with a prepared draft. Please review and send it; no request has been submitted automatically.";
+    status.textContent = "Check the draft in your email app and send it.";
   });
   document.getElementById("download-quote").addEventListener("click", function () {
     if (!valid(false)) return;
@@ -450,15 +449,15 @@
     link.click();
     link.remove();
     setTimeout(function () { URL.revokeObjectURL(objectUrl); }, 3000);
-    status.textContent = "CSV downloaded to your device. Email it to sales@maxceramic.com for a quotation.";
+    status.textContent = "CSV downloaded. Email it to sales@maxceramic.com.";
   });
   document.getElementById("copy-quote").addEventListener("click", function () {
     if (!valid(false)) return;
     var text = quoteText();
     output.value = text;
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { status.textContent = "Copied. Paste the request into your preferred email or message app."; output.style.display = "none"; }).catch(function () { output.style.display = "block"; output.focus(); output.select(); status.textContent = "Select and copy the request below."; });
-    } else { output.style.display = "block"; output.focus(); output.select(); status.textContent = "Select and copy the request below."; }
+      navigator.clipboard.writeText(text).then(function () { status.textContent = "Copied."; output.style.display = "none"; }).catch(function () { output.style.display = "block"; output.focus(); output.select(); status.textContent = "Select and copy the list below."; });
+    } else { output.style.display = "block"; output.focus(); output.select(); status.textContent = "Select and copy the list below."; }
   });
   document.getElementById("wa-quote").addEventListener("click", function () {
     if (!valid(false)) return;

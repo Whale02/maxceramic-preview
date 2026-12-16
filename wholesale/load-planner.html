@@ -5,10 +5,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Container load planner for WCs and basins | MaxCeramic</title>
-<meta name="description" content="Add up the carton volume and weight of the WCs and basins in your order, see how full a 20GP or 40HQ gets, and send the list to us for a quote.">
+<meta name="description" content="Add up the carton volume and weight of your WC and basin order and see how full a 20GP or 40HQ gets.">
 <meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://www.maxceramic.com/wholesale/load-planner">
-<meta property="og:type" content="website"><meta property="og:title" content="Container load planner for WCs and basins | MaxCeramic"><meta property="og:description" content="Add up the carton volume and weight of the WCs and basins in your order, see how full a 20GP or 40HQ gets, and send the list to us for a quote."><meta property="og:url" content="https://www.maxceramic.com/wholesale/load-planner">
+<meta property="og:type" content="website"><meta property="og:title" content="Container load planner for WCs and basins | MaxCeramic"><meta property="og:description" content="Add up the carton volume and weight of your WC and basin order and see how full a 20GP or 40HQ gets."><meta property="og:url" content="https://www.maxceramic.com/wholesale/load-planner">
 <link rel="icon" type="image/png" href="../assets/favicon-64.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/libre-franklin-var-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -78,7 +78,6 @@
     </nav>
     <div class="top-side">
       <a class="top-lang" href="../fr/" hreflang="fr" lang="fr">Français</a>
-      <a class="top-wa" data-wa href="https://wa.me/8615989179080" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span>+86 159 8917 9080</span></a>
       <button class="qtab" type="button" data-qtab aria-label="Open your quote list">Quote list <b data-qcount></b></button>
       <button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false" data-menu>Menu</button>
     </div>
@@ -106,14 +105,14 @@
 </header>
 <main id="main" class="pg">
 <nav class="crumbs wrap" aria-label="Breadcrumb"><a href="../">Home</a><span aria-hidden="true">/</span><span aria-current="page">Load planner</span></nav>
-<header class="pg-head wrap"><h1>Carton volume and weight for your container</h1><p class="pg-lead">Add up carton volume and weight, and see what fits a 20GP or a 40HQ.</p></header>
+<header class="pg-head wrap"><h1>Carton volume and weight for your container</h1><p class="pg-lead">See what fits a 20GP or a 40HQ.</p></header>
 <div class="tool wrap"><div class="tool-grid"><div>
-<section aria-labelledby="pack-head"><h2 id="pack-head">Your cartons</h2><p>Sizes in cm, weight in kg per carton.</p>
+<section aria-labelledby="pack-head"><h2 id="pack-head">Your cartons</h2>
 <div class="carton-head" aria-hidden="true"><span>Model</span><span>Buyer, if shared</span><span>Cartons</span><span>Length, cm</span><span>Width, cm</span><span>Height, cm</span><span>kg per carton</span><span></span></div>
 <div id="packing-lines"></div>
 <div class="tool-actions"><button class="btn btn-line" id="add-line" type="button">Add a line</button><button class="tool-text" id="clear-lines" type="button">Clear all lines</button></div>
 </section>
-<section aria-labelledby="container-head"><h2 id="container-head">Your container</h2><p>The usable volume and weight your forwarder gives you.</p>
+<section aria-labelledby="container-head"><h2 id="container-head">Your container</h2>
 <div class="fields"><div class="field"><label for="capacity-cbm">Usable volume, m³</label><input id="capacity-cbm" inputmode="decimal" type="number" min="0.01" max="150" step="0.01" placeholder="From your forwarder"></div><div class="field"><label for="capacity-kg">Usable weight, kg</label><input id="capacity-kg" inputmode="decimal" type="number" min="1" max="40000" step="1" placeholder="From your forwarder"></div></div>
 </section>
 <section aria-labelledby="next-head"><h2 id="next-head">Send it to us</h2>
@@ -122,7 +121,7 @@
 </section>
 </div>
 <aside class="tool-result" aria-labelledby="calc-title"><h2 id="calc-title">Totals</h2>
-<p id="partial-note" class="tool-note">Add a model and its number of cartons to start.</p>
+<p id="partial-note" class="tool-note">Add a model and its cartons.</p>
 <div id="plan-result" hidden>
 <dl class="tool-figs">
 <div><dt>Lines</dt><dd id="m-lines">0</dd></div>
@@ -201,7 +200,7 @@ function createField(name,label,options){
  const div=document.createElement("div");div.className="field";
  const lab=document.createElement("label");lab.className="tiny";lab.textContent=label;
  let control=document.createElement("input");
- control.name=name;control.type=name==="model"||name==="buyer"?"text":"number";control.placeholder=name==="model"?"e.g. T-168":"";
+ control.name=name;control.type=name==="model"||name==="buyer"?"text":"number";control.placeholder=name==="model"?"T-168":"";
  if(control.type==="number"){control.min=name==="cartons"?"1":"0";control.step=name==="cartons"?"1":"any";control.inputMode=name==="cartons"?"numeric":"decimal"}
  if(name==="model")control.maxLength=150;if(name==="buyer")control.maxLength=30;
  div.appendChild(lab);div.appendChild(control);
@@ -219,7 +218,7 @@ function addLine(source){
   part.querySelector("label").htmlFor=input.id;
   row.appendChild(part);
  });
- const remove=document.createElement("button");remove.type="button";remove.textContent="×";remove.setAttribute("aria-label","Remove this line");
+ const remove=document.createElement("button");remove.type="button";remove.textContent="×";remove.setAttribute("aria-label","Remove");
  remove.addEventListener("click",function(){row.remove();if(!host.children.length)addLine();calculate()});
  row.appendChild(remove);host.appendChild(row);calculate();
 }
@@ -247,7 +246,7 @@ function calculate(){
  document.getElementById("m-cartons").textContent=String(cartons);
  document.getElementById("m-cbm").textContent=volume?round(volume,3):"0";
  document.getElementById("m-kg").textContent=kg?round(kg,1):"0";
- document.getElementById("partial-note").textContent=!cartons?"Add a model and its number of cartons to start.":missingVol||missingKg?"Some lines have no carton size or weight yet, so the totals are short.":"";
+ document.getElementById("partial-note").textContent=!cartons?"Add a model and its cartons.":missingVol||missingKg?"Some lines have no carton size or weight.":"";
  document.getElementById("plan-result").hidden=!cartons;
  [["cbm",volume,number(document.getElementById("capacity-cbm").value)],["kg",kg,number(document.getElementById("capacity-kg").value)]].forEach(function([type,val,cap]){
   const out=document.getElementById("m-util-"+type),bar=document.getElementById("bar-"+type);
@@ -285,9 +284,9 @@ document.getElementById("print-plan").addEventListener("click",function(){window
 document.getElementById("send-quote").addEventListener("click",function(){
  const entries=rows().filter(x=>x.model);
  if(!entries.length){status.textContent="Add at least one model first.";return}
- if(entries.some(x=>x.cartons&&(!Number.isInteger(Number(x.cartons))||Number(x.cartons)<1))){status.textContent="Cartons must be whole numbers, or left empty.";return}
+ if(entries.some(x=>x.cartons&&(!Number.isInteger(Number(x.cartons))||Number(x.cartons)<1))){status.textContent="Cartons must be a whole number.";return}
  try{localStorage.setItem(keys.handoff,JSON.stringify({rows:entries.slice(0,30),summary:brief()}))}
- catch(e){status.textContent="This browser cannot pass the list on. Copy it and send it to us on WhatsApp.";return}
+ catch(e){status.textContent="Could not pass the list on. Copy it and send it on WhatsApp.";return}
  window.location.href="mixed-container?from=load-planner";
 });
 const saved=safeArray(keys.plan);

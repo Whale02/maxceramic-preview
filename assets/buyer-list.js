@@ -134,7 +134,7 @@
     qty.inputMode = "numeric";
     qty.placeholder = t("Quantity", "Quantité");
     qty.value = item.qty;
-    qty.setAttribute("aria-label", t("Estimated units for ", "Quantité estimée pour ") + item.model);
+    qty.setAttribute("aria-label", t("Quantity of ", "Quantité de ") + item.model);
     qty.addEventListener("change", function () {
       if (qty.value.trim() && !goodQty(qty.value)) {
         announce(t("Enter a whole number.", "Indiquez un nombre entier."));
@@ -143,9 +143,9 @@
       }
       if (quantity(item.model, qty.value)) {
         item.qty = goodQty(qty.value);
-        announce(t("Quantity saved.", "Quantité enregistrée."));
+        announce(t("Saved.", "Enregistré."));
       }
-      else announce(t("Open the quote form to send your list.", "Ouvrez le formulaire de devis pour envoyer votre liste."));
+      else announce(t("Could not save.", "Impossible d'enregistrer."));
     });
     var del = document.createElement("button");
     del.type = "button"; del.textContent = t("Remove", "Retirer");
@@ -163,7 +163,6 @@
     spec.type = "text";
     spec.maxLength = 240;
     spec.value = item.spec || "";
-    spec.placeholder = t("S-trap 300 mm, your logo on the carton", "Sortie verticale 300 mm, votre logo sur le carton");
     spec.id = "mc-cart-spec-" + Math.random().toString(36).slice(2);
     label.htmlFor = spec.id;
     spec.addEventListener("change", function () {
@@ -193,7 +192,7 @@
       var name = link.getAttribute("data-cart-add") || "";
       var present = rows.some(function (row) { return normalize(row.model) === normalize(decodeSafe(name)); });
       link.classList.toggle("mc-cart-added", present);
-      link.setAttribute("aria-label", present ? decodeSafe(name) + t(" is in your buying list", " est dans votre sélection") : t("Add ", "Ajouter ") + decodeSafe(name) + t(" to your buying list", " à votre sélection"));
+      link.setAttribute("aria-label", present ? decodeSafe(name) + t(" is in your quote list", " est dans votre liste") : t("Add ", "Ajouter ") + decodeSafe(name) + t(" to your quote list", " à votre liste"));
       if (link.hasAttribute("data-mc-label")) {
         // keep the page's own wording for "+ Add" (Spanish, Arabic, Chinese pages are written in their language)
         if (!link.hasAttribute("data-mc-out")) link.setAttribute("data-mc-out", link.textContent);
@@ -271,7 +270,7 @@
     var result = add(model);
     if (result.ok) {
       event.preventDefault();
-      announce(result.added ? decodeSafe(model) + t(" added to your list.", " ajouté à votre sélection.") : decodeSafe(model) + t(" is already selected.", " est déjà sélectionné."));
+      announce(result.added ? decodeSafe(model) + t(" added to your list.", " ajouté à votre liste.") : decodeSafe(model) + t(" is already in your list.", " est déjà dans votre liste."));
     } else if (result.reason === "limit") {
       event.preventDefault();
       open(); announce(t("Up to 30 models in one list.", "30 modèles au plus dans une liste."));
