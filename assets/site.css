@@ -99,14 +99,14 @@ main{padding-top:var(--head)}
 
 /* Sections on white: uneven spacing on purpose, no dividing lines */
 .sec{padding-top:140px}
-.sec-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 56px;align-items:end;margin-bottom:44px}
+.sec-head{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:40px}
 .sec-head h2{grid-column:1;max-width:16em}
 .sec-head p{grid-column:1}
-.sec-head .link{grid-column:2;grid-row:1/3;align-self:end}
+.sec-head .link{font-size:16px}
 .sec-head h2{font-size:clamp(32px,3.1vw,44px);letter-spacing:-.025em}
 .sec-head p{color:var(--ink2);margin:0;max-width:40em}
 .sec-head .link{white-space:nowrap}
-.sec-head .sec-links{grid-column:2;grid-row:1/3;align-self:end;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.sec-head .sec-links{display:flex;flex-wrap:wrap;gap:8px 24px}
 .sec-head .sec-links .link{align-self:auto}
 .cat-pdf{grid-column:1/-1;margin:10px 0 0}
 
@@ -449,9 +449,6 @@ body.sub main{padding-top:calc(var(--head) + 1px)}
   .find{flex:1 1 auto}
   .find-cats{display:none}
   .hero-in{grid-template-columns:1fr;gap:8px;min-height:0;padding-top:40px}
-  .sec-head{grid-template-columns:1fr;gap:14px}
-  .sec-head .link{grid-column:1;grid-row:auto}
-  .sec-head .sec-links{grid-column:1;grid-row:auto;align-items:flex-start}
   .set-in{grid-template-columns:1fr;gap:40px}
   .load,.oem{grid-template-columns:1fr;gap:40px}
   .oem figure{justify-self:start;max-width:520px}
@@ -617,4 +614,10 @@ h1,h2,h3{letter-spacing:-.01em}
 .gc-all{margin:32px 0 0}
 @media (max-width:1000px){.guide-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.guide-cards strong{font-size:17px}}
-
+/* The floating WhatsApp button: a small square with the icon, so it never covers a product */
+.float-wa{width:52px;height:52px;padding:0;justify-content:center;font-size:0;gap:0}
+.float-wa svg{width:26px;height:26px}
+.guides a{grid-template-columns:minmax(0,1fr)}
+.cat-body.no-rail{display:block}
+/* Catalogue pages have their own search beside the filters */
+body:has([data-catalog]) .finder{display:none}

@@ -11,15 +11,15 @@
     hello: "Bonjour MaxCeramic, j'importe des sanitaires et je souhaite un devis.", list: "Ma liste :", port: "Port : ",
     none: "Aucun modèle pour l'instant", models: function (n) { return n + (n === 1 ? " modèle" : " modèles") + ", 40HQ mixte"; },
     cat: "Du catalogue", units: "Unités", unitsOf: "Unités de ", remove: "Retirer ",
-    need: "Indiquez votre nom, votre pays et votre port.",
-    mail: ["Bonjour MaxCeramic,", "Nom : ", "Société : ", "Pays et port : ", "Je suis : ", "Modèles et quantités :", "Merci de m'envoyer les prix, la taille des cartons et le plan de chargement.", "Demande de devis de "],
+    need: "Ajoutez vos modèles.",
+    mail: ["Bonjour MaxCeramic, merci de me faire un devis :", "Port : ", "Demande de devis"],
     nofind: "Aucun modèle trouvé. Demandez-nous sur WhatsApp."
   } : {
     hello: "Hello MaxCeramic, I import sanitary ware and would like a quote.", list: "My list:", port: "Port: ",
     none: "No models yet", models: function (n) { return n + (n === 1 ? " model" : " models") + ", 40HQ mixed"; },
     cat: "From the catalogue", units: "Units", unitsOf: "Units of ", remove: "Remove ",
-    need: "Add your name, country and port.",
-    mail: ["Hello MaxCeramic,", "Name: ", "Company: ", "Country and port: ", "I am: ", "Models and quantities:", "Please send prices, carton sizes and loading.", "Quote request from "],
+    need: "Add your models.",
+    mail: ["Hello MaxCeramic, please quote:", "Port: ", "Quote request"],
     nofind: "No model found. Ask us on WhatsApp."
   };
   var WA_HELLO = T.hello;
@@ -280,19 +280,13 @@
   if (ask) ask.addEventListener("submit", function (e) {
     e.preventDefault();
     var via = (e.submitter && e.submitter.value) || "wa", f = ask.elements, err = $("[data-ask-err]");
-    if (!f.name.value.trim() || !f.port.value.trim()) {
-      err.textContent = T.need;
-      (f.name.value.trim() ? f.port : f.name).focus(); return;
-    }
+    if (!f.models.value.trim()) { err.textContent = T.need; f.models.focus(); return; }
     err.textContent = "";
-    var M = T.mail, lines = [M[0], "", M[1] + f.name.value.trim()];
-    if (f.company.value.trim()) lines.push(M[2] + f.company.value.trim());
-    lines.push(M[3] + f.port.value.trim(), M[4] + f.role.value);
-    if (f.models.value.trim()) lines.push("", M[5], f.models.value.trim());
-    lines.push("", M[6]);
+    var M = T.mail, lines = [M[0], "", f.models.value.trim()];
+    if (f.port.value.trim()) lines.push("", M[1] + f.port.value.trim());
     var text = lines.join("\n");
     haptic();
-    if (via === "mail") location.href = "mailto:sales@maxceramic.com?subject=" + encodeURIComponent(T.mail[7] + (f.company.value.trim() || f.name.value.trim())) + "&body=" + encodeURIComponent(text);
+    if (via === "mail") location.href = "mailto:sales@maxceramic.com?subject=" + encodeURIComponent(T.mail[2]) + "&body=" + encodeURIComponent(text);
     else window.open(waHref(WA_MAIN, text), "_blank", "noopener");
   });
 

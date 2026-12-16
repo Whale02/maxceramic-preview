@@ -61,7 +61,7 @@
       <form class="find" role="search" action="../products/" data-find>
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="1.6"/></svg>
         <label class="vh" for="find-q">Find a model by number or type</label>
-        <input id="find-q" name="q" type="search" autocomplete="off" placeholder="Model number or type: T-168, WC set, wash basin" role="combobox" aria-expanded="false" aria-controls="find-list" aria-autocomplete="list">
+        <input id="find-q" name="q" type="search" autocomplete="off" placeholder="Model number" role="combobox" aria-expanded="false" aria-controls="find-list" aria-autocomplete="list">
         <ul class="find-list" id="find-list" role="listbox"></ul>
       </form>
       <nav class="find-cats" aria-label="Product types">
@@ -79,7 +79,7 @@
 </header>
 <main id="main" class="pg">
 <nav class="crumbs wrap" aria-label="Breadcrumb"><a href="../">Home</a><span aria-hidden="true">/</span><span aria-current="page">Container quote</span></nav>
-<header class="pg-head wrap"><h1 data-t="h1">Get a price for your container</h1><p class="pg-lead" data-t="lead">Add your models and your port. We reply with the price of each model.</p></header>
+<header class="pg-head wrap"><h1 data-t="h1">Get a price for your container</h1><p class="pg-lead" data-t="lead">We reply with the price of each model.</p></header>
 <section class="wrap q" aria-label="Your quote">
   <form id="quote-form" novalidate>
     <h2 data-t="models">Your models</h2>
@@ -130,11 +130,6 @@
         <li><a href="../solutions/distributor-programs">Distributors</a></li>
         <li><a href="../solutions/hotel-project-supply">Project supply</a></li>
         <li><a href="../insights/">Guides</a></li></ul></div>
-      <div><h2>Contact</h2><ul>
-        <li><a data-wa href="https://wa.me/8615989179080" rel="noopener">WhatsApp +86 159 8917 9080</a></li>
-        <li><a href="mailto:sales@maxceramic.com">sales@maxceramic.com</a></li>
-        <li><a href="tel:+867686926192">Factory +86 768 6926 192</a></li>
-        <li><a href="tel:+862028991633">Showroom +86 20 2899 1633</a></li></ul></div>
     </div>
     <div class="foot-base"><span>© 2026 MaxCeramic</span><nav aria-label="Languages"><a href="../" hreflang="en">English</a><a href="../fr/" hreflang="fr" lang="fr">Français</a><a href="../es/" hreflang="es" lang="es">Español</a><a href="../pt/" hreflang="pt" lang="pt">Português</a><a href="../ar/" hreflang="ar" lang="ar">العربية</a><a href="../pl/" hreflang="pl" lang="pl">Polski</a><a href="../zh-CN/" hreflang="zh-CN" lang="zh-CN">中文</a></nav></div>
   </div>
@@ -153,7 +148,7 @@
   var WA = "8615989179080", MAIL = "sales@maxceramic.com";
   var params = new URLSearchParams(location.search);
   var FR = params.get("lang") === "fr";
-  var T = FR ? {h1: "Demandez le prix de votre conteneur", lead: "Ajoutez vos modèles et votre port. Nous répondons avec le prix de chaque modèle.",
+  var T = FR ? {h1: "Demandez le prix de votre conteneur", lead: "Nous répondons avec le prix de chaque modèle.",
                models: "Vos modèles", add: "+ Ajouter un modèle", all: "Tous les modèles", port: "Votre port", wa: "Envoyer sur WhatsApp", mail: "Envoyer par e-mail",
                model: "Modèle", qty: "Quantité", remove: "Retirer", need: "Ajoutez au moins un modèle.",
                hello: "Bonjour MaxCeramic, merci de me faire un devis :", portLine: "Port : ", subject: "Demande de devis"}

@@ -12,7 +12,7 @@
   var LEGACY = "maxceramic-rfq";
   var LIMIT = 30;
   var script = document.currentScript;
-  var quoteUrl = (script && script.getAttribute("data-quote-url")) || "wholesale/mixed-container";
+  var WA = "8615989179080";
   var host, trigger, drawer, backdrop, itemsHost, total, note, priorFocus;
   var lang = (script && script.getAttribute("data-language")) ||
     (document.documentElement && document.documentElement.lang) || "en";
@@ -155,23 +155,7 @@
       if (remove(item.model)) announce(item.model + t(" removed.", " retiré."));
     });
     controls.appendChild(qty); controls.appendChild(del);
-    var specWrap = document.createElement("div");
-    specWrap.className = "mc-cart-spec";
-    var label = document.createElement("label");
-    label.textContent = t("Outlet, finish or packing", "Sortie, finition ou emballage");
-    var spec = document.createElement("input");
-    spec.type = "text";
-    spec.maxLength = 240;
-    spec.value = item.spec || "";
-    spec.id = "mc-cart-spec-" + Math.random().toString(36).slice(2);
-    label.htmlFor = spec.id;
-    spec.addEventListener("change", function () {
-      if (specification(item.model, spec.value)) announce(t("Saved.", "Enregistré."));
-      else announce(t("Could not save.", "Impossible d'enregistrer."));
-    });
-    specWrap.appendChild(label);
-    specWrap.appendChild(spec);
-    li.appendChild(copy); li.appendChild(controls); li.appendChild(specWrap);
+    li.appendChild(copy); li.appendChild(controls);
     return li;
   }
   function render() {
@@ -185,8 +169,7 @@
     rows.forEach(function (row) { itemsHost.appendChild(makeRow(row)); });
     var empty = drawer.querySelector("[data-mc-empty]");
     empty.hidden = n > 0;
-    var checkout = drawer.querySelector("[data-mc-to-quote]");
-    checkout.textContent = n ? t("Continue to quote", "Continuer vers le devis") : t("Start a quote", "Commencer un devis");
+    drawer.querySelector(".mc-cart-send").hidden = n === 0;
     // Update static CTAs from other script-powered product listings in this tab.
     document.querySelectorAll("[data-cart-add]").forEach(function (link) {
       var name = link.getAttribute("data-cart-add") || "";
@@ -224,14 +207,14 @@
     host = document.createElement("div"); host.id = "mc-cart-layer";
     host.innerHTML = '<button class="mc-cart-trigger" type="button" hidden aria-haspopup="dialog" aria-controls="mc-cart-panel" aria-expanded="false"><span class="mc-cart-symbol" aria-hidden="true">▣</span><span>Quote list</span><span class="mc-cart-count" data-mc-count>0</span></button>' +
       '<div class="mc-cart-backdrop" hidden data-mc-backdrop></div>' +
-      '<aside class="mc-cart-panel" id="mc-cart-panel" role="dialog" aria-modal="true" aria-labelledby="mc-cart-title" hidden><header class="mc-cart-header"><div><h2 id="mc-cart-title">Your quote list</h2><p data-mc-total></p></div><button class="mc-cart-close" type="button" aria-label="Close the quote list" data-mc-close>×</button></header><ul class="mc-cart-items" data-mc-items></ul><p class="mc-cart-empty" data-mc-empty>No models yet.</p><div class="mc-cart-actions"><a data-mc-to-quote class="mc-cart-quote">Continue to quote</a><button type="button" class="mc-cart-clear" data-mc-clear>Clear list</button></div><p class="mc-cart-live" aria-live="polite" data-mc-note></p></aside>';
+      '<aside class="mc-cart-panel" id="mc-cart-panel" role="dialog" aria-modal="true" aria-labelledby="mc-cart-title" hidden><header class="mc-cart-header"><div><h2 id="mc-cart-title">Your quote list</h2><p data-mc-total></p></div><button class="mc-cart-close" type="button" aria-label="Close the quote list" data-mc-close>×</button></header><ul class="mc-cart-items" data-mc-items></ul><p class="mc-cart-empty" data-mc-empty>No models yet.</p><div class="mc-cart-send"><label for="mc-port">Your port</label><input id="mc-port" maxlength="120" autocomplete="address-level2" placeholder="Lagos"><div class="mc-cart-actions"><button type="button" class="mc-cart-quote" data-mc-wa>Send on WhatsApp</button><button type="button" class="mc-cart-clear" data-mc-mail>Send by email</button></div></div><p class="mc-cart-live" aria-live="polite" data-mc-note></p></aside>';
     document.body.appendChild(host);
     if (french) {
       var labels = [
         [".mc-cart-trigger span:nth-child(2)", "Ma liste"],
         ["#mc-cart-title", "Votre liste"],
         [".mc-cart-empty", "Aucun modèle pour l'instant."],
-        [".mc-cart-clear", "Vider la liste"]
+        ["label[for=mc-port]", "Votre port"], ["[data-mc-wa]", "Envoyer sur WhatsApp"], ["[data-mc-mail]", "Envoyer par e-mail"]
       ];
       labels.forEach(function (pair) { var el = host.querySelector(pair[0]); if (el) el.textContent = pair[1]; });
       var x = host.querySelector("[data-mc-close]"); if (x) x.setAttribute("aria-label", "Fermer la liste");
@@ -242,12 +225,25 @@
     itemsHost = host.querySelector("[data-mc-items]");
     total = host.querySelector("[data-mc-total]");
     note = host.querySelector("[data-mc-note]");
-    drawer.querySelector("[data-mc-to-quote]").href = quoteUrl;
     trigger.addEventListener("click", open);
     backdrop.addEventListener("click", close);
     drawer.querySelector("[data-mc-close]").addEventListener("click", close);
-    drawer.querySelector("[data-mc-clear]").addEventListener("click", function () {
-      if (clear()) announce(t("List cleared.", "Liste vidée."));
+    var port = drawer.querySelector("#mc-port");
+    try { port.value = localStorage.getItem("maxceramic-port") || ""; } catch (_) {}
+    port.addEventListener("input", function () { try { localStorage.setItem("maxceramic-port", port.value.trim()); } catch (_) {} });
+    function message() {
+      var out = [t("Hello MaxCeramic, please quote:", "Bonjour MaxCeramic, merci de me faire un devis :")];
+      list().forEach(function (r) { out.push(r.model + (r.qty ? " × " + r.qty : "") + (r.spec ? " (" + r.spec + ")" : "")); });
+      out.push("", t("Port: ", "Port : ") + port.value.trim());
+      return out.join("\n");
+    }
+    drawer.querySelector("[data-mc-wa]").addEventListener("click", function () {
+      if (!list().length) return;
+      window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(message()), "_blank", "noopener");
+    });
+    drawer.querySelector("[data-mc-mail]").addEventListener("click", function () {
+      if (!list().length) return;
+      location.href = "mailto:sales@maxceramic.com?subject=" + encodeURIComponent(t("Quote request", "Demande de devis")) + "&body=" + encodeURIComponent(message());
     });
     drawer.addEventListener("keydown", function (e) {
       if (e.key !== "Tab") return;

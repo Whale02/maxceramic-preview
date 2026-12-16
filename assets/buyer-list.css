@@ -33,3 +33,7 @@ body.mc-cart-open{overflow:hidden}
 [data-cart-add]:focus-visible,#mc-cart-layer button:focus-visible,#mc-cart-layer a:focus-visible,#mc-cart-layer input:focus-visible{outline:2px solid #141414;outline-offset:2px}
 @media (max-width:620px){#mc-cart-layer .mc-cart-panel{padding:22px 18px max(22px,env(safe-area-inset-bottom))}}
 @media (prefers-reduced-motion:reduce){#mc-cart-layer *{transition:none!important;animation:none!important}}
+#mc-cart-layer .mc-cart-send{margin-top:auto;padding-top:20px}
+#mc-cart-layer .mc-cart-send label{display:block;font-size:15px;font-weight:600;color:#141414;margin-bottom:8px}
+#mc-cart-layer .mc-cart-send .mc-cart-actions{margin-top:14px;padding-top:0}
+
