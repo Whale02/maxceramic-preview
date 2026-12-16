@@ -1,7 +1,0 @@
-/* gentle typography and elimination of decorative micro-headings on public subpages. */
-main .eyebrow,main .editorial-kicker, main .editorial-library>.shell>.eyebrow{display:none!important}
-main h1,main h2,main h3{font-family:'Helvetica Neue','Segoe UI',Arial,sans-serif!important;letter-spacing:-.047em!important;font-weight:480!important}
-body.editorial-subpage header.top .quote{border-radius:24px!important;text-transform:none!important;letter-spacing:0!important}
-body.editorial-subpage .editorial-library-img,body.editorial-subpage .editorial-library-feature{border-radius:20px!important}
-body.editorial-subpage .editorial-library-filters button{border-radius:16px!important}
-body.editorial-subpage .editorial-library-feature span{font-size:12px!important;letter-spacing:0!important;text-transform:none!important;color:#696f69!important}
