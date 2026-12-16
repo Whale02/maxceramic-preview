@@ -106,20 +106,19 @@
 </header>
 <main id="main" class="pg">
 <nav class="crumbs wrap" aria-label="Breadcrumb"><a href="../">Home</a><span aria-hidden="true">/</span><span aria-current="page">Load planner</span></nav>
-<header class="pg-head wrap"><h1>Carton volume and weight for your container</h1><p class="pg-lead">Put in each model, how many cartons, and the carton size and weight from our pro forma. The planner adds up the cubic metres and kilograms, so you and your forwarder can see whether the mix fits a 20GP or a 40HQ.</p></header>
+<header class="pg-head wrap"><h1>Carton volume and weight for your container</h1><p class="pg-lead">Add up carton volume and weight, and see what fits a 20GP or a 40HQ.</p></header>
 <div class="tool wrap"><div class="tool-grid"><div>
-<section aria-labelledby="pack-head"><h2 id="pack-head">Your cartons</h2><p>Sizes in centimetres, weight in kilograms per carton. Fill in the buyer only if several importers share the container.</p>
+<section aria-labelledby="pack-head"><h2 id="pack-head">Your cartons</h2><p>Sizes in cm, weight in kg per carton.</p>
 <div class="carton-head" aria-hidden="true"><span>Model</span><span>Buyer, if shared</span><span>Cartons</span><span>Length, cm</span><span>Width, cm</span><span>Height, cm</span><span>kg per carton</span><span></span></div>
 <div id="packing-lines"></div>
 <div class="tool-actions"><button class="btn btn-line" id="add-line" type="button">Add a line</button><button class="tool-text" id="clear-lines" type="button">Clear all lines</button></div>
 </section>
-<section aria-labelledby="container-head"><h2 id="container-head">Your container</h2><p>Optional. If your forwarder has given you the usable volume and weight for your route, put them in to see how full the container is.</p>
+<section aria-labelledby="container-head"><h2 id="container-head">Your container</h2><p>The usable volume and weight your forwarder gives you.</p>
 <div class="fields"><div class="field"><label for="capacity-cbm">Usable volume, m³</label><input id="capacity-cbm" inputmode="decimal" type="number" min="0.01" max="150" step="0.01" placeholder="From your forwarder"></div><div class="field"><label for="capacity-kg">Usable weight, kg</label><input id="capacity-kg" inputmode="decimal" type="number" min="1" max="40000" step="1" placeholder="From your forwarder"></div></div>
 </section>
-<section aria-labelledby="next-head"><h2 id="next-head">Send it to us</h2><p>Your models go into your quote list, and the carton list goes into the notes of the quote.</p>
+<section aria-labelledby="next-head"><h2 id="next-head">Send it to us</h2>
 <div class="tool-actions"><button type="button" class="btn" id="send-quote">Use this in my quote</button><button type="button" class="btn btn-line" id="copy-plan">Copy the list</button><button type="button" class="tool-text" id="print-plan">Print</button></div>
 <p id="planner-status" class="status" role="status" aria-live="polite"></p>
-<p class="tool-note">Your list stays on this device until you send it.</p>
 </section>
 </div>
 <aside class="tool-result" aria-labelledby="calc-title"><h2 id="calc-title">Totals</h2>

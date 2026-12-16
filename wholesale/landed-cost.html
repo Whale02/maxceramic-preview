@@ -92,12 +92,12 @@
 </header>
 <main id="main" class="pg">
 <nav class="crumbs wrap" aria-label="Breadcrumb"><a href="../">Home</a><span aria-hidden="true">/</span><span aria-current="page">Landed cost worksheet</span></nav>
-<header class="pg-head wrap"><h1>What each piece costs at your warehouse</h1><p class="pg-lead">Put in our price for the goods, the freight and your costs at the port. The worksheet adds them up and shows the cost of each WC or basin when it reaches your warehouse, and what you keep at your selling price.</p></header>
+<header class="pg-head wrap"><h1>What each piece costs at your warehouse</h1><p class="pg-lead">What each WC or basin costs once it reaches your warehouse.</p></header>
 <div class="tool wrap"><div class="tool-grid"><div>
 <section aria-labelledby="goods-head"><h2 id="goods-head">The goods</h2><div class="fields">
 <div class="field"><label for="goods">Our price for the goods, USD</label><input type="number" id="goods" min="0" step="0.01" inputmode="decimal" placeholder="Total on the pro forma"></div>
 <div class="field"><label for="units">Number of pieces</label><input type="number" id="units" min="1" step="1" inputmode="numeric" placeholder="All models together"></div>
-</div><p class="tool-note">If our price is CIF, sea freight and insurance are already in it. Leave them empty below.</p></section>
+</div><p class="tool-note">With a CIF price, leave sea freight and insurance empty.</p></section>
 <section aria-labelledby="freight-head"><h2 id="freight-head">Freight, USD</h2><div class="fields">
 <div class="field"><label for="freight">Sea freight</label><input type="number" id="freight" min="0" step="0.01" inputmode="decimal"></div>
 <div class="field"><label for="insurance">Insurance</label><input type="number" id="insurance" min="0" step="0.01" inputmode="decimal"></div>
@@ -112,16 +112,16 @@
 <div class="field"><label for="inland">Truck to your warehouse</label><input type="number" id="inland" min="0" step="0.01" inputmode="decimal"></div>
 <div class="field"><label for="risk">Set aside for breakage and exchange rate</label><input type="number" id="risk" min="0" step="0.01" inputmode="decimal"></div>
 </div></section>
-<section aria-labelledby="resale-head"><h2 id="resale-head">Your selling price</h2><p>Optional. Shows what you keep on each piece.</p><div class="fields">
+<section aria-labelledby="resale-head"><h2 id="resale-head">Your selling price</h2><div class="fields">
 <div class="field"><label for="sellprice">Selling price per piece, USD</label><input type="number" id="sellprice" min="0" step="0.01" inputmode="decimal"></div>
-<div class="field"><label for="local-rate">Your currency per US dollar</label><input type="number" id="local-rate" min="0" step="0.0001" inputmode="decimal" placeholder="For example naira per dollar"></div>
+<div class="field"><label for="local-rate">Your currency per US dollar</label><input type="number" id="local-rate" min="0" step="0.0001" inputmode="decimal" placeholder="Naira per dollar"></div>
 </div>
 <div class="tool-actions"><a class="btn" href="mixed-container">Ask us for a price</a><button type="button" class="btn btn-line" id="copy-estimate">Copy the figures</button><button type="button" class="tool-text" id="print-estimate">Print</button></div>
 <p id="cost-status" class="status" role="status" aria-live="polite"></p>
 </section>
 </div>
 <aside class="tool-result" aria-labelledby="total-h"><h2 id="total-h">Landed cost</h2>
-<p class="tool-note" id="lc-empty">The totals appear here as you fill in the figures.</p>
+<p class="tool-note" id="lc-empty">Totals appear here.</p>
 <div id="lc-result" hidden>
 <p class="lc-total" id="total">$0.00</p>
 <dl class="tool-figs">

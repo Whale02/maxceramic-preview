@@ -125,29 +125,27 @@
     copy.className = "mc-cart-row-meta";
     var model = document.createElement("strong");
     model.textContent = item.model;
-    var caption = document.createElement("small");
-    caption.textContent = t("Current price and specifications confirmed by sales", "Prix et caractéristiques confirmés lors du devis");
-    copy.appendChild(model); copy.appendChild(caption);
+    copy.appendChild(model);
     var controls = document.createElement("div");
     controls.className = "mc-cart-row-controls";
     var qty = document.createElement("input");
     qty.type = "number";
     qty.min = "1"; qty.max = "999999"; qty.step = "1";
     qty.inputMode = "numeric";
-    qty.placeholder = t("Units", "Unités");
+    qty.placeholder = t("Quantity", "Quantité");
     qty.value = item.qty;
     qty.setAttribute("aria-label", t("Estimated units for ", "Quantité estimée pour ") + item.model);
     qty.addEventListener("change", function () {
       if (qty.value.trim() && !goodQty(qty.value)) {
-        announce(t("Enter a whole number from 1 to 999999, or leave quantity empty.", "Indiquez un nombre entier de 1 à 999999, ou laissez ce champ vide."));
+        announce(t("Enter a whole number.", "Indiquez un nombre entier."));
         qty.value = item.qty;
         return;
       }
       if (quantity(item.model, qty.value)) {
         item.qty = goodQty(qty.value);
-        announce(t("Estimated quantity saved.", "Quantité estimée enregistrée."));
+        announce(t("Quantity saved.", "Quantité enregistrée."));
       }
-      else announce(t("Browser storage unavailable. Open the quote directly.", "Stockage indisponible. Ouvrez directement la demande de devis."));
+      else announce(t("Open the quote form to send your list.", "Ouvrez le formulaire de devis pour envoyer votre liste."));
     });
     var del = document.createElement("button");
     del.type = "button"; del.textContent = t("Remove", "Retirer");
@@ -160,17 +158,17 @@
     var specWrap = document.createElement("div");
     specWrap.className = "mc-cart-spec";
     var label = document.createElement("label");
-    label.textContent = t("Configuration / finish / packing (optional)", "Configuration / finition / emballage (facultatif)");
+    label.textContent = t("Outlet, finish or packing", "Sortie, finition ou emballage");
     var spec = document.createElement("input");
     spec.type = "text";
     spec.maxLength = 240;
     spec.value = item.spec || "";
-    spec.placeholder = t("e.g. S-trap 300 mm, OEM carton", "Ex. sortie S 300 mm, carton OEM");
+    spec.placeholder = t("S-trap 300 mm, your logo on the carton", "Sortie verticale 300 mm, votre logo sur le carton");
     spec.id = "mc-cart-spec-" + Math.random().toString(36).slice(2);
     label.htmlFor = spec.id;
     spec.addEventListener("change", function () {
-      if (specification(item.model, spec.value)) announce(t("Product requirements saved.", "Préférences produit enregistrées."));
-      else announce(t("Could not save requirements.", "Impossible d'enregistrer les préférences."));
+      if (specification(item.model, spec.value)) announce(t("Saved.", "Enregistré."));
+      else announce(t("Could not save.", "Impossible d'enregistrer."));
     });
     specWrap.appendChild(label);
     specWrap.appendChild(spec);
@@ -183,7 +181,7 @@
     var n = rows.length;
     trigger.hidden = n === 0;
     trigger.querySelector("[data-mc-count]").textContent = String(n);
-    total.textContent = n + (n === 1 ? t(" model reference", " référence") : t(" model references", " références"));
+    total.textContent = n + (n === 1 ? t(" model", " modèle") : t(" models", " modèles"));
     itemsHost.replaceChildren();
     rows.forEach(function (row) { itemsHost.appendChild(makeRow(row)); });
     var empty = drawer.querySelector("[data-mc-empty]");
@@ -225,21 +223,19 @@
   function mount() {
     if (!document.body || document.getElementById("mc-cart-layer")) return;
     host = document.createElement("div"); host.id = "mc-cart-layer";
-    host.innerHTML = '<button class="mc-cart-trigger" type="button" hidden aria-haspopup="dialog" aria-controls="mc-cart-panel" aria-expanded="false"><span class="mc-cart-symbol" aria-hidden="true">▣</span><span>Buying list</span><span class="mc-cart-count" data-mc-count>0</span></button>' +
+    host.innerHTML = '<button class="mc-cart-trigger" type="button" hidden aria-haspopup="dialog" aria-controls="mc-cart-panel" aria-expanded="false"><span class="mc-cart-symbol" aria-hidden="true">▣</span><span>Quote list</span><span class="mc-cart-count" data-mc-count>0</span></button>' +
       '<div class="mc-cart-backdrop" hidden data-mc-backdrop></div>' +
-      '<aside class="mc-cart-panel" id="mc-cart-panel" role="dialog" aria-modal="true" aria-labelledby="mc-cart-title" hidden><header class="mc-cart-header"><div><span class="mc-cart-eyebrow">MAXCERAMIC / WHOLESALE</span><h2 id="mc-cart-title">Your buying list.</h2><p data-mc-total></p></div><button class="mc-cart-close" type="button" aria-label="Close buying list" data-mc-close>×</button></header><p class="mc-cart-instructions">Combine model references before requesting a quote. Quantities are optional until confirmed.</p><ul class="mc-cart-items" data-mc-items></ul><p class="mc-cart-empty" data-mc-empty>No models selected yet. Explore the product catalogue to start.</p><div class="mc-cart-actions"><a data-mc-to-quote class="mc-cart-quote">Continue to quote</a><button type="button" class="mc-cart-clear" data-mc-clear>Clear list</button></div><p class="mc-cart-privacy">Model references, quantities and product preferences stay on this device. No company or contact information is saved.</p><p class="mc-cart-live" aria-live="polite" data-mc-note></p></aside>';
+      '<aside class="mc-cart-panel" id="mc-cart-panel" role="dialog" aria-modal="true" aria-labelledby="mc-cart-title" hidden><header class="mc-cart-header"><div><h2 id="mc-cart-title">Your quote list</h2><p data-mc-total></p></div><button class="mc-cart-close" type="button" aria-label="Close the quote list" data-mc-close>×</button></header><ul class="mc-cart-items" data-mc-items></ul><p class="mc-cart-empty" data-mc-empty>No models yet.</p><div class="mc-cart-actions"><a data-mc-to-quote class="mc-cart-quote">Continue to quote</a><button type="button" class="mc-cart-clear" data-mc-clear>Clear list</button></div><p class="mc-cart-live" aria-live="polite" data-mc-note></p></aside>';
     document.body.appendChild(host);
     if (french) {
       var labels = [
-        [".mc-cart-trigger span:nth-child(2)", "Sélection"],
-        ["#mc-cart-title", "Votre sélection."],
-        [".mc-cart-instructions", "Regroupez les références avant de demander un devis. Les quantités restent facultatives."],
-        [".mc-cart-empty", "Aucun modèle sélectionné. Explorez notre catalogue pour commencer."],
-        [".mc-cart-clear", "Effacer"],
-        [".mc-cart-privacy", "Références, quantités et préférences produit enregistrées uniquement sur cet appareil. Aucune coordonnée personnelle."]
+        [".mc-cart-trigger span:nth-child(2)", "Ma liste"],
+        ["#mc-cart-title", "Votre liste"],
+        [".mc-cart-empty", "Aucun modèle pour l'instant."],
+        [".mc-cart-clear", "Vider la liste"]
       ];
       labels.forEach(function (pair) { var el = host.querySelector(pair[0]); if (el) el.textContent = pair[1]; });
-      var x = host.querySelector("[data-mc-close]"); if (x) x.setAttribute("aria-label", "Fermer la sélection");
+      var x = host.querySelector("[data-mc-close]"); if (x) x.setAttribute("aria-label", "Fermer la liste");
     }
     trigger = host.querySelector(".mc-cart-trigger");
     drawer = host.querySelector(".mc-cart-panel");
@@ -252,7 +248,7 @@
     backdrop.addEventListener("click", close);
     drawer.querySelector("[data-mc-close]").addEventListener("click", close);
     drawer.querySelector("[data-mc-clear]").addEventListener("click", function () {
-      if (clear()) announce(t("Buying list cleared on this device.", "Sélection effacée sur cet appareil."));
+      if (clear()) announce(t("List cleared.", "Liste vidée."));
     });
     drawer.addEventListener("keydown", function (e) {
       if (e.key !== "Tab") return;
@@ -276,10 +272,9 @@
     if (result.ok) {
       event.preventDefault();
       announce(result.added ? decodeSafe(model) + t(" added to your list.", " ajouté à votre sélection.") : decodeSafe(model) + t(" is already selected.", " est déjà sélectionné."));
-      if (!result.added) open();
     } else if (result.reason === "limit") {
       event.preventDefault();
-      open(); announce(t("Maximum 30 models per request. Review your list or start a separate quote.", "Maximum 30 références par demande. Vérifiez votre sélection ou créez un autre devis."));
+      open(); announce(t("Up to 30 models in one list.", "30 modèles au plus dans une liste."));
     }
     // If storage is disabled, do not intercept anchors; their ?model= fallback still works.
   });

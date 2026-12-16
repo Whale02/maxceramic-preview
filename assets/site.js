@@ -458,13 +458,14 @@
     if (q && params.get("q")) q.value = params.get("q");
     function chosen(name) { return checks.filter(function (c) { return c.name === name && c.checked; }).map(function (c) { return c.value; }); }
     function apply(push) {
-      var types = chosen("type"), traps = chosen("trap"), mks = chosen("mk"), colour = chosen("colour").length > 0;
+      var types = chosen("type"), kinds = chosen("kind"), traps = chosen("trap"), rough = chosen("rough"), finish = chosen("finish");
       var text = (q && q.value || "").toLowerCase().replace(/[\s-]/g, ""), shown = 0;
       cards.forEach(function (c) {
         var ok = (!types.length || types.indexOf(c.dataset.group) > -1) &&
           (!traps.length || traps.some(function (t) { return c.dataset[t] === "1"; })) &&
-          (!mks.length || mks.some(function (m) { return c.dataset.mk.split("|").indexOf(m) > -1; })) &&
-          (!colour || c.dataset.colour === "1") &&
+          (!kinds.length || kinds.indexOf(c.dataset.kind) > -1) &&
+          (!rough.length || rough.some(function (m) { return (c.dataset.rough || "").split("|").indexOf(m) > -1; })) &&
+          (!finish.length || finish.indexOf(c.dataset.colour === "1" ? "colour" : "white") > -1) &&
           (!text || c.dataset.q.replace(/[\s-]/g, "").indexOf(text) > -1);
         c.hidden = !ok; if (ok) shown++;
       });
@@ -472,7 +473,7 @@
       if (empty) empty.hidden = shown > 0;
       if (push) {
         var p = new URLSearchParams();
-        ["type", "trap", "mk", "colour"].forEach(function (n) { var v = chosen(n); if (v.length) p.set(n, v.join(",")); });
+        ["type", "kind", "trap", "rough", "finish"].forEach(function (n) { var v = chosen(n); if (v.length) p.set(n, v.join(",")); });
         if (q && q.value.trim()) p.set("q", q.value.trim());
         history.replaceState(null, "", location.pathname + (p.toString() ? "?" + p : ""));
       }

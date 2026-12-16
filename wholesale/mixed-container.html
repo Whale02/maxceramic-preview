@@ -104,42 +104,40 @@
 </header>
 <main id="main" class="pg">
 <nav class="crumbs wrap" aria-label="Breadcrumb"><a href="../">Home</a><span aria-hidden="true">/</span><span aria-current="page">Container quote</span></nav>
-<header class="pg-head wrap tool-hero"><h1>Get a price for your container</h1><p class="pg-lead">Add the models and rough quantities, and tell us your port. We reply with a pro forma: the price of each model, the carton sizes and the loading for your container.</p></header>
+<header class="pg-head wrap tool-hero"><h1>Get a price for your container</h1><p class="pg-lead">Add your models and your port. We reply with the price of each model.</p></header>
 <div class="tool wrap"><div class="tool-grid"><div>
 <p class="tool-note" id="plannerImportStatus" role="status" aria-live="polite"></p>
 <form id="quote-form">
 <section class="section" aria-labelledby="sku-heading"><h2 id="sku-heading">Your models</h2>
-<p class="mc-model-suggestions" aria-label="Quick-add model references"><span>Add a best seller:</span> <a href="?model=T-168" data-quick-model="T-168">T-168</a>, <a href="?model=T-410" data-quick-model="T-410">T-410</a>, <a href="?model=T-1688" data-quick-model="T-1688">T-1688</a>, <a href="?model=P115" data-quick-model="P115">P115</a></p>
+<p class="mc-model-suggestions" aria-label="Best sellers"><span>Add a best seller:</span> <a href="?model=T-168" data-quick-model="T-168">T-168</a>, <a href="?model=T-410" data-quick-model="T-410">T-410</a>, <a href="?model=T-1688" data-quick-model="T-1688">T-1688</a>, <a href="?model=P115" data-quick-model="P115">P115</a></p>
 <div class="lines" id="product-lines"></div>
 <div class="tool-actions"><button class="btn btn-line" id="add-product" type="button">Add a model</button><button class="tool-text" id="clear-products" type="button">Clear the list</button></div>
-<p class="help">A model number, a product name or a short description all work. Leave the quantity blank if you do not know it yet. Your list stays on this device; your company, email and phone are not stored.</p>
 <p class="tool-note tool-links"><a class="link" href="../products/">See all models</a><a class="link" href="../products/compare">Compare models</a></p>
 </section>
 <section class="section" aria-labelledby="shipment-heading"><h2 id="shipment-heading">Your port and container</h2>
 <div class="fields">
-<div class="field"><label for="destination">Country *</label><input required maxlength="100" id="destination" name="destination" autocomplete="country-name" placeholder="e.g. Nigeria"></div>
-<div class="field"><label for="port">Port or city</label><input maxlength="120" id="port" name="port" placeholder="e.g. Apapa, Lagos"></div>
+<div class="field"><label for="destination">Country *</label><input required maxlength="100" id="destination" name="destination" autocomplete="country-name" placeholder="Nigeria"></div>
+<div class="field"><label for="port">Port or city</label><input maxlength="120" id="port" name="port" placeholder="Apapa, Lagos"></div>
 <div class="field"><label for="container">Container</label><select id="container" name="container"><option value="Not sure yet">Not sure yet</option><option value="20GP">20GP</option><option value="40HQ">40HQ</option><option value="Less than a container">Less than a container</option><option value="Multiple containers">More than one container</option></select></div>
 <div class="field"><label for="buyers">Buyers in the container</label><select id="buyers" name="buyers"><option value="One importer / consignee">One importer</option><option value="Consolidated orders for multiple buyers (review needed)">Several buyers</option></select></div>
 <div class="field"><label for="terms">Price basis</label><select id="terms" name="terms"><option value="Please advise">FOB or CIF, either</option><option value="FOB China port">FOB China</option><option value="CIF destination port">CIF your port</option></select></div>
-<div class="field"><label for="timing">When you plan to order</label><input maxlength="100" id="timing" name="timing" placeholder="e.g. March 2027"></div>
+<div class="field"><label for="timing">When you plan to order</label><input maxlength="100" id="timing" name="timing" placeholder="March 2027"></div>
 <div class="field full"><label for="notes">Anything else</label><textarea maxlength="2500" id="notes" name="notes" placeholder="S-trap or P-trap, colours, your logo on the carton, spare parts"></textarea></div>
 </div>
-<p class="help">Several buyers in one container need separate invoices and bills of lading; tell us who they are and we plan the paperwork with the order.</p>
+<p class="help">Each buyer gets their own invoice and bill of lading.</p>
 <p class="tool-note quote-help-strip"><a class="link" href="load-planner">Plan the cartons for each buyer in the load planner</a></p>
 </section>
 <section class="section" aria-labelledby="contact-heading"><h2 id="contact-heading">Your details</h2>
 <div class="fields">
 <div class="field"><label for="company">Company *</label><input required maxlength="150" id="company" name="company" autocomplete="organization" placeholder="Your company name"></div>
 <div class="field"><label for="email">Email *</label><input required type="email" maxlength="200" id="email" name="email" autocomplete="email" placeholder="you@company.com"></div>
-<div class="field full"><label for="phone">WhatsApp number (optional)</label><input maxlength="80" id="phone" name="phone" autocomplete="tel" placeholder="With country code, e.g. +234"></div>
+<div class="field full"><label for="phone">WhatsApp number</label><input maxlength="80" id="phone" name="phone" autocomplete="tel" placeholder="+234"></div>
 </div>
 <div class="tool-actions"><button class="btn" type="submit">Send by email</button><button class="btn btn-line" type="button" id="wa-quote">Send on WhatsApp</button><button class="tool-text" type="button" id="copy-quote">Copy the list</button><button class="tool-text" type="button" id="download-quote">Download quote CSV</button></div>
 <p class="status" role="status" id="quote-status" aria-live="polite"></p>
 <textarea class="output" id="quote-output" aria-label="Quote request text for manual copying" readonly></textarea>
-<p class="smallprint tool-note">“Send by email” opens a ready email in your own mail app, and it reaches us when you press send. “Send on WhatsApp” does the same in WhatsApp, to Michael Wu, our overseas manager. Company and email are needed only for the email.</p>
 </section></form></div>
-<aside class="side tool-result" aria-label="Your list"><div class="card"><h2>Your list</h2><p><strong id="summary-models">0</strong> models</p><p><strong id="summary-units">0</strong> pieces</p><p class="tool-note">Carton sizes and loading come back with your pro forma.</p></div>
+<aside class="side tool-result" aria-label="Your list"><div class="card"><h2>Your list</h2><p><strong id="summary-models">0</strong> models</p><p><strong id="summary-units">0</strong> pieces</p></div>
 <p class="side-more"><a class="link" href="importer-order-guide">How an order runs, step by step</a></p></aside>
 </div></div>
 <section class="strip" id="contact" aria-labelledby="contact-h">
@@ -218,7 +216,7 @@
     var row = document.createElement("div"); row.className = "line";
     var modelField = document.createElement("div"); modelField.className = "field";
     var modelLabel = document.createElement("label"); modelLabel.textContent = FR ? "Modèle" : "Model";
-    var model = document.createElement("input"); model.type = "text"; model.placeholder = FR ? "Ex. T-168" : "e.g. T-168"; model.maxLength = 150; model.required = true; model.value = value.model || "";
+    var model = document.createElement("input"); model.type = "text"; model.placeholder = "T-168"; model.maxLength = 150; model.required = true; model.value = value.model || "";
     model.id = "item-" + (Math.random().toString(36).slice(2)); modelLabel.htmlFor = model.id;
     modelField.appendChild(modelLabel); modelField.appendChild(model);
     var qtyField = document.createElement("div"); qtyField.className = "field";
@@ -229,7 +227,7 @@
     remove.addEventListener("click", function () { if (lines.children.length > 1) row.remove(); else { model.value = ""; qty.value = ""; spec.value = ""; } saveDraft(); });
     var specField = document.createElement("div"); specField.className = "field mc-line-spec";
     var specLabel = document.createElement("label");
-    specLabel.textContent = FR ? "Évacuation, couleur, emballage (facultatif)" : "Outlet, colour, packing (optional)";
+    specLabel.textContent = FR ? "Sortie, couleur ou emballage" : "Outlet, colour or packing";
     var spec = document.createElement("input");
     spec.type = "text";
     spec.maxLength = 240;
@@ -297,7 +295,7 @@
         if (notes && packingNote) notes.value = packingNote + (notes.value ? "\n\n" + notes.value : "");
         if (buyerGroups.size > 1) document.getElementById("buyers").selectedIndex = 1;
         var imported = document.getElementById("plannerImportStatus");
-        if (imported) imported.textContent = "Packing-plan references imported. Carton counts are retained in the notes; units remain for confirmation.";
+        if (imported) imported.textContent = "Cartons from the load planner added to the notes.";
         localStorage.removeItem("maxceramic-planner-to-quote");
       }
     } catch (e) {
@@ -470,16 +468,15 @@
     // Runs after assets/wholesale-fr.js, for the words this page has that the shared French file does not.
     var fr = [
       [".tool-hero h1", "Demandez le prix de votre conteneur"],
-      [".tool-hero p", "Ajoutez les modèles et les quantités approximatives, et indiquez votre port. Nous répondons avec une pro forma : le prix de chaque modèle, la taille des cartons et le chargement de votre conteneur."],
+      [".tool-hero p", "Ajoutez vos modèles et votre port. Nous répondons avec le prix de chaque modèle."],
       [".mc-model-suggestions span", "Ajouter une meilleure vente :"],
+      ["label[for=phone]", "Numéro WhatsApp"],
       ["#add-product", "Ajouter un modèle"], ["#clear-products", "Vider la liste"],
       ["#quote-form button[type=submit]", "Envoyer par e-mail"], ["#wa-quote", "Envoyer sur WhatsApp"],
       ["#copy-quote", "Copier la liste"], ["#download-quote", "Télécharger le CSV"],
-      ["#quote-form .section:nth-child(2) .help", "Plusieurs acheteurs dans un même conteneur ont besoin de factures et de connaissements séparés ; dites-nous qui ils sont et nous préparons les documents avec la commande."],
+      ["#quote-form .section:nth-child(2) .help", "Chaque acheteur reçoit sa propre facture et son propre connaissement."],
       [".quote-help-strip a", "Répartir les cartons par acheteur dans le calculateur de chargement"],
-      [".smallprint", "« Envoyer par e-mail » ouvre un message prêt dans votre messagerie ; il nous parvient quand vous l’envoyez. « Envoyer sur WhatsApp » fait de même dans WhatsApp, vers Michael Wu, notre responsable export. La société et l’e-mail ne servent qu’à l’e-mail."],
-      [".side .tool-note", "La taille des cartons et le chargement figurent sur la pro forma."],
-      [".side-more a", "Comment se déroule une commande"],
+            [".side-more a", "Comment se déroule une commande"],
       [".tool-links a:first-child", "Tous les modèles"], [".tool-links a:last-child", "Comparer des modèles"]
     ];
     fr.forEach(function (row) { var el = document.querySelector(row[0]); if (el && row[1]) el.textContent = row[1]; });

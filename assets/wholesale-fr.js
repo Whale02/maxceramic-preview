@@ -20,7 +20,6 @@
     ['#contact-heading','Coordonnées professionnelles'],
     ['#add-product','+ Ajouter un produit'],
     ['#clear-products','Effacer la sélection'],
-    ['#quote-form .help','Vous pouvez indiquer une référence ou décrire un produit. Les quantités restent indicatives : laissez-les vides si elles ne sont pas encore connues. Seules les références de produits sont enregistrées dans ce navigateur.'],
     ['#copy-quote','Copier la demande'],
     ['#download-quote','Télécharger le CSV'],
     ['#quote-form button[type=submit]','Ouvrir le brouillon de courriel →'],
@@ -53,7 +52,7 @@
     notes:['Caractéristiques et demandes particulières','Évacuation, installation, couleur, emballage OEM, pièces de rechange, échantillons…'],
     company:['Entreprise *','Nom de votre société'],
     email:['E-mail professionnel *','vous@societe.com'],
-    phone:['Téléphone / WhatsApp (facultatif)','Indicatif du pays inclus']
+    phone:['Numéro WhatsApp','+225']
   };
   Object.entries(fields).forEach(function ([id,pair]) {
     set('label[for="'+id+'"]',pair[0]);if(pair[1])placeholder('#'+id,pair[1]);
@@ -69,7 +68,7 @@
   if(section2)section2.textContent='Plusieurs acheteurs peuvent nécessiter des factures, connaissements et formalités distincts. La faisabilité sera vérifiée avant tout engagement.';
   var words={
     'Model / product':'Référence / produit','Est. units':'Quantité estimée','Optional':'Facultatif',
-    'Configuration / finish / packing (optional)':'Configuration / finition / emballage (facultatif)',
+    'Outlet, finish or packing':'Sortie, finition ou emballage',
     'Remove product row':'Supprimer le produit',
     'Your email application should open with a prepared draft. Please review and send it; no request has been submitted automatically.':'Votre brouillon de courriel devrait s’ouvrir. Vérifiez-le puis envoyez-le. Aucun envoi automatique.',
     'Your request is too long for a reliable email-draft link. Copy the details or download the CSV, then email sales@maxceramic.com.':'Votre demande dépasse la taille fiable d’un lien courriel. Copiez-la ou téléchargez le CSV, puis envoyez-le à sales@maxceramic.com.',
@@ -77,10 +76,10 @@
     'Select and copy the request below.':'Sélectionnez et copiez le texte ci-dessous.',
     'CSV downloaded to your device. Email it to sales@maxceramic.com for a quotation.':'CSV téléchargé. Envoyez-le à sales@maxceramic.com pour obtenir un devis.',
     'Enter at least one product model or category.':'Indiquez au moins une référence ou une catégorie.',
-    'Enter a positive whole number for each estimated unit quantity, or leave it blank.':'Indiquez un nombre entier positif pour chaque quantité, ou laissez ce champ vide.',
+    'Enter a whole number.':'Indiquez un nombre entier.',
     'Complete the required buyer contact and destination fields to open the email draft.':'Complétez vos coordonnées et la destination pour créer le brouillon.',
-    'Model list cleared on this device. Add new products to start again.':'Liste effacée sur cet appareil. Vous pouvez recommencer.',
-    'Packing-plan references imported. Carton counts are retained in the notes; units remain for confirmation.':'Plan de chargement importé. Les cartons figurent dans les notes ; les quantités en unités restent à confirmer.',
+    'List cleared.':'Liste vidée.',
+    'Cartons from the load planner added to the notes.':'Cartons du calculateur ajoutés aux notes.',
     'Unable to import the local packing plan; you can copy it directly from the planner.':'Importation impossible. Copiez directement le plan depuis le calculateur.'
   };
   function adaptRows(){
