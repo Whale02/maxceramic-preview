@@ -713,3 +713,34 @@ html:not(.js) .globe{display:none}
 .bot-sum{list-style:none;margin:8px 0 4px;padding:0;border-top:1px solid var(--line)}
 .bot-sum li{padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
 .bot-chips button:disabled{opacity:.45;cursor:default;background:#fff;color:var(--ink)}
+/* The assistant is Emily: round, warm and friendly (founder, 2026-12-23: rounded edges, a girl with a photo, lively).
+   The one rounded element on the site. */
+.bot-btn{border-radius:50%;padding:0;overflow:hidden;background:#eef5f0;box-shadow:inset 0 0 0 3px var(--green)}
+.bot-btn:hover{background:#eef5f0}
+.bot-btn .bot-av{width:100%;height:100%}
+.bot-av .bot-eyes{transform-origin:32px 33px;animation:bot-blink 4.5s infinite}
+@keyframes bot-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.bot{border-radius:18px;overflow:hidden}
+.bot-who{display:flex;align-items:center;gap:10px}
+.bot-who .bot-av{width:38px;height:38px;flex:none}
+.bot-who strong{display:block;font-size:16px;line-height:1.2}
+.bot-who small{display:block;font-size:13px;color:var(--ink2)}
+.bot-m{border-radius:14px}
+.bot-m.them{border-bottom-left-radius:4px}
+.bot-m.me{border-bottom-right-radius:4px}
+.bot-chips button{border-radius:999px;border-color:var(--green);color:var(--green)}
+.bot-chips button:hover{background:var(--green);color:#fff}
+.bot-m .bot-wa{border-radius:999px}
+.bot-f button{border-radius:999px;margin:6px;padding:0 18px}
+.bot-f{align-items:center}
+.bot-nudge{border-radius:16px 16px 4px 16px;border-color:var(--green)}
+@media (prefers-reduced-motion:reduce){.bot-av .bot-eyes{animation:none}}
+.bot-f button{height:40px}
+.bot-av{border-radius:50%;object-fit:cover;display:block}
+.bot-btn{box-shadow:inset 0 0 0 3px var(--green);border:3px solid var(--green)}
+/* The facts under the banner, as TAITAO shows its plant figures */
+.facts{border-bottom:1px solid var(--line)}
+.facts-row{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:0;padding-top:28px;padding-bottom:28px}
+.facts-row dt{font-size:clamp(28px,2.6vw,38px);font-weight:700;letter-spacing:-.01em;line-height:1}
+.facts-row dd{margin:6px 0 0;color:var(--ink2);font-size:15px}
+@media (max-width:700px){.facts-row{grid-template-columns:repeat(2,1fr)}}

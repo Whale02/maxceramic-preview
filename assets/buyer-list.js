@@ -92,7 +92,10 @@
     }
     if (rows.length >= LIMIT) return {ok: false, reason: "limit"};
     rows.push({model: name, qty: "", spec: ""});
-    return save(rows) ? {ok: true, added: true} : {ok: false, reason: "storage"};
+    if (!save(rows)) return {ok: false, reason: "storage"};
+    // the assistant offers a price for it (assets/site.js)
+    try { window.dispatchEvent(new CustomEvent("mc:added", {detail: {model: name}})); } catch (_) {}
+    return {ok: true, added: true};
   }
   function remove(model) {
     var rows = list().filter(function (row) { return normalize(row.model) !== normalize(model); });

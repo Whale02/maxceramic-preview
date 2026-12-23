@@ -390,15 +390,15 @@
      It answers from fixed replies, not a language model. Replaces the 2026-12-12 note from Michael, whose words it keeps. */
   (function assistant() {
     var C = FR ? {
-      name: "Assistant MaxCeramic", open: "Ouvrir l'assistant", close: "Fermer", msg: "Message", send: "Envoyer",
-      hi: "Bonjour. Quelques questions et Michael vous fait un devis.",
+      name: "Emily", role: "Assistante MaxCeramic", open: "Discuter avec Emily", close: "Fermer", msg: "Message", send: "Envoyer",
+      hi: "Bonjour, je suis Emily ! Je vous aide à obtenir un prix, en quelques questions rapides.", acks: ["Super !", "Parfait.", "C'est noté.", "Très bien."],
       steps: [["need", "Que vous faut-il ?", ["WC", "Lavabos", "Ensembles salle de bain", "Meubles, baignoires, douches", "Robinets et accessoires", "Un conteneur mixte"]],
               ["qty", "Quelle quantité ?", ["Un 40HQ", "Un 20GP", "Plusieurs conteneurs", "Moins d'un conteneur", "Je ne sais pas encore"]],
               ["port", "Quel port ou quelle ville ?", ["Je ne sais pas encore"]],
               ["when", "Pour quand ?", ["Ce mois-ci", "Dans 1 à 3 mois", "Plus tard", "Je compare les prix"]],
               ["who", "Vous achetez pour :", ["Import et gros", "Mon magasin", "Un projet ou un hôtel", "Mon propre bâtiment"]]],
       labels: {need: "Produits", qty: "Quantité", port: "Port", when: "Pour quand", who: "Pour", list: "Modèles"},
-      other: "Autre question", summary: "Voici votre demande pour Michael :", waSend: "Envoyer à Michael sur WhatsApp", mailSend: "Envoyer par e-mail",
+      other: "Autre question", summary: "C'est prêt ! Voici votre demande pour Michael :", waSend: "Envoyer à Michael sur WhatsApp", mailSend: "Envoyer par e-mail",
       quoteHead: "Bonjour Michael, je voudrais un devis.", mailSubj: "Demande de devis",
       chips: [["quote", "Obtenir un devis"], ["models", "Principaux modèles"], ["container", "Conteneur mixte"], ["before", "Comment commander"], ["visit", "Nous rendre visite"], ["person", "Parler à quelqu'un"]],
       price: "Envoyez vos modèles, quantités et port à Michael. Il vous envoie le prix livré là-bas.",
@@ -411,9 +411,9 @@
       person: "Écrivez d'abord à Michael. S'il ne répond pas, à Margaret, puis à Moses.",
       model: function (m) { return m[0] + " : " + m[1] + ", " + m[2] + "."; }, see: "Voir ", add: "Ajouter à ma liste", added: "Ajouté",
       askPrice: "Demander le prix", askMsg: function (m) { return "Bonjour Michael, je voudrais le prix du " + m + ". Port : "; },
-      pass: "Je transmets votre message à Michael sur WhatsApp.", passWa: "Envoyer à Michael", passMsg: "Bonjour Michael, ",
-      nudge: "Quel est votre port ? Je vous envoie les prix.",
-      nudgeAt: function (c) { return "Vous importez au " + c + " ? Je vous envoie les prix livrés."; },
+      pass: "Bonne question ! Je la transmets à Michael sur WhatsApp.", passWa: "Envoyer à Michael", passMsg: "Bonjour Michael, ",
+      nudge: "Bonjour ! Quel est votre port ? Je vous trouve les prix.", nudgeModel: function (m) { return "Bonjour ! Le prix du " + m + " livré à votre port ?"; }, addedNudge: function (m) { return "Bon choix ! Je vous obtiens un prix pour le " + m + " ?"; },
+      nudgeAt: function (c) { return "Bonjour ! Vous importez au " + c + " ? Je vous trouve les prix."; },
       at: function (c, ports) { return "Vous êtes au " + c + " ? Nous livrons des conteneurs 40HQ mixtes" + (ports ? " à " + ports : "") + "."; },
       sells: "Vendus dans 60 pays. Le T-168 est notre meilleure vente. Le T-410 part dans de nombreux pays.",
       before: "Comment commander", beforeQ: "1. Envoyez vos modèles, quantités et votre port. 2. Recevez la pro forma : prix par modèle, FOB Chine ou CIF votre port, et le plan de chargement. 3. Acompte et production dans notre usine. 4. Solde avant le chargement, puis les documents.",
@@ -425,15 +425,15 @@
       terms: "Acompte, puis production. Solde avant le chargement. Michael confirme le minimum et le délai pour votre liste.", termsMsg: "Bonjour Michael, quels sont le minimum, le délai et le paiement pour ma commande ? ",
       logo: "Nous posons votre logo sur la céramique et l'imprimons sur chaque carton.", logoLink: "OEM", logoHref: "fr/insights/private-label-sanitary-ware-oem"
     } : {
-      name: "MaxCeramic assistant", open: "Open the assistant", close: "Close", msg: "Message", send: "Send",
-      hi: "Hello. A few questions and Michael can quote you.",
+      name: "Emily", role: "MaxCeramic assistant", open: "Chat with Emily", close: "Close", msg: "Message", send: "Send",
+      hi: "Hi, I'm Emily! Happy to help you get a price. Just a few quick questions.", acks: ["Great!", "Perfect.", "Got it.", "Lovely."],
       steps: [["need", "What do you need?", ["WCs", "Basins", "Bathroom sets", "Cabinets, baths, showers", "Taps and fittings", "A mixed container"]],
               ["qty", "How much?", ["One 40HQ", "One 20GP", "Several containers", "Less than a container", "Not sure yet"]],
               ["port", "Which port or city?", ["Not sure yet"]],
               ["when", "When do you need the goods?", ["This month", "In 1 to 3 months", "Later", "Just comparing prices"]],
               ["who", "You buy for:", ["Import and wholesale", "My shop", "A project or hotel", "My own building"]]],
       labels: {need: "Products", qty: "Quantity", port: "Port", when: "When", who: "Buying for", list: "Models"},
-      other: "Something else", summary: "Here is your request for Michael:", waSend: "Send to Michael on WhatsApp", mailSend: "Send by email",
+      other: "Something else", summary: "All set! Here is your request for Michael:", waSend: "Send to Michael on WhatsApp", mailSend: "Send by email",
       quoteHead: "Hello Michael, I would like a quote.", mailSubj: "Quote request",
       chips: [["quote", "Get a quote"], ["models", "Main models"], ["container", "Mixed container"], ["before", "How to order"], ["visit", "Visit us"], ["person", "Talk to a person"]],
       price: "Send Michael your models, quantities and port. He replies with the price delivered there.",
@@ -446,9 +446,9 @@
       person: "Write to Michael first. If he does not answer, Margaret, then Moses.",
       model: function (m) { return m[0] + ": " + m[1] + ", " + m[2] + "."; }, see: "See ", add: "Add to quote list", added: "Added",
       askPrice: "Ask the price", askMsg: function (m) { return "Hello Michael, I would like the price of the " + m + ". Port: "; },
-      pass: "I'll pass this to Michael on WhatsApp.", passWa: "Send to Michael", passMsg: "Hello Michael, ",
-      nudge: "Which port do you ship to? I'll send you prices.",
-      nudgeAt: function (c) { return "Importing to " + c + "? I'll send you prices delivered there."; },
+      pass: "Good question! I'll pass it to Michael on WhatsApp.", passWa: "Send to Michael", passMsg: "Hello Michael, ",
+      nudge: "Hi! Which port do you ship to? I'll get you prices.", nudgeModel: function (m) { return "Hi! Want the " + m + " price delivered to your port?"; }, addedNudge: function (m) { return "Nice choice! Shall I get you a price for the " + m + "?"; },
+      nudgeAt: function (c) { return "Hi! Importing to " + c + "? I'll get you prices delivered there."; },
       at: function (c, ports) { return "Shipping to " + c + "? We send mixed 40HQ containers" + (ports ? " to " + ports : " there") + "."; },
       sells: "Sold in 60 countries. T-168 is our best seller. T-410 goes to many countries.",
       before: "How to order", beforeQ: "1. Send your models, quantities and port. 2. Get the pro forma: price per model, FOB China or CIF your port, and the loading plan. 3. Deposit and production in our factory. 4. Balance before loading, then the documents.",
@@ -506,9 +506,11 @@
 
     var btn = el("button", "bot-btn"); btn.type = "button";
     btn.setAttribute("aria-label", C.open); btn.setAttribute("aria-expanded", "false");
-    btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="9" cy="10.5" r="1.1" fill="currentColor"/><circle cx="12" cy="10.5" r="1.1" fill="currentColor"/><circle cx="15" cy="10.5" r="1.1" fill="currentColor"/></svg>';
+    var AV = '<img class="bot-av" src="' + BASE + 'assets/emily.webp" alt="" width="64" height="64">';
+    btn.innerHTML = AV;
     var box = el("aside", "bot"); box.setAttribute("role", "dialog"); box.setAttribute("aria-label", C.name); box.hidden = true;
-    var head = el("div", "bot-h"), title = el("strong", null, C.name), x = el("button", "bot-x", "×");
+    var head = el("div", "bot-h"), title = el("div", "bot-who"), x = el("button", "bot-x", "×");
+    title.innerHTML = AV; var nm = el("div"); nm.appendChild(el("strong", null, C.name)); nm.appendChild(el("small", null, C.role)); title.appendChild(nm);
     x.type = "button"; x.setAttribute("aria-label", C.close); head.appendChild(title); head.appendChild(x);
     var log = el("div", "bot-log"); log.setAttribute("aria-live", "polite");
     var form = el("form", "bot-f"), input = el("input"), go = el("button", null, C.send);
@@ -600,7 +602,7 @@
     function flowAsk() {
       var st = C.steps[flow.i], opts = st[2].slice();
       if (st[0] === "port" && market) opts = portsOf(market[3]).concat(opts);
-      say("them", st[1]);
+      say("them", (flow.i > 0 ? C.acks[(flow.i - 1) % C.acks.length] + " " : "") + st[1]);
       chips(opts.map(function (o) { return ["q:" + o, o]; }).concat(flow.i === 0 ? [["menu", C.other]] : []));
     }
     function startFlow() { flow = {i: 0, a: {}}; flowAsk(); }
@@ -661,7 +663,17 @@
     x.addEventListener("click", close);
     doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && !box.hidden) close(); });
 
-    // once per visit, after 15 seconds or halfway down the page and never over the banner, a one-line bubble beside the launcher
+    addEventListener("mc:added", function (e) {
+      if (!box.hidden || !e.detail) return;
+      if (nudgeEl) nudgeEl.remove();
+      var model = e.detail.model;
+      nudgeEl = el("button", "bot-nudge", C.addedNudge(model)); nudgeEl.type = "button";
+      nudgeEl.addEventListener("click", function () { open(); });
+      doc.body.appendChild(nudgeEl);
+      requestAnimationFrame(function () { requestAnimationFrame(function () { if (nudgeEl) nudgeEl.classList.add("show"); }); });
+      setTimeout(function () { if (nudgeEl) nudgeEl.classList.remove("show"); }, 9000);
+    });
+    // once per visit, after 8 seconds or halfway down the page and never over the banner, a one-line bubble beside the launcher
     var nudgeEl = null, seen;
     try { seen = sessionStorage.getItem("mc-chatpop"); } catch (_) {}
     if (seen) return;
@@ -672,14 +684,15 @@
       if (!pastBanner()) { addEventListener("scroll", function onP() { if (pastBanner()) { removeEventListener("scroll", onP); nudge(); } }, {passive: true}); return; }
       shown = true;
       try { sessionStorage.setItem("mc-chatpop", "1"); } catch (_) {}
-      nudgeEl = el("button", "bot-nudge", market ? C.nudgeAt(place) : C.nudge); nudgeEl.type = "button";
+      var pm = $(".pp-model"); pm = pm ? pm.textContent.trim() : "";
+      nudgeEl = el("button", "bot-nudge", pm ? C.nudgeModel(pm) : market ? C.nudgeAt(place) : C.nudge); nudgeEl.type = "button";
       nudgeEl.addEventListener("click", open);
       doc.body.appendChild(nudgeEl);
       requestAnimationFrame(function () { requestAnimationFrame(function () { if (nudgeEl) nudgeEl.classList.add("show"); }); });
       setTimeout(function () { if (nudgeEl) { nudgeEl.classList.remove("show"); } }, 12000);
     }
     var t;
-    function start() { t = setTimeout(nudge, 15000); }
+    function start() { t = setTimeout(nudge, 8000); }
     if (doc.prerendering) doc.addEventListener("prerenderingchange", start, {once: true}); else start();
     addEventListener("scroll", function onS() {
       var h = doc.documentElement.scrollHeight - innerHeight;
