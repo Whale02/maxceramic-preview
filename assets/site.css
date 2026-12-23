@@ -605,7 +605,7 @@ h1,h2,h3{letter-spacing:-.01em}
 .cat-body.no-rail{display:block}
 /* Catalogue pages have their own search beside the filters */
 body:has([data-catalog]) .finder{display:none}
-/* From Chaozhou to your port: the globe and the ports we quote to */
+/* From China to your port: the globe and the ports we quote to */
 .ports{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:center}
 .globe{position:relative;aspect-ratio:1;max-width:620px;width:100%;touch-action:pan-y}
 .globe canvas{display:block;cursor:grab}
@@ -652,14 +652,6 @@ html:not(.js) .globe{display:none}
   .hero-split h1{font-size:30px}
   .hero-split .hero-cta .btn{width:100%}
 }
-/* News and fairs: a dated list, newest event first */
-.news-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.news-list li{display:grid;grid-template-columns:180px minmax(0,1fr);gap:24px;padding:24px 0;border-bottom:1px solid var(--line)}
-.news-list time{font-size:15px;color:var(--ink2);padding-top:3px}
-.news-list h3{margin:0 0 6px;font-size:20px;font-weight:600}
-.news-list p{margin:0 0 10px;color:var(--ink2);max-width:40em}
-.news-more{margin:24px 0 0}
-@media (max-width:700px){.news-list li{grid-template-columns:1fr;gap:6px}}
 /* The assistant, bottom right (founder, 2026-12-23). It takes the floating WhatsApp square's place. */
 .has-bot .float-wa{display:none}
 .bot-btn{position:fixed;right:24px;bottom:24px;z-index:60;width:60px;height:60px;display:grid;place-items:center;border:0;background:var(--green);color:#fff;cursor:pointer;animation:bot-hop 7s var(--ease) 2s infinite;transition:background-color .12s}
@@ -755,3 +747,32 @@ html:not(.js) .globe{display:none}
 .bot-card-add{margin:8px 10px 10px;border:1px solid var(--green);background:#fff;color:var(--green);border-radius:999px;font:500 13px var(--f);padding:6px 8px;cursor:pointer}
 .bot-card-add:hover{background:var(--green);color:#fff}
 .bot-card-add:disabled{opacity:.6;cursor:default;background:#fff;color:var(--green)}
+/* No model counts on catalogue pages (founder, 2026-12-23: a factory says it has the models for you, not how many) */
+.cat-count,.chk small{display:none}
+/* Banner photos: the first stays, the next two fade in turn */
+.hero-slides{position:absolute;inset:0}
+.hero-slides .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-slides .hero-bg+.hero-bg{opacity:0;animation:hero-fade 18s infinite}
+.hero-slides .hero-bg:nth-child(2){animation-delay:6s}
+.hero-slides .hero-bg:nth-child(3){animation-delay:12s}
+@keyframes hero-fade{0%{opacity:0}4%{opacity:1}33%{opacity:1}37%{opacity:0}100%{opacity:0}}
+@media (max-width:1000px){.hero-slides{position:relative;height:300px}.hero-split .hero-slides .hero-bg{position:absolute;height:100%}}
+@media (prefers-reduced-motion:reduce){.hero-slides .hero-bg+.hero-bg{animation:none;display:none}}
+/* News: a side panel that scrolls by itself, newest first; it stops under the pointer or keyboard focus */
+.news{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:56px;align-items:start}
+.news-next{margin:24px 0 20px;font-size:17px;color:var(--ink2)}
+.news-next strong{display:block;color:var(--ink);font-size:20px;margin-bottom:4px}
+.news-panel{height:440px;overflow:hidden;border:1px solid var(--line);position:relative}
+.news-panel:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.news-track{animation:news-roll 60s linear infinite}
+.news-panel:hover .news-track,.news-panel:focus-within .news-track{animation-play-state:paused}
+@keyframes news-roll{to{transform:translateY(-50%)}}
+.news-feed{list-style:none;margin:0;padding:0}
+.news-feed li{display:grid;grid-template-columns:130px 92px minmax(0,1fr);gap:14px;align-items:baseline;padding:16px 20px;border-bottom:1px solid var(--line)}
+.news-feed time{font-size:14px;color:var(--ink2)}
+.news-tag{font-size:13px;color:var(--green);font-weight:600}
+.news-feed h3{margin:0;font-size:16px;font-weight:500;line-height:1.4}
+.news-feed h3 a{color:var(--ink);text-decoration:none}
+.news-feed h3 a:hover{text-decoration:underline}
+@media (max-width:1000px){.news{grid-template-columns:1fr;gap:24px}.news-feed li{grid-template-columns:1fr;gap:2px}.news-panel{height:380px}}
+@media (prefers-reduced-motion:reduce){.news-track{animation:none}.news-panel{overflow-y:auto}.news-feed[aria-hidden]{display:none}}

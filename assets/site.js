@@ -8,7 +8,7 @@
   var WA_MAIN = "8615989179080";
   var FR = /^fr/i.test(root.lang || "");
   var T = FR ? {
-    hello: "Bonjour MaxCeramic, j'importe des sanitaires et je souhaite un devis.", list: "Ma liste :", port: "Port : ",
+    hello: "Bonjour MaxCeramic, j'importe des sanitaires et je souhaite un devis.", list: "Ma demande :", port: "Port : ",
     none: "Aucun modèle pour l'instant", models: function (n) { return n + (n === 1 ? " modèle" : " modèles") + ", 40HQ mixte"; },
     cat: "Du catalogue", units: "Unités", unitsOf: "Unités de ", remove: "Retirer ",
     need: "Ajoutez vos modèles.",
@@ -210,7 +210,7 @@
     }
   }
 
-  /* Quote list: the counter in the header, the container box, and every WhatsApp link carry the same list */
+  /* Inquiry: the counter in the header, the container box, and every WhatsApp link carry the same list */
   var boxRows = $("[data-box-rows]"), boxEmpty = $("[data-box-empty]"), boxCount = $("[data-box-count]");
   var lastNames = items().map(function (r) { return r.model; });
   function listText(rows) {
@@ -304,7 +304,7 @@
     else window.open(waHref(WA_MAIN, text), "_blank", "noopener");
   });
 
-  /* The time in Chaozhou, so a buyer in Lagos knows if it is a good moment to call */
+  /* The time in China, so a buyer in Lagos knows if it is a good moment to call */
   var clocks = $$("[data-clock]");
   if (clocks.length && window.Intl) {
     var fmt = new Intl.DateTimeFormat("en-GB", {timeZone: "Asia/Shanghai", hour: "2-digit", minute: "2-digit"});
@@ -403,17 +403,17 @@
       chips: [["quote", "Obtenir un devis"], ["models", "Principaux modèles"], ["container", "Conteneur mixte"], ["before", "Comment commander"], ["visit", "Nous rendre visite"], ["person", "Parler à quelqu'un"]],
       price: "Envoyez vos modèles, quantités et port à Michael. Il vous envoie le prix livré là-bas.",
       priceWa: "Envoyer sur WhatsApp", priceMsg: "Bonjour Michael, merci de me faire un prix :\n",
-      models: "Nos principaux modèles :", all: "Les 1 131 modèles", allHref: "fr/produits/",
+      models: "Nos principaux modèles :", all: "Tous les modèles", allHref: "fr/produits/",
       catalogue: "Tous les modèles sont en ligne, avec dimensions et photos.", pdf: "Catalogue, PDF (6,9 Mo)", pdfHref: "downloads/maxceramic-catalogue-2023.pdf",
       container: "Un 40HQ peut contenir plusieurs modèles. Faites votre liste et envoyez-la.", containerLink: "Préparer un conteneur", containerHref: "wholesale/mixed-container?lang=fr",
-      visit: "Usine : zone industrielle de Feng-er, Chao'an, Chaozhou. Showroom : Hengsheng Building, Huanshi Middle Road, Yuexiu, Guangzhou.",
+      visit: "Usine : zone industrielle de Feng-er, Guangdong, Chine. Showroom : Hengsheng Building, Huanshi Middle Road, Yuexiu, Guangzhou.",
       visitWa: "Réserver une visite", visitMsg: "Bonjour Michael, je voudrais visiter ",
       person: "Écrivez d'abord à Michael. S'il ne répond pas, à Margaret, puis à Moses.",
-      model: function (m) { return m[0] + " : " + m[1] + ", " + m[2] + "."; }, see: "Voir ", add: "Ajouter à ma liste", addShort: "+ Ma liste", added: "Ajouté", picks: "Quelques modèles :",
+      model: function (m) { return m[0] + " : " + m[1] + ", " + m[2] + "."; }, see: "Voir ", add: "Ajouter à ma demande", addShort: "+ Demande", added: "Ajouté", picks: "Quelques modèles :",
       needRe: [/WC/, /lavabo|vasque/i, /ensemble/i, /meuble|baignoire|douche/i, /robinet|flexible|bonde|accessoire|raccord/i, /./],
       askPrice: "Demander le prix", askMsg: function (m) { return "Bonjour Michael, je voudrais le prix du " + m + ". Port : "; },
       pass: "Bonne question ! Je la transmets à Michael sur WhatsApp.", passWa: "Envoyer à Michael", passMsg: "Bonjour Michael, ",
-      nudge: "Bonjour ! Quel est votre port ? Je vous trouve les prix.", nudgeModel: function (m) { return "Bonjour ! Le prix du " + m + " livré à votre port ?"; }, addedNudge: function (m) { return "Bon choix ! Je vous obtiens un prix pour le " + m + " ?"; },
+      nudge: "Bonjour, je suis Emily ! Dites-moi votre marché, je vous trouve les bons modèles.", nudgeModel: function (m) { return "Bonjour ! Le prix du " + m + " livré à votre port ?"; }, addedNudge: function (m) { return "Bon choix ! Je vous obtiens un prix pour le " + m + " ?"; },
       nudgeAt: function (c) { return "Bonjour ! Vous importez au " + c + " ? Je vous trouve les prix."; },
       at: function (c, ports) { return "Vous êtes au " + c + " ? Nous livrons des conteneurs 40HQ mixtes" + (ports ? " à " + ports : "") + "."; },
       sells: "Vendus dans 60 pays. Le T-168 est notre meilleure vente. Le T-410 part dans de nombreux pays.",
@@ -421,7 +421,7 @@
       faq: [["terms", "Acompte, minimum, délai"], ["mix", "Mélanger les modèles"], ["papers", "Documents reçus"], ["fit", "Le bon type de sortie"], ["logo", "Mon logo"]],
       fit: "Chaque fiche modèle donne la sortie : verticale avec sa distance au mur, ou horizontale. Donnez-nous la vôtre, nous trouvons le modèle.", fitLink: "Sortie verticale ou horizontale", fitHref: "insights/s-trap-vs-p-trap-toilets",
       brk: "Demandez à Michael comment votre commande sera emballée et chargée.", brkLink: "Éviter la casse au transport", brkHref: "insights/prevent-sanitary-ware-shipping-breakage",
-      real: "Oui. Nous fabriquons des sanitaires à Chaozhou depuis 1992. Visitez l'usine ou notre showroom de Guangzhou.", realLink: "L'usine", realHref: "fr/#factory",
+      real: "Oui. Nous fabriquons des sanitaires en Chine depuis 1992. Visitez l'usine ou notre showroom de Guangzhou.", realLink: "L'usine", realHref: "fr/#factory",
       papers: "Photos du chargement, connaissement, facture commerciale, liste de colisage et certificat d'origine. Pour le Nigeria, les documents SONCAP. Certificats pour certains modèles : SONCAP, SASO, cUPC, WaterMark.", papersLink: "Ports et documents, Afrique de l'Ouest", papersHref: "fr/marches/afrique-ouest",
       terms: "Acompte, puis production. Solde avant le chargement. Michael confirme le minimum et le délai pour votre liste.", termsMsg: "Bonjour Michael, quels sont le minimum, le délai et le paiement pour ma commande ? ",
       logo: "Nous posons votre logo sur la céramique et l'imprimons sur chaque carton.", logoLink: "OEM", logoHref: "fr/insights/private-label-sanitary-ware-oem"
@@ -439,17 +439,17 @@
       chips: [["quote", "Get a quote"], ["models", "Main models"], ["container", "Mixed container"], ["before", "How to order"], ["visit", "Visit us"], ["person", "Talk to a person"]],
       price: "Send Michael your models, quantities and port. He replies with the price delivered there.",
       priceWa: "Send on WhatsApp", priceMsg: "Hello Michael, please quote:\n",
-      models: "Our main models:", all: "All 1,131 models", allHref: "products/",
+      models: "Our main models:", all: "All models", allHref: "products/",
       catalogue: "Every model is online with its size and photos.", pdf: "Catalogue PDF (6.9 MB)", pdfHref: "downloads/maxceramic-catalogue-2023.pdf",
       container: "One 40HQ can carry several models. Make your list and send it.", containerLink: "Plan a container", containerHref: "wholesale/mixed-container",
-      visit: "Factory: Feng-er Industry Area, Chao'an, Chaozhou. Showroom: Hengsheng Building, Huanshi Middle Road, Yuexiu District, Guangzhou.",
+      visit: "Factory: Feng-er Industry Area, Guangdong, China. Showroom: Hengsheng Building, Huanshi Middle Road, Yuexiu District, Guangzhou.",
       visitWa: "Book a visit", visitMsg: "Hello Michael, I would like to visit ",
       person: "Write to Michael first. If he does not answer, Margaret, then Moses.",
-      model: function (m) { return m[0] + ": " + m[1] + ", " + m[2] + "."; }, see: "See ", add: "Add to quote list", addShort: "+ Quote list", added: "Added", picks: "A few of them:",
+      model: function (m) { return m[0] + ": " + m[1] + ", " + m[2] + "."; }, see: "See ", add: "Add to inquiry", addShort: "+ Inquiry", added: "Added", picks: "A few of them:",
       needRe: [/WC/, /basin/i, /set/i, /cabinet|bath|shower/i, /tap|hose|waste|connector|accessor|fitting|valve/i, /./],
       askPrice: "Ask the price", askMsg: function (m) { return "Hello Michael, I would like the price of the " + m + ". Port: "; },
       pass: "Good question! I'll pass it to Michael on WhatsApp.", passWa: "Send to Michael", passMsg: "Hello Michael, ",
-      nudge: "Hi! Which port do you ship to? I'll get you prices.", nudgeModel: function (m) { return "Hi! Want the " + m + " price delivered to your port?"; }, addedNudge: function (m) { return "Nice choice! Shall I get you a price for the " + m + "?"; },
+      nudge: "Hi, I'm Emily! Tell me your market and I'll find the right models for you.", nudgeModel: function (m) { return "Hi! Want the " + m + " price delivered to your port?"; }, addedNudge: function (m) { return "Nice choice! Shall I get you a price for the " + m + "?"; },
       nudgeAt: function (c) { return "Hi! Importing to " + c + "? I'll get you prices delivered there."; },
       at: function (c, ports) { return "Shipping to " + c + "? We send mixed 40HQ containers" + (ports ? " to " + ports : " there") + "."; },
       sells: "Sold in 60 countries. T-168 is our best seller. T-410 goes to many countries.",
@@ -457,7 +457,7 @@
       faq: [["terms", "Deposit, minimum, lead time"], ["mix", "Mixing models"], ["papers", "Documents you get"], ["fit", "The right outlet"], ["logo", "My own logo"]],
       fit: "Each model page gives the outlet: S-trap with its distance from the wall, or P-trap. Tell us yours and we match the model.", fitLink: "S-trap or P-trap", fitHref: "insights/s-trap-vs-p-trap-toilets",
       brk: "Ask Michael how your order will be packed and loaded.", brkLink: "Preventing breakage in transit", brkHref: "insights/prevent-sanitary-ware-shipping-breakage",
-      real: "Yes. We have made sanitary ware in Chaozhou since 1992. Visit the factory or our Guangzhou showroom.", realLink: "The factory", realHref: "#factory",
+      real: "Yes. We have made sanitary ware in China since 1992. Visit the factory or our Guangzhou showroom.", realLink: "The factory", realHref: "#factory",
       papers: "Loading photos, bill of lading, commercial invoice, packing list and certificate of origin. For Nigeria, the SONCAP documents. Certificates for some models: SONCAP, SASO, cUPC, WaterMark.", papersLink: "Ports and papers for West Africa", papersHref: "markets/west-africa-sanitary-ware",
       terms: "Deposit, then production. Balance before loading. Michael confirms the minimum and production time for your list.", termsMsg: "Hello Michael, what are the minimum, lead time and payment for my order? ",
       logo: "We put your logo on the ceramic and print it on every carton.", logoLink: "OEM", logoHref: "solutions/private-label-oem"
@@ -530,7 +530,7 @@
       var a = el("a", wa ? "bot-wa" : "bot-a"); a.href = href; if (wa) { a.rel = "noopener"; a.setAttribute("data-wa", ""); a.innerHTML = WA_SVG; }
       a.appendChild(doc.createTextNode(text)); m.appendChild(a); return a;
     }
-    /* Product cards in the chat: photo, model, type, its page and the quote list, as chat sales tools show them */
+    /* Product cards in the chat: photo, model, type, its page and the inquiry, as chat sales tools show them */
     function cards(rows) {
       var row = el("div", "bot-cards");
       rows.forEach(function (r) {
@@ -703,7 +703,7 @@
       requestAnimationFrame(function () { requestAnimationFrame(function () { if (nudgeEl) nudgeEl.classList.add("show"); }); });
       setTimeout(hideNudge, 9000);
     });
-    // once per visit, after 8 seconds or halfway down the page and never over the banner, a one-line bubble beside the launcher
+    // once per visit, a moment after the visitor arrives, a one-line greeting beside the launcher (founder, 2026-12-23)
     var nudgeEl = null, seen;
     try { seen = sessionStorage.getItem("mc-chatpop"); } catch (_) {}
     if (seen) return;
@@ -711,7 +711,6 @@
     var shown = false;
     function nudge() {
       if (shown || !box.hidden) return;
-      if (!pastBanner()) { addEventListener("scroll", function onP() { if (pastBanner()) { removeEventListener("scroll", onP); nudge(); } }, {passive: true}); return; }
       shown = true;
       try { sessionStorage.setItem("mc-chatpop", "1"); } catch (_) {}
       var pm = $(".pp-model"); pm = pm ? pm.textContent.trim() : "";
@@ -722,7 +721,7 @@
       setTimeout(hideNudge, 12000);
     }
     var t;
-    function start() { t = setTimeout(nudge, 8000); }
+    function start() { t = setTimeout(nudge, 1200); }
     if (doc.prerendering) doc.addEventListener("prerenderingchange", start, {once: true}); else start();
     addEventListener("scroll", function onS() {
       var h = doc.documentElement.scrollHeight - innerHeight;

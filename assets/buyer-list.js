@@ -178,7 +178,7 @@
       var name = link.getAttribute("data-cart-add") || "";
       var present = rows.some(function (row) { return normalize(row.model) === normalize(decodeSafe(name)); });
       link.classList.toggle("mc-cart-added", present);
-      link.setAttribute("aria-label", present ? decodeSafe(name) + t(" is in your quote list", " est dans votre liste") : t("Add ", "Ajouter ") + decodeSafe(name) + t(" to your quote list", " à votre liste"));
+      link.setAttribute("aria-label", present ? decodeSafe(name) + t(" is in your inquiry", " est dans votre liste") : t("Add ", "Ajouter ") + decodeSafe(name) + t(" to your inquiry", " à votre liste"));
       if (link.hasAttribute("data-mc-label")) {
         // keep the page's own wording for "+ Add" (Spanish, Arabic, Chinese pages are written in their language)
         if (!link.hasAttribute("data-mc-out")) link.setAttribute("data-mc-out", link.textContent);
@@ -208,13 +208,13 @@
   function mount() {
     if (!document.body || document.getElementById("mc-cart-layer")) return;
     host = document.createElement("div"); host.id = "mc-cart-layer";
-    host.innerHTML = '<button class="mc-cart-trigger" type="button" hidden aria-haspopup="dialog" aria-controls="mc-cart-panel" aria-expanded="false"><span class="mc-cart-symbol" aria-hidden="true">▣</span><span>Quote list</span><span class="mc-cart-count" data-mc-count>0</span></button>' +
+    host.innerHTML = '<button class="mc-cart-trigger" type="button" hidden aria-haspopup="dialog" aria-controls="mc-cart-panel" aria-expanded="false"><span class="mc-cart-symbol" aria-hidden="true">▣</span><span>Inquiry</span><span class="mc-cart-count" data-mc-count>0</span></button>' +
       '<div class="mc-cart-backdrop" hidden data-mc-backdrop></div>' +
-      '<aside class="mc-cart-panel" id="mc-cart-panel" role="dialog" aria-modal="true" aria-labelledby="mc-cart-title" hidden><header class="mc-cart-header"><div><h2 id="mc-cart-title">Your quote list</h2><p data-mc-total></p></div><button class="mc-cart-close" type="button" aria-label="Close the quote list" data-mc-close>×</button></header><ul class="mc-cart-items" data-mc-items></ul><p class="mc-cart-empty" data-mc-empty>No models yet.</p><div class="mc-cart-send"><label for="mc-port">Your port</label><input id="mc-port" maxlength="120" autocomplete="address-level2" placeholder="Lagos"><div class="mc-cart-actions"><button type="button" class="mc-cart-quote" data-mc-wa>Send on WhatsApp</button><button type="button" class="mc-cart-clear" data-mc-mail>Send by email</button></div></div><p class="mc-cart-live" aria-live="polite" data-mc-note></p></aside>';
+      '<aside class="mc-cart-panel" id="mc-cart-panel" role="dialog" aria-modal="true" aria-labelledby="mc-cart-title" hidden><header class="mc-cart-header"><div><h2 id="mc-cart-title">Your inquiry</h2><p data-mc-total></p></div><button class="mc-cart-close" type="button" aria-label="Close the inquiry" data-mc-close>×</button></header><ul class="mc-cart-items" data-mc-items></ul><p class="mc-cart-empty" data-mc-empty>No models yet.</p><div class="mc-cart-send"><label for="mc-port">Your port</label><input id="mc-port" maxlength="120" autocomplete="address-level2" placeholder="Lagos"><div class="mc-cart-actions"><button type="button" class="mc-cart-quote" data-mc-wa>Send on WhatsApp</button><button type="button" class="mc-cart-clear" data-mc-mail>Send by email</button></div></div><p class="mc-cart-live" aria-live="polite" data-mc-note></p></aside>';
     document.body.appendChild(host);
     if (french) {
       var labels = [
-        [".mc-cart-trigger span:nth-child(2)", "Ma liste"],
+        [".mc-cart-trigger span:nth-child(2)", "Ma demande"],
         ["#mc-cart-title", "Votre liste"],
         [".mc-cart-empty", "Aucun modèle pour l'instant."],
         ["label[for=mc-port]", "Votre port"], ["[data-mc-wa]", "Envoyer sur WhatsApp"], ["[data-mc-mail]", "Envoyer par e-mail"]
