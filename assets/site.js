@@ -385,49 +385,256 @@
     });
     doc.addEventListener("click", function (e) { if (!find.contains(e.target)) { box.classList.remove("open"); input.setAttribute("aria-expanded", "false"); } });
   }
-  /* A note from Michael Wu, once per visit, drawn like a WhatsApp chat: after 15 seconds or halfway down the page, never over the banner
-     (founder, 2026-12-03 "chat with us on WhatsApp"; the WhatsApp look approved 2026-12-12). No vibration: it can open during a scroll. */
-  (function chatPop() {
-    var seen; try { seen = sessionStorage.getItem("mc-chatpop"); } catch (_) {}
-    if (seen) return;
-    var model = $(".pp-model"); model = model ? model.textContent.trim() : "";
-    var msg = FR ? (model ? "Quel est votre port ? Je vous envoie le prix du " + model + " livré là-bas."
-                          : "Envoyez-moi vos modèles et votre port, je vous envoie les prix.")
-                 : (model ? "Which port do you ship to? I'll send you the " + model + " price delivered there."
-                          : "Send me your models and port, and I'll send you prices.");
-    var shown = false;
-    // never on top of the banner: while the first screen is still in view, wait until the visitor scrolls past it
-    function pastBanner() { return (window.scrollY || 0) > (hero ? hero.offsetHeight : innerHeight) * 0.8; }
-    function show() {
-      if (shown) return;
-      if (!pastBanner()) { addEventListener("scroll", function onP() { if (pastBanner()) { removeEventListener("scroll", onP); show(); } }, {passive: true}); return; }
-      shown = true;
-      try { sessionStorage.setItem("mc-chatpop", "1"); } catch (_) {}
-      var box = doc.createElement("aside");
-      box.className = "chatpop"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", FR ? "Discuter sur WhatsApp" : "Chat on WhatsApp");
-      box.innerHTML = '<div class="chatpop-h"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><div><strong>Michael Wu</strong><small></small></div><button type="button" class="chatpop-x"></button></div>' +
-        '<div class="chatpop-b"><p></p></div><a class="btn" data-wa rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg></a>';
-      $("small", box).textContent = FR ? "Responsable export" : "Overseas manager";
-      $(".chatpop-x", box).textContent = "×"; $(".chatpop-x", box).setAttribute("aria-label", FR ? "Fermer" : "Close");
-      $(".chatpop-b p", box).textContent = msg;
-      var a = $("a", box); a.appendChild(doc.createTextNode(FR ? "Discuter sur WhatsApp" : "Chat with us on WhatsApp"));
-      a.href = waHref(WA_MAIN, model ? (FR ? "Bonjour Michael, je voudrais le prix du " : "Hello Michael, I would like the price of the ") + model + (FR ? ". Port : " : ". Port: ")
-                                     : (FR ? "Bonjour Michael, mes modèles et mon port : " : "Hello Michael, my models and port: "));
-      doc.body.appendChild(box);
-      if (floatWa) floatWa.classList.add("hide");
-      requestAnimationFrame(function () { requestAnimationFrame(function () { box.classList.add("show"); }); });
-      $(".chatpop-x", box).addEventListener("click", function () {
-        box.classList.remove("show"); if (floatWa) floatWa.classList.remove("hide");
-        setTimeout(function () { box.remove(); }, 320);
+  /* The assistant, bottom right (founder, 2026-12-23): a launcher that hops now and then and opens a chat at once.
+     Quick answers from what the site already says; anything else goes to a person on WhatsApp with the visitor's words.
+     It answers from fixed replies, not a language model. Replaces the 2026-12-12 note from Michael, whose words it keeps. */
+  (function assistant() {
+    var C = FR ? {
+      name: "Assistant MaxCeramic", open: "Ouvrir l'assistant", close: "Fermer", msg: "Message", send: "Envoyer",
+      hi: "Bonjour. Comment puis-je vous aider ?",
+      chips: [["price", "Prix livré à mon port"], ["models", "Principaux modèles"], ["container", "Conteneur mixte"], ["before", "Comment commander"], ["visit", "Nous rendre visite"], ["person", "Parler à quelqu'un"]],
+      price: "Envoyez vos modèles, quantités et port à Michael. Il vous envoie le prix livré là-bas.",
+      priceWa: "Envoyer sur WhatsApp", priceMsg: "Bonjour Michael, merci de me faire un prix :\n",
+      models: "Nos principaux modèles :", all: "Les 430 modèles", allHref: "fr/produits/",
+      catalogue: "Tous les modèles sont en ligne, avec dimensions et photos.", pdf: "Principaux modèles, PDF (2,3 Mo)", pdfHref: "downloads/maxceramic-best-sellers-fr.pdf",
+      container: "Un 40HQ peut contenir plusieurs modèles. Faites votre liste et envoyez-la.", containerLink: "Préparer un conteneur", containerHref: "wholesale/mixed-container?lang=fr",
+      visit: "Usine : zone industrielle de Feng-er, Chao'an, Chaozhou. Showroom : Hengsheng Building, Huanshi Middle Road, Yuexiu, Guangzhou.",
+      visitWa: "Réserver une visite", visitMsg: "Bonjour Michael, je voudrais visiter ",
+      person: "Écrivez d'abord à Michael. S'il ne répond pas, à Margaret, puis à Moses.",
+      model: function (m) { return m[0] + " : " + m[1] + ", " + m[2] + "."; }, see: "Voir ", add: "Ajouter à ma liste", added: "Ajouté",
+      askPrice: "Demander le prix", askMsg: function (m) { return "Bonjour Michael, je voudrais le prix du " + m + ". Port : "; },
+      pass: "Je transmets votre message à Michael sur WhatsApp.", passWa: "Envoyer à Michael", passMsg: "Bonjour Michael, ",
+      nudge: "Quel est votre port ? Je vous envoie les prix.",
+      nudgeAt: function (c) { return "Vous importez au " + c + " ? Je vous envoie les prix livrés."; },
+      at: function (c, ports) { return "Vous êtes au " + c + " ? Nous livrons des conteneurs 40HQ mixtes" + (ports ? " à " + ports : "") + "."; },
+      sells: "Le T-168 est notre meilleure vente. Le T-410 part dans de nombreux pays.",
+      before: "Comment commander", beforeQ: "1. Envoyez vos modèles, quantités et votre port. 2. Recevez la pro forma : prix par modèle, FOB Chine ou CIF votre port, et le plan de chargement. 3. Acompte et production dans notre usine. 4. Solde avant le chargement, puis les documents.",
+      faq: [["terms", "Acompte, minimum, délai"], ["mix", "Mélanger les modèles"], ["papers", "Documents reçus"], ["fit", "Le bon type de sortie"], ["logo", "Mon logo"]],
+      fit: "Chaque fiche modèle donne la sortie : verticale avec sa distance au mur, ou horizontale. Donnez-nous la vôtre, nous trouvons le modèle.", fitLink: "Sortie verticale ou horizontale", fitHref: "insights/s-trap-vs-p-trap-toilets",
+      brk: "Demandez à Michael comment votre commande sera emballée et chargée.", brkLink: "Éviter la casse au transport", brkHref: "insights/prevent-sanitary-ware-shipping-breakage",
+      real: "Oui. Nous fabriquons des sanitaires à Chaozhou depuis 1992. Visitez l'usine ou notre showroom de Guangzhou.", realLink: "L'usine", realHref: "fr/#factory",
+      papers: "Photos du chargement, connaissement, facture commerciale, liste de colisage et certificat d'origine. Pour le Nigeria, les documents SONCAP.", papersLink: "Ports et documents, Afrique de l'Ouest", papersHref: "fr/marches/afrique-ouest",
+      terms: "Acompte, puis production. Solde avant le chargement. Michael confirme le minimum et le délai pour votre liste.", termsMsg: "Bonjour Michael, quels sont le minimum, le délai et le paiement pour ma commande ? ",
+      logo: "Nous posons votre logo sur la céramique et l'imprimons sur chaque carton.", logoLink: "OEM", logoHref: "fr/insights/private-label-sanitary-ware-oem"
+    } : {
+      name: "MaxCeramic assistant", open: "Open the assistant", close: "Close", msg: "Message", send: "Send",
+      hi: "Hello. What can I help with?",
+      chips: [["price", "Price to my port"], ["models", "Main models"], ["container", "Mixed container"], ["before", "How to order"], ["visit", "Visit us"], ["person", "Talk to a person"]],
+      price: "Send Michael your models, quantities and port. He replies with the price delivered there.",
+      priceWa: "Send on WhatsApp", priceMsg: "Hello Michael, please quote:\n",
+      models: "Our main models:", all: "All 430 models", allHref: "products/",
+      catalogue: "Every model is online with its size and photos.", pdf: "Main models PDF (2.2 MB)", pdfHref: "downloads/maxceramic-best-sellers.pdf",
+      container: "One 40HQ can carry several models. Make your list and send it.", containerLink: "Plan a container", containerHref: "wholesale/mixed-container",
+      visit: "Factory: Feng-er Industry Area, Chao'an, Chaozhou. Showroom: Hengsheng Building, Huanshi Middle Road, Yuexiu District, Guangzhou.",
+      visitWa: "Book a visit", visitMsg: "Hello Michael, I would like to visit ",
+      person: "Write to Michael first. If he does not answer, Margaret, then Moses.",
+      model: function (m) { return m[0] + ": " + m[1] + ", " + m[2] + "."; }, see: "See ", add: "Add to quote list", added: "Added",
+      askPrice: "Ask the price", askMsg: function (m) { return "Hello Michael, I would like the price of the " + m + ". Port: "; },
+      pass: "I'll pass this to Michael on WhatsApp.", passWa: "Send to Michael", passMsg: "Hello Michael, ",
+      nudge: "Which port do you ship to? I'll send you prices.",
+      nudgeAt: function (c) { return "Importing to " + c + "? I'll send you prices delivered there."; },
+      at: function (c, ports) { return "Shipping to " + c + "? We send mixed 40HQ containers" + (ports ? " to " + ports : " there") + "."; },
+      sells: "T-168 is our best seller. T-410 goes to many countries.",
+      before: "How to order", beforeQ: "1. Send your models, quantities and port. 2. Get the pro forma: price per model, FOB China or CIF your port, and the loading plan. 3. Deposit and production in our factory. 4. Balance before loading, then the documents.",
+      faq: [["terms", "Deposit, minimum, lead time"], ["mix", "Mixing models"], ["papers", "Documents you get"], ["fit", "The right outlet"], ["logo", "My own logo"]],
+      fit: "Each model page gives the outlet: S-trap with its distance from the wall, or P-trap. Tell us yours and we match the model.", fitLink: "S-trap or P-trap", fitHref: "insights/s-trap-vs-p-trap-toilets",
+      brk: "Ask Michael how your order will be packed and loaded.", brkLink: "Preventing breakage in transit", brkHref: "insights/prevent-sanitary-ware-shipping-breakage",
+      real: "Yes. We have made sanitary ware in Chaozhou since 1992. Visit the factory or our Guangzhou showroom.", realLink: "The factory", realHref: "#factory",
+      papers: "Loading photos, bill of lading, commercial invoice, packing list and certificate of origin. For Nigeria, the SONCAP documents.", papersLink: "Ports and papers for West Africa", papersHref: "markets/west-africa-sanitary-ware",
+      terms: "Deposit, then production. Balance before loading. Michael confirms the minimum and production time for your list.", termsMsg: "Hello Michael, what are the minimum, lead time and payment for my order? ",
+      logo: "We put your logo on the ceramic and print it on every carton.", logoLink: "OEM", logoHref: "solutions/private-label-oem"
+    };
+    /* A guess at the buyer's market from the browser's time zone; nothing is looked up or sent anywhere. */
+    var TZ = {
+      "Africa/Lagos": ["ng", "Nigeria", "Nigeria", "Lagos (Apapa, Tin Can Island), Onne"],
+      "Africa/Accra": ["gh", "Ghana", "Ghana", "Tema, Takoradi"],
+      "Africa/Abidjan": ["ci", "Côte d'Ivoire", "Côte d’Ivoire", "Abidjan, San-Pédro"],
+      "Africa/Lome": ["tg", "Togo", "Togo", "Lomé"],
+      "Africa/Porto-Novo": ["bj", "Benin", "Bénin", "Cotonou"],
+      "Africa/Dakar": ["sn", "Senegal", "Sénégal", "Dakar"],
+      "Africa/Douala": ["cm", "Cameroon", "Cameroun", "Douala"],
+      "America/Panama": ["pa", "Panama", "Panama", ""]
+    };
+    var market = null;
+    try {
+      var zone = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+      if (TZ[zone]) market = TZ[zone];
+      else if (/^America\/(Argentina|Buenos_Aires|Cordoba|Mendoza)/.test(zone)) market = ["ar", "Argentina", "Argentine", ""];
+      else if (/^(America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Boise|Indiana|Kentucky|North_Dakota|Menominee|Juneau|Sitka|Nome|Yakutat|Metlakatla|Adak)|Pacific\/Honolulu)/.test(zone)) market = ["us", "the United States", "États-Unis", ""];
+    } catch (_) {}
+    var place = market ? (FR ? market[2] : market[1]) : "";
+    // French: "au Nigeria", "en Côte d’Ivoire", "aux États-Unis"
+    var FR_IN = {ci: "en Côte d’Ivoire", us: "aux États-Unis", ar: "en Argentine", pa: "au Panama"};
+    if (FR && market) { C.at = (function (f) { return function (c, p) { return f(c, p).replace("au " + c, FR_IN[market[0]] || "au " + c); }; })(C.at);
+                        C.nudgeAt = (function (f) { return function (c) { return f(c).replace("au " + c, FR_IN[market[0]] || "au " + c); }; })(C.nudgeAt); }
+    if (FR && market && market[0] === "us") place = "États-Unis";
+    var PEOPLE = [["Michael Wu", WA_MAIN], ["Margaret Chen", "8615915751368"], ["Moses Wu", "8615807687068"]];
+    var MAIN = ["T-168", "T-410", "T-1688", "T-2099"];
+    var WA_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>';
+
+    function el(tag, cls, text) { var e = doc.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+    function models(cb) {
+      if (window.MC_MODELS) { cb(); return; }
+      var s = doc.createElement("script"); s.src = BASE + (FR ? "assets/model-index-fr.js" : "assets/model-index.js");
+      s.onload = cb; s.onerror = cb; doc.head.appendChild(s);
+    }
+    function norm(v) { return String(v || "").toLowerCase().replace(/[\s\-_.]/g, ""); }
+    function findModel(text) {
+      var list = window.MC_MODELS || [], words = String(text).split(/[\s,;:!?()]+/), i, j, w;
+      for (i = 0; i < words.length; i++) {
+        w = norm(words[i]); if (w.length < 3 || !/\d/.test(w)) continue;
+        for (j = 0; j < list.length; j++) if (norm(list[j][0]) === w || norm(list[j][0]) === "t" + w) return list[j];
+      }
+      return null;
+    }
+
+    var btn = el("button", "bot-btn"); btn.type = "button";
+    btn.setAttribute("aria-label", C.open); btn.setAttribute("aria-expanded", "false");
+    btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="9" cy="10.5" r="1.1" fill="currentColor"/><circle cx="12" cy="10.5" r="1.1" fill="currentColor"/><circle cx="15" cy="10.5" r="1.1" fill="currentColor"/></svg>';
+    var box = el("aside", "bot"); box.setAttribute("role", "dialog"); box.setAttribute("aria-label", C.name); box.hidden = true;
+    var head = el("div", "bot-h"), title = el("strong", null, C.name), x = el("button", "bot-x", "×");
+    x.type = "button"; x.setAttribute("aria-label", C.close); head.appendChild(title); head.appendChild(x);
+    var log = el("div", "bot-log"); log.setAttribute("aria-live", "polite");
+    var form = el("form", "bot-f"), input = el("input"), go = el("button", null, C.send);
+    input.type = "text"; input.placeholder = C.msg; input.setAttribute("aria-label", C.msg); input.autocomplete = "off"; go.type = "submit";
+    form.appendChild(input); form.appendChild(go);
+    box.appendChild(head); box.appendChild(log); box.appendChild(form);
+    doc.body.appendChild(box); doc.body.appendChild(btn);
+    root.classList.add("has-bot");
+
+    function scroll() { log.scrollTop = log.scrollHeight; }
+    function say(who, text) { var m = el("div", "bot-m " + who); if (text) m.appendChild(el("p", null, text)); log.appendChild(m); scroll(); return m; }
+    function link(m, text, href, wa) {
+      var a = el("a", wa ? "bot-wa" : "bot-a"); a.href = href; if (wa) { a.rel = "noopener"; a.setAttribute("data-wa", ""); a.innerHTML = WA_SVG; }
+      a.appendChild(doc.createTextNode(text)); m.appendChild(a); return a;
+    }
+    function chips(list) {
+      var row = el("div", "bot-chips");
+      (list || C.chips).forEach(function (c) {
+        var b = el("button", null, c[1]); b.type = "button";
+        b.addEventListener("click", function () { ask(c[1], c[0]); });
+        row.appendChild(b);
+      });
+      log.appendChild(row); scroll();
+    }
+    function listText() {
+      var lines = items().map(function (it) { return it.model + (it.qty ? " × " + it.qty : ""); });
+      return lines.length ? lines.join("\n") + "\n" : "";
+    }
+    function reply(topic, text) {
+      var m = say("them");
+      if (topic === "price") { m.appendChild(el("p", null, C.price)); link(m, C.priceWa, waHref(WA_MAIN, C.priceMsg + listText() + "\n" + T.port), true); }
+      else if (topic === "models") {
+        m.appendChild(el("p", null, C.models));
+        var ul = el("ul", "bot-list");
+        MAIN.forEach(function (code) {
+          var hit = (window.MC_MODELS || []).filter(function (r) { return r[0] === code; })[0];
+          var li = el("li"); if (hit) { link(li, hit[0] + ", " + hit[1], BASE + hit[4]); } else li.textContent = code; ul.appendChild(li);
+        });
+        m.appendChild(ul); link(m, C.all, BASE + C.allHref); link(m, C.pdf, BASE + C.pdfHref);
+      }
+      else if (topic === "before") { m.appendChild(el("p", null, C.beforeQ)); link(m, C.priceWa, waHref(WA_MAIN, C.priceMsg + listText() + "\n" + T.port), true); scroll(); chips(C.faq); return; }
+      else if (topic === "fit") { m.appendChild(el("p", null, C.fit)); link(m, C.fitLink, BASE + C.fitHref); }
+      else if (topic === "mix") { m.appendChild(el("p", null, C.container)); link(m, C.containerLink, BASE + C.containerHref); }
+      else if (topic === "break") { m.appendChild(el("p", null, C.brk)); link(m, C.brkLink, BASE + C.brkHref); link(m, "WhatsApp Michael", waHref(WA_MAIN, C.passMsg), true); }
+      else if (topic === "real") { m.appendChild(el("p", null, C.real)); link(m, C.realLink, BASE + C.realHref); link(m, C.visitWa, waHref(WA_MAIN, C.visitMsg), true); }
+      else if (topic === "papers") { m.appendChild(el("p", null, C.papers)); link(m, C.papersLink, BASE + C.papersHref); }
+      else if (topic === "terms") { m.appendChild(el("p", null, C.terms)); link(m, C.priceWa, waHref(WA_MAIN, C.termsMsg + "\n" + listText()), true); }
+      else if (topic === "logo") { m.appendChild(el("p", null, C.logo)); link(m, C.logoLink, BASE + C.logoHref); }
+      else if (topic === "catalogue") { m.appendChild(el("p", null, C.catalogue)); link(m, C.all, BASE + C.allHref); link(m, C.pdf, BASE + C.pdfHref); }
+      else if (topic === "container") { m.appendChild(el("p", null, C.container)); link(m, C.containerLink, BASE + C.containerHref); }
+      else if (topic === "visit") { m.appendChild(el("p", null, C.visit)); link(m, C.visitWa, waHref(WA_MAIN, C.visitMsg), true); }
+      else if (topic === "person") { m.appendChild(el("p", null, C.person)); PEOPLE.forEach(function (p) { link(m, p[0], waHref(p[1], C.passMsg), true); }); }
+      else if (topic === "model") {
+        var r = text;
+        m.appendChild(el("p", null, C.model(r)));
+        link(m, C.see + r[0], BASE + r[4]);
+        if (api()) {
+          var add = el("button", "bot-a", C.add); add.type = "button";
+          add.addEventListener("click", function () { try { api().add(r[0]); } catch (_) {} add.textContent = C.added; add.disabled = true; });
+          m.appendChild(add);
+        }
+        link(m, C.askPrice, waHref(WA_MAIN, C.askMsg(r[0])), true);
+      }
+      else { m.appendChild(el("p", null, C.pass)); link(m, C.passWa, waHref(WA_MAIN, C.passMsg + text), true); }
+      scroll();
+    }
+    function topicOf(text) {
+      var t = text.toLowerCase();
+      if (/price|cost|quot|prix|tarif|devis|cuanto|preço/.test(t)) return "price";
+      if (/catalog|pdf|brochure/.test(t)) return "catalogue";
+      if (/container|40hq|20gp|conteneur|contenedor/.test(t)) return "container";
+      if (/visit|address|showroom|factory|where|adresse|usine|visite/.test(t)) return "visit";
+      if (/whatsapp|call|phone|person|human|someone|contact|appel|téléphone|quelqu/.test(t)) return "person";
+      if (/moq|minimum|lead ?time|délai|payment|paiement|deposit|acompte/.test(t)) return "terms";
+      if (/break|broken|damage|pack|casse|emballage/.test(t)) return "break";
+      if (/s-?trap|p-?trap|rough|outlet|sortie|fit/.test(t)) return "fit";
+      if (/soncap|papers|document|certificat|customs|douane/.test(t)) return "papers";
+      if (/logo|oem|brand|marque/.test(t)) return "logo";
+      if (/real|trust|scam|genuine|vraie|confiance/.test(t)) return "real";
+      if (/model|toilet|wc|basin|sink|lavabo|vasque|modèle/.test(t)) return "models";
+      return "";
+    }
+    function ask(text, topic) {
+      say("me", text);
+      var dots = say("them typing"); dots.innerHTML = "<i></i><i></i><i></i>";
+      models(function () {
+        setTimeout(function () {
+          dots.remove();
+          if (topic) { reply(topic); return; }
+          var hit = findModel(text);
+          if (hit) reply("model", hit); else reply(topicOf(text), text);
+        }, reduce ? 0 : 650);
       });
     }
+    form.addEventListener("submit", function (e) {
+      e.preventDefault(); var v = input.value.trim(); if (!v) return; input.value = ""; ask(v);
+    });
+
+    var started = false;
+    function open() {
+      if (nudgeEl) { nudgeEl.remove(); nudgeEl = null; }
+      box.hidden = false; btn.setAttribute("aria-expanded", "true"); root.classList.add("bot-open");
+      if (!started) {
+        started = true; say("them", C.hi);
+        if (market) say("them", C.at(place, market[3]) + " " + C.sells); else say("them", C.sells);
+        chips();
+      }
+      requestAnimationFrame(function () { box.classList.add("show"); });
+      if (matchMedia("(pointer:fine)").matches) input.focus();
+    }
+    function close() {
+      box.classList.remove("show"); btn.setAttribute("aria-expanded", "false"); root.classList.remove("bot-open");
+      setTimeout(function () { if (!box.classList.contains("show")) box.hidden = true; }, 220);
+      btn.focus();
+    }
+    btn.addEventListener("click", function () { if (box.hidden) open(); else close(); });
+    x.addEventListener("click", close);
+    doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && !box.hidden) close(); });
+
+    // once per visit, after 15 seconds or halfway down the page and never over the banner, a one-line bubble beside the launcher
+    var nudgeEl = null, seen;
+    try { seen = sessionStorage.getItem("mc-chatpop"); } catch (_) {}
+    if (seen) return;
+    function pastBanner() { return (window.scrollY || 0) > (hero ? hero.offsetHeight : innerHeight) * 0.8; }
+    var shown = false;
+    function nudge() {
+      if (shown || !box.hidden) return;
+      if (!pastBanner()) { addEventListener("scroll", function onP() { if (pastBanner()) { removeEventListener("scroll", onP); nudge(); } }, {passive: true}); return; }
+      shown = true;
+      try { sessionStorage.setItem("mc-chatpop", "1"); } catch (_) {}
+      nudgeEl = el("button", "bot-nudge", market ? C.nudgeAt(place) : C.nudge); nudgeEl.type = "button";
+      nudgeEl.addEventListener("click", open);
+      doc.body.appendChild(nudgeEl);
+      requestAnimationFrame(function () { requestAnimationFrame(function () { if (nudgeEl) nudgeEl.classList.add("show"); }); });
+      setTimeout(function () { if (nudgeEl) { nudgeEl.classList.remove("show"); } }, 12000);
+    }
     var t;
-    // a page opened ahead of the tap (see "Instant pages" below) starts its 15 seconds only once it is shown
-    function start() { t = setTimeout(show, 15000); }
+    function start() { t = setTimeout(nudge, 15000); }
     if (doc.prerendering) doc.addEventListener("prerenderingchange", start, {once: true}); else start();
     addEventListener("scroll", function onS() {
       var h = doc.documentElement.scrollHeight - innerHeight;
-      if (h > 0 && (window.scrollY || 0) / h > 0.45) { clearTimeout(t); removeEventListener("scroll", onS); show(); }
+      if (h > 0 && (window.scrollY || 0) / h > 0.45) { clearTimeout(t); removeEventListener("scroll", onS); nudge(); }
     }, {passive: true});
   })();
 

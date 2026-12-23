@@ -374,22 +374,6 @@ body.sub main{padding-top:calc(var(--head) + 1px)}
 .fab h2{font-size:clamp(28px,2.6vw,38px);letter-spacing:-.025em;margin-bottom:26px}
 .fab-l{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink);max-width:52em}
 .fab-l li{padding:14px 0;border-bottom:1px solid var(--line);font-size:17px}
-.chatpop{position:fixed;right:24px;bottom:24px;z-index:50;width:340px;background:#fff;border:1px solid var(--ink);translate:0 16px;opacity:0;transition:opacity .28s var(--ease),translate .28s var(--ease)}
-.chatpop.show{translate:0 0;opacity:1}
-.chatpop-h{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
-.chatpop-h svg{width:22px;height:22px;color:var(--green);flex:none}
-.chatpop-h strong{font-size:15px;font-weight:600;display:block;line-height:1.2}
-.chatpop-h small{font-size:13px;color:var(--ink2)}
-.chatpop-x{margin-left:auto;width:36px;height:36px;border:0;background:none;font:400 22px/1 var(--f);color:var(--ink2);cursor:pointer}
-.chatpop-x:hover{color:var(--ink)}
-/* WhatsApp's chat ground and a white message bubble (founder, 2026-12-12) */
-.chatpop-b{background:#efeae2;padding:16px 14px}
-.chatpop-b p{background:#fff;margin:0;padding:10px 12px;font-size:15px;line-height:1.45;max-width:270px;color:var(--ink)}
-.chatpop .btn{width:100%;min-height:50px;border:0}
-.float-wa.hide{visibility:hidden}
-@media (max-width:1000px){
-  .chatpop{left:12px;right:12px;width:auto;bottom:calc(80px + env(safe-area-inset-bottom))}
-}
 
 /* Check us before you pay: proof a buyer can verify, in ruled rows */
 .verify{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:96px;align-items:start}
@@ -647,3 +631,80 @@ html:not(.js) .globe{display:none}
 @media (max-width:640px){.rooms img{height:240px}}
 @media (prefers-reduced-motion:reduce){.rooms{overflow-x:auto}.rooms-track{animation:none}.rooms-track[aria-hidden]{display:none}}
 
+/* Product photos on white, never dimmed (founder, 2026-12-23 "不要darken照片"): the studio shots already have a white ground */
+.card a.card-img,.gal-main,.gal-t,.oem figure{background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.box-rows img{background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.card a.card-img img,.gal-main img,.gal-t img,.oem figure img,.box-rows img,.find-list img,.set-pics img{mix-blend-mode:normal}
+/* Banner: the Guangzhou showroom across the full width, never dimmed; the text sits in a solid white box on it (founder, 2026-12-23) */
+.hero-split{background:#fff;color:var(--ink);position:relative;overflow:hidden;min-height:min(72vh,680px);display:flex;align-items:center}
+.hero-split .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%}
+.hero-grid{position:relative;z-index:1;width:100%;padding-top:56px;padding-bottom:56px}
+.hero-split .hero-copy{background:#fff;padding:36px 40px 40px;max-width:600px}
+.hero-split h1{color:var(--ink);font-size:clamp(30px,3.2vw,46px);font-weight:700;line-height:1.08;letter-spacing:-.015em}
+.hero-split .hero-sub{color:var(--ink2);font-size:clamp(16px,1.2vw,18px);margin:18px 0 28px}
+.hero-split .btn-line{color:var(--ink);border-color:var(--ink)}
+.hero-split .btn-line:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+@media (max-width:1000px){
+  .hero-split{min-height:0;display:block}
+  .hero-split .hero-bg{position:static;height:300px}
+  .hero-grid{padding-top:0;padding-bottom:32px}
+  .hero-split .hero-copy{padding:24px 0 0;max-width:none}
+  .hero-split h1{font-size:30px}
+  .hero-split .hero-cta .btn{width:100%}
+}
+/* News and fairs: a dated list, newest event first */
+.news-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.news-list li{display:grid;grid-template-columns:180px minmax(0,1fr);gap:24px;padding:24px 0;border-bottom:1px solid var(--line)}
+.news-list time{font-size:15px;color:var(--ink2);padding-top:3px}
+.news-list h3{margin:0 0 6px;font-size:20px;font-weight:600}
+.news-list p{margin:0 0 10px;color:var(--ink2);max-width:40em}
+.news-more{margin:24px 0 0}
+@media (max-width:700px){.news-list li{grid-template-columns:1fr;gap:6px}}
+/* The assistant, bottom right (founder, 2026-12-23). It takes the floating WhatsApp square's place. */
+.has-bot .float-wa{display:none}
+.bot-btn{position:fixed;right:24px;bottom:24px;z-index:60;width:60px;height:60px;display:grid;place-items:center;border:0;background:var(--green);color:#fff;cursor:pointer;animation:bot-hop 7s var(--ease) 2s infinite;transition:background-color .12s}
+.bot-btn:hover{background:var(--green-deep)}
+.bot-btn svg{width:28px;height:28px}
+.bot-open .bot-btn{animation:none}
+/* a hop and a smaller second hop, then a rest */
+@keyframes bot-hop{0%,78%,100%{translate:0 0}82%{translate:0 -14px}86%{translate:0 0}90%{translate:0 -6px}94%{translate:0 0}}
+.bot{position:fixed;right:24px;bottom:96px;z-index:60;width:370px;max-height:min(600px,calc(100vh - 140px));display:flex;flex-direction:column;background:#fff;border:1px solid var(--ink);opacity:0;translate:0 12px;transition:opacity .2s var(--ease),translate .2s var(--ease)}
+.bot.show{opacity:1;translate:0 0}
+.bot-h{display:flex;align-items:center;padding:10px 8px 10px 16px;border-bottom:1px solid var(--line)}
+.bot-h strong{font-size:16px;font-weight:600}
+.bot-x{margin-left:auto;width:40px;height:40px;border:0;background:none;font:400 24px/1 var(--f);color:var(--ink2);cursor:pointer}
+.bot-x:hover{color:var(--ink)}
+.bot-log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--grey);min-height:220px}
+.bot-m{max-width:88%;padding:10px 12px;font-size:15px;line-height:1.45;animation:bot-in .22s var(--ease)}
+.bot-m p{margin:0}
+.bot-m.them{background:#fff;align-self:flex-start}
+.bot-m.me{background:var(--ink);color:#fff;align-self:flex-end}
+.bot-m .bot-a,.bot-m .bot-wa{display:flex;align-items:center;gap:8px;margin-top:8px;color:var(--green);font:500 15px var(--f);text-decoration:underline;text-underline-offset:3px;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.bot-m .bot-wa{text-decoration:none;background:var(--green);color:#fff;padding:9px 12px;width:fit-content}
+.bot-m .bot-wa:hover{background:var(--green-deep)}
+.bot-m .bot-wa svg{width:18px;height:18px}
+.bot-m button.bot-a:disabled{color:var(--ink2);text-decoration:none;cursor:default}
+.bot-list{list-style:none;margin:8px 0 0;padding:0}
+.bot-list .bot-a{margin-top:4px}
+.bot-chips{display:flex;flex-wrap:wrap;gap:8px}
+.bot-chips button{border:1px solid var(--ink);background:#fff;color:var(--ink);font:500 14px var(--f);padding:8px 12px;cursor:pointer}
+.bot-chips button:hover{background:var(--ink);color:#fff}
+.bot-m.typing{display:flex;gap:4px;padding:14px 12px}
+.bot-m.typing i{width:6px;height:6px;background:var(--ink2);animation:bot-dot 1s infinite}
+.bot-m.typing i:nth-child(2){animation-delay:.15s}
+.bot-m.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bot-dot{0%,60%,100%{opacity:.25}30%{opacity:1}}
+@keyframes bot-in{from{opacity:0;translate:0 6px}}
+.bot-f{display:flex;border-top:1px solid var(--line)}
+.bot-f input{flex:1;min-width:0;border:0;padding:0 16px;height:52px;font:400 16px var(--f);color:var(--ink);background:#fff}
+.bot-f input:focus{outline:none;box-shadow:inset 0 -2px 0 var(--green)}
+.bot-f button{border:0;background:var(--ink);color:#fff;font:500 15px var(--f);padding:0 18px;cursor:pointer}
+.bot-nudge{position:fixed;right:96px;bottom:34px;z-index:59;max-width:260px;background:#fff;color:var(--ink);border:1px solid var(--ink);padding:10px 14px;font:400 15px/1.4 var(--f);text-align:left;cursor:pointer;opacity:0;translate:8px 0;transition:opacity .25s var(--ease),translate .25s var(--ease);pointer-events:none}
+.bot-nudge.show{opacity:1;translate:0 0;pointer-events:auto}
+@media (max-width:1000px){
+  .bot-btn{right:14px;bottom:calc(84px + env(safe-area-inset-bottom));width:54px;height:54px}
+  .bot{left:10px;right:10px;width:auto;bottom:calc(148px + env(safe-area-inset-bottom));max-height:calc(100vh - 220px)}
+  .bot-nudge{right:80px;bottom:calc(92px + env(safe-area-inset-bottom));max-width:min(240px,calc(100vw - 100px))}
+}
+@media (prefers-reduced-motion:reduce){.bot-btn,.bot-m{animation:none}.bot,.bot-nudge{transition:none}}
+.bot[hidden]{display:none}
