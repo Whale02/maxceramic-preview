@@ -1,6 +1,6 @@
 /* The globe on the homepage: the earth from NASA's Blue Marble (public domain), our factory in China, and a shipping route
-   to each market we ship to: West Africa, the United States, Panama and Argentina (founder, 2026-12-23). No Middle East:
-   no customers there now. Loaded by assets/site.js only when the section comes near the screen.
+   to each of the 60 countries we have sold to (family catalogues 2017 and 2018, and Panama; founder, 2026-12-23).
+   Loaded by assets/site.js only when the section comes near the screen.
    Motion means something: each route draws once, then containers (green dots) keep moving along the routes; the globe turns a full circle so every market comes into view, and can be dragged.
    With reduced motion the globe stands still with every route drawn. If the earth picture fails, land is drawn from
    Natural Earth 1:110m (world-atlas). */
@@ -12,22 +12,67 @@
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var FR = (document.documentElement.lang || "").slice(0, 2) === "fr";
   var FACTORY = {name: FR ? "Chine" : "China", at: [116.62, 23.66]};
-  // label: [text, dx, dy, align]; the West African ports share one label
+  // the markets on the family catalogues (2017, 2018) and Panama (founder, 2026-12-23); first in the list are labelled first
   var PORTS = [
-    {at: [3.39, 6.45]}, {at: [7.15, 4.72]}, {at: [0.02, 5.64]}, {at: [-1.75, 4.9]}, {at: [-4.03, 5.3]},
-    {at: [-6.64, 4.75]}, {at: [1.23, 6.13]}, {at: [2.42, 6.36]}, {at: [9.7, 4.05]},
-    {at: [-17.44, 14.69], label: [FR ? "Afrique de l’Ouest" : "West Africa", 0, -14, "center"]},
-    {at: [-118.2, 33.77], label: [FR ? "États-Unis" : "United States", 8, -8, "left"]},
-    {at: [-79.55, 8.95], label: ["Panama", 8, 4, "left"]},
-    {at: [-58.37, -34.6], label: [FR ? "Argentine" : "Argentina", 8, 4, "left"]}
+    {at: [3.39, 6.45], en: "Nigeria", fr: "Nigeria"},
+    {at: [0.02, 5.64], en: "Ghana", fr: "Ghana"},
+    {at: [-118.2, 33.77], en: "United States", fr: "États-Unis"},
+    {at: [-79.55, 8.95], en: "Panama", fr: "Panama"},
+    {at: [-58.37, -34.6], en: "Argentina", fr: "Argentine"},
+    {at: [-4.03, 5.3], en: "Côte d'Ivoire", fr: "Côte d’Ivoire"},
+    {at: [1.23, 6.13], en: "Togo", fr: "Togo"},
+    {at: [2.42, 6.36], en: "Benin", fr: "Bénin"},
+    {at: [-17.44, 14.69], en: "Senegal", fr: "Sénégal"},
+    {at: [9.7, 4.05], en: "Cameroon", fr: "Cameroun"},
+    {at: [-16.58, 13.45], en: "Gambia", fr: "Gambie"},
+    {at: [-13.23, 8.48], en: "Sierra Leone", fr: "Sierra Leone"},
+    {at: [-8.0, 12.64], en: "Mali", fr: "Mali"},
+    {at: [-1.52, 12.37], en: "Burkina Faso", fr: "Burkina Faso"},
+    {at: [13.23, -8.84], en: "Angola", fr: "Angola"},
+    {at: [13.45, -5.82], en: "Congo", fr: "Congo"},
+    {at: [39.67, -4.04], en: "Kenya", fr: "Kenya"},
+    {at: [39.28, -6.8], en: "Tanzania", fr: "Tanzanie"},
+    {at: [32.58, 0.35], en: "Uganda", fr: "Ouganda"},
+    {at: [38.74, 9.03], en: "Ethiopia", fr: "Éthiopie"},
+    {at: [37.22, 19.6], en: "Sudan", fr: "Soudan"},
+    {at: [13.19, 32.89], en: "Libya", fr: "Libye"},
+    {at: [3.06, 36.75], en: "Algeria", fr: "Algérie"},
+    {at: [-123.1, 49.28], en: "Canada", fr: "Canada"},
+    {at: [-75.5, 10.4], en: "Colombia", fr: "Colombie"},
+    {at: [-69.9, 18.47], en: "Dominican Republic", fr: "Rép. dominicaine"},
+    {at: [-58.16, 6.8], en: "Guyana", fr: "Guyana"},
+    {at: [-46.33, -23.96], en: "Brazil", fr: "Brésil"},
+    {at: [39.17, 21.49], en: "Saudi Arabia", fr: "Arabie saoudite"},
+    {at: [55.27, 25.2], en: "UAE", fr: "Émirats"},
+    {at: [58.4, 23.6], en: "Oman", fr: "Oman"},
+    {at: [47.98, 29.37], en: "Kuwait", fr: "Koweït"},
+    {at: [47.95, 30.03], en: "Iraq", fr: "Irak"},
+    {at: [35.0, 29.53], en: "Jordan", fr: "Jordanie"},
+    {at: [35.5, 33.89], en: "Lebanon", fr: "Liban"},
+    {at: [72.88, 19.08], en: "India", fr: "Inde"},
+    {at: [67.0, 24.86], en: "Pakistan", fr: "Pakistan"},
+    {at: [91.8, 22.33], en: "Bangladesh", fr: "Bangladesh"},
+    {at: [79.86, 6.93], en: "Sri Lanka", fr: "Sri Lanka"},
+    {at: [73.51, 4.18], en: "Maldives", fr: "Maldives"},
+    {at: [106.7, 10.78], en: "Vietnam", fr: "Vietnam"},
+    {at: [100.5, 13.75], en: "Thailand", fr: "Thaïlande"},
+    {at: [106.85, -6.2], en: "Indonesia", fr: "Indonésie"},
+    {at: [1.35, 51.96], en: "United Kingdom", fr: "Royaume-Uni"},
+    {at: [9.99, 53.55], en: "Germany", fr: "Allemagne"},
+    {at: [30.3, 59.94], en: "Russia", fr: "Russie"},
+    {at: [30.73, 46.48], en: "Ukraine", fr: "Ukraine"},
+    {at: [20.46, 44.82], en: "Serbia", fr: "Serbie"},
+    {at: [19.45, 41.32], en: "Albania", fr: "Albanie"},
+    {at: [151.2, -33.87], en: "Australia", fr: "Australie"},
+    {at: [174.76, -36.85], en: "New Zealand", fr: "Nouvelle-Zélande"}
   ];
-  var ROUTE = "rgba(255,255,255,.8)", DOT = "#fff", GREEN = "#0a6840", TEXT = "#fff", HALO = "rgba(4,16,30,.85)";
+  var ROUTE = "rgba(255,255,255,.5)", DOT = "#fff", GREEN = "#0a6840", TEXT = "#fff", HALO = "rgba(4,16,30,.85)";
   var TILT = -12, rot = [-50, TILT], t0 = null, w = 0, h = 0, dpr = 1;
   var proj = d3.geoOrthographic().clipAngle(90).precision(0.6);
   var path = d3.geoPath(proj, ctx);
   var routes = PORTS.map(function (p, i) {
     var steps = d3.range(0, 1.0001, 0.01).map(d3.geoInterpolate(FACTORY.at, p.at));
-    return {port: p, coords: steps, delay: 300 + i * 120, speed: 5200 + (i % 4) * 900, phase: (i * 0.37) % 1};
+    return {port: p, coords: steps, delay: 300 + i * 40, speed: 5200 + (i % 4) * 900, phase: (i * 0.37) % 1};
   });
 
   /* The earth: each frame looks up the picture's pixel under every pixel of the disc. The look-up table depends only on
@@ -102,29 +147,40 @@
       if (land) { ctx.beginPath(); path(land); ctx.fillStyle = "#4f6b45"; ctx.fill(); }
     }
     // routes
-    ctx.lineWidth = 1.4; ctx.strokeStyle = ROUTE; ctx.lineCap = "round";
+    ctx.lineWidth = 1; ctx.strokeStyle = ROUTE; ctx.lineCap = "round";
+    // only routes whose market is on this side of the globe (founder, 2026-12-23: a line to a hidden point confuses)
     routes.forEach(function (rt) {
       var k = reduce ? 1 : Math.max(0, Math.min(1, (t - rt.delay) / 1800));
-      if (k <= 0) return;
+      if (k <= 0 || !visible(rt.port.at)) return;
       k = 1 - Math.pow(1 - k, 3);
       ctx.beginPath(); path({type: "LineString", coordinates: rt.coords.slice(0, Math.max(2, Math.round(rt.coords.length * k)))}); ctx.stroke();
     });
     // containers on their way, once a route is drawn
     if (!reduce) routes.forEach(function (rt) {
-      if (t < rt.delay + 1800) return;
+      if (t < rt.delay + 1800 || !visible(rt.port.at)) return;
       var f = ((t - rt.delay - 1800) / rt.speed + rt.phase) % 1, at = rt.coords[Math.floor(f * (rt.coords.length - 1))];
       if (!visible(at)) return;
       var p = proj(at);
       ctx.beginPath(); ctx.arc(p[0], p[1], 2.6, 0, 2 * Math.PI); ctx.fillStyle = GREEN; ctx.fill(); ctx.lineWidth = 1; ctx.strokeStyle = "#fff"; ctx.stroke();
     });
-    // markets
-    ctx.font = "600 13px 'Libre Franklin', system-ui, sans-serif";
+    // markets: a dot for each, a name wherever it does not run into another name
+    ctx.font = "600 12px 'Libre Franklin', system-ui, sans-serif";
+    var boxes = [], f0 = visible(FACTORY.at) ? proj(FACTORY.at) : null;
+    if (f0) boxes.push([f0[0] - 70, f0[1] - 28, f0[0] - 4, f0[1] - 4]);
+    function free(b) { for (var i = 0; i < boxes.length; i++) { var o = boxes[i]; if (b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]) return false; } return true; }
     routes.forEach(function (rt) {
       var k = reduce ? 1 : (t - rt.delay) / 1800;
       if (k < 1 || !visible(rt.port.at)) return;
       var p = proj(rt.port.at);
-      ctx.beginPath(); ctx.arc(p[0], p[1], 3.2, 0, 2 * Math.PI); ctx.fillStyle = DOT; ctx.fill();
-      if (rt.port.label && w > 260) { var L = rt.port.label; label(L[0], p[0] + L[1], p[1] + L[2], L[3]); }
+      ctx.beginPath(); ctx.arc(p[0], p[1], 2.8, 0, 2 * Math.PI); ctx.fillStyle = DOT; ctx.fill();
+      if (w < 260) return;
+      var name = FR ? rt.port.fr : rt.port.en, tw = ctx.measureText(name).width, tries = [[6, 4, "left"], [-6, 4, "right"], [0, -9, "center"], [0, 17, "center"]];
+      for (var i = 0; i < tries.length; i++) {
+        var x = p[0] + tries[i][0], y = p[1] + tries[i][1], al = tries[i][2];
+        var x0 = al === "left" ? x : al === "right" ? x - tw : x - tw / 2, b = [x0 - 2, y - 11, x0 + tw + 2, y + 3];
+        if (b[0] < 4 || b[2] > w - 4 || !free(b)) continue;
+        boxes.push(b); label(name, x, y, al); break;
+      }
     });
     // the factory
     if (visible(FACTORY.at)) {

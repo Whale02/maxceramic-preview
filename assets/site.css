@@ -708,3 +708,5 @@ html:not(.js) .globe{display:none}
 }
 @media (prefers-reduced-motion:reduce){.bot-btn,.bot-m{animation:none}.bot,.bot-nudge{transition:none}}
 .bot[hidden]{display:none}
+.ports-lead{margin:0 0 20px;font-size:18px;color:var(--ink)}
+.oem-for{margin:18px 0 20px;color:var(--ink2);max-width:34em}

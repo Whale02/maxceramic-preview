@@ -407,13 +407,13 @@
       nudge: "Quel est votre port ? Je vous envoie les prix.",
       nudgeAt: function (c) { return "Vous importez au " + c + " ? Je vous envoie les prix livrés."; },
       at: function (c, ports) { return "Vous êtes au " + c + " ? Nous livrons des conteneurs 40HQ mixtes" + (ports ? " à " + ports : "") + "."; },
-      sells: "Le T-168 est notre meilleure vente. Le T-410 part dans de nombreux pays.",
+      sells: "Vendus dans 60 pays. Le T-168 est notre meilleure vente. Le T-410 part dans de nombreux pays.",
       before: "Comment commander", beforeQ: "1. Envoyez vos modèles, quantités et votre port. 2. Recevez la pro forma : prix par modèle, FOB Chine ou CIF votre port, et le plan de chargement. 3. Acompte et production dans notre usine. 4. Solde avant le chargement, puis les documents.",
       faq: [["terms", "Acompte, minimum, délai"], ["mix", "Mélanger les modèles"], ["papers", "Documents reçus"], ["fit", "Le bon type de sortie"], ["logo", "Mon logo"]],
       fit: "Chaque fiche modèle donne la sortie : verticale avec sa distance au mur, ou horizontale. Donnez-nous la vôtre, nous trouvons le modèle.", fitLink: "Sortie verticale ou horizontale", fitHref: "insights/s-trap-vs-p-trap-toilets",
       brk: "Demandez à Michael comment votre commande sera emballée et chargée.", brkLink: "Éviter la casse au transport", brkHref: "insights/prevent-sanitary-ware-shipping-breakage",
       real: "Oui. Nous fabriquons des sanitaires à Chaozhou depuis 1992. Visitez l'usine ou notre showroom de Guangzhou.", realLink: "L'usine", realHref: "fr/#factory",
-      papers: "Photos du chargement, connaissement, facture commerciale, liste de colisage et certificat d'origine. Pour le Nigeria, les documents SONCAP.", papersLink: "Ports et documents, Afrique de l'Ouest", papersHref: "fr/marches/afrique-ouest",
+      papers: "Photos du chargement, connaissement, facture commerciale, liste de colisage et certificat d'origine. Pour le Nigeria, les documents SONCAP. Certificats pour certains modèles : SONCAP, SASO, cUPC, WaterMark.", papersLink: "Ports et documents, Afrique de l'Ouest", papersHref: "fr/marches/afrique-ouest",
       terms: "Acompte, puis production. Solde avant le chargement. Michael confirme le minimum et le délai pour votre liste.", termsMsg: "Bonjour Michael, quels sont le minimum, le délai et le paiement pour ma commande ? ",
       logo: "Nous posons votre logo sur la céramique et l'imprimons sur chaque carton.", logoLink: "OEM", logoHref: "fr/insights/private-label-sanitary-ware-oem"
     } : {
@@ -434,13 +434,13 @@
       nudge: "Which port do you ship to? I'll send you prices.",
       nudgeAt: function (c) { return "Importing to " + c + "? I'll send you prices delivered there."; },
       at: function (c, ports) { return "Shipping to " + c + "? We send mixed 40HQ containers" + (ports ? " to " + ports : " there") + "."; },
-      sells: "T-168 is our best seller. T-410 goes to many countries.",
+      sells: "Sold in 60 countries. T-168 is our best seller. T-410 goes to many countries.",
       before: "How to order", beforeQ: "1. Send your models, quantities and port. 2. Get the pro forma: price per model, FOB China or CIF your port, and the loading plan. 3. Deposit and production in our factory. 4. Balance before loading, then the documents.",
       faq: [["terms", "Deposit, minimum, lead time"], ["mix", "Mixing models"], ["papers", "Documents you get"], ["fit", "The right outlet"], ["logo", "My own logo"]],
       fit: "Each model page gives the outlet: S-trap with its distance from the wall, or P-trap. Tell us yours and we match the model.", fitLink: "S-trap or P-trap", fitHref: "insights/s-trap-vs-p-trap-toilets",
       brk: "Ask Michael how your order will be packed and loaded.", brkLink: "Preventing breakage in transit", brkHref: "insights/prevent-sanitary-ware-shipping-breakage",
       real: "Yes. We have made sanitary ware in Chaozhou since 1992. Visit the factory or our Guangzhou showroom.", realLink: "The factory", realHref: "#factory",
-      papers: "Loading photos, bill of lading, commercial invoice, packing list and certificate of origin. For Nigeria, the SONCAP documents.", papersLink: "Ports and papers for West Africa", papersHref: "markets/west-africa-sanitary-ware",
+      papers: "Loading photos, bill of lading, commercial invoice, packing list and certificate of origin. For Nigeria, the SONCAP documents. Certificates for some models: SONCAP, SASO, cUPC, WaterMark.", papersLink: "Ports and papers for West Africa", papersHref: "markets/west-africa-sanitary-ware",
       terms: "Deposit, then production. Balance before loading. Michael confirms the minimum and production time for your list.", termsMsg: "Hello Michael, what are the minimum, lead time and payment for my order? ",
       logo: "We put your logo on the ceramic and print it on every carton.", logoLink: "OEM", logoHref: "solutions/private-label-oem"
     };
