@@ -128,6 +128,28 @@
     io.observe(g);
   })();
 
+  /* More of the page rises into view as it scrolls in (founder, 2026-12-23: "more dynamicness"); lists arrive one by one */
+  if (root.classList.contains("motion")) {
+    $$(".sec-head, .facts-row > div, .ports-copy, .globe, .factory figure, .oem > *, .checks > div, .news-side, .news-panel, .rooms, .contact .people > li, .ask")
+      .forEach(function (el) { if (!el.closest(".hero")) el.classList.add("rise"); });
+    [".cats li", ".grid > li", ".guide-cards > li", ".steps > li", ".ports-list > div"].forEach(function (sel) {
+      $$(sel).forEach(function (el, i) { el.classList.add("rise"); el.style.transitionDelay = ((i % 4) * 0.08).toFixed(2) + "s"; });
+    });
+  }
+  /* Facts row: the small numbers count up once, when they come into view */
+  if (!reduce && "IntersectionObserver" in window) {
+    var cio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return; cio.unobserve(e.target);
+        var el = e.target, end = parseInt(el.textContent, 10), t0 = null;
+        if (!(end > 0) || end > 999) return;
+        (function step(now) { if (t0 === null) t0 = now; var k = Math.min(1, (now - t0) / 1200);
+          el.textContent = String(Math.round(end * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(step); })(performance.now());
+      });
+    });
+    $$(".facts-row dt").forEach(function (dt) { cio.observe(dt); });
+  }
+
   /* Entrances for what starts below the fold; anything already on screen just shows */
   var revealables = $$(".rise, [data-mosaic], .set-pic");
   if ("IntersectionObserver" in window && !reduce) {

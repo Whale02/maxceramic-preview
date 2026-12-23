@@ -193,9 +193,9 @@
   }
   var dragging = false, last = null, raf = 0, running = false, prev = null;
   function loop(now) {
-    // one turn in about 70 seconds, wherever a drag left it; it waits until the routes have drawn
-    if (!dragging && !reduce && prev !== null && t0 !== null && now - t0 > 3200) {
-      rot = [rot[0] + (now - prev) * 0.0052, rot[1] + (TILT - rot[1]) * 0.03];
+    // one turn in about 45 seconds from the start, wherever a drag left it
+    if (!dragging && !reduce && prev !== null && t0 !== null) {
+      rot = [rot[0] + (now - prev) * 0.008, rot[1] + (TILT - rot[1]) * 0.03];
       if (Math.abs(rot[1] - TILT) < 0.2) rot[1] = TILT;
     }
     if (rot[0] > 180) rot[0] -= 360;
