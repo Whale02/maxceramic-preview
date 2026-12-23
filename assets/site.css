@@ -744,3 +744,14 @@ html:not(.js) .globe{display:none}
 .facts-row dt{font-size:clamp(28px,2.6vw,38px);font-weight:700;letter-spacing:-.01em;line-height:1}
 .facts-row dd{margin:6px 0 0;color:var(--ink2);font-size:15px}
 @media (max-width:700px){.facts-row{grid-template-columns:repeat(2,1fr)}}
+/* Product cards in Emily's chat */
+.bot-cards{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 6px;scroll-snap-type:x mandatory;flex:none}
+.bot-card{flex:0 0 136px;background:#fff;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;scroll-snap-align:start;box-shadow:inset 0 0 0 1px var(--line)}
+.bot-card-img{display:block;aspect-ratio:1;background:#fff}
+.bot-card-img img{width:100%;height:100%;object-fit:contain;padding:8px}
+.bot-card-name{display:block;padding:6px 10px 0;color:var(--ink);text-decoration:none;font-size:13px;line-height:1.3}
+.bot-card-name strong{display:block;font-size:15px}
+.bot-card-name span{color:var(--ink2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bot-card-add{margin:8px 10px 10px;border:1px solid var(--green);background:#fff;color:var(--green);border-radius:999px;font:500 13px var(--f);padding:6px 8px;cursor:pointer}
+.bot-card-add:hover{background:var(--green);color:#fff}
+.bot-card-add:disabled{opacity:.6;cursor:default;background:#fff;color:var(--green)}

@@ -403,13 +403,14 @@
       chips: [["quote", "Obtenir un devis"], ["models", "Principaux modèles"], ["container", "Conteneur mixte"], ["before", "Comment commander"], ["visit", "Nous rendre visite"], ["person", "Parler à quelqu'un"]],
       price: "Envoyez vos modèles, quantités et port à Michael. Il vous envoie le prix livré là-bas.",
       priceWa: "Envoyer sur WhatsApp", priceMsg: "Bonjour Michael, merci de me faire un prix :\n",
-      models: "Nos principaux modèles :", all: "Les 430 modèles", allHref: "fr/produits/",
+      models: "Nos principaux modèles :", all: "Les 1 131 modèles", allHref: "fr/produits/",
       catalogue: "Tous les modèles sont en ligne, avec dimensions et photos.", pdf: "Catalogue, PDF (6,9 Mo)", pdfHref: "downloads/maxceramic-catalogue-2023.pdf",
       container: "Un 40HQ peut contenir plusieurs modèles. Faites votre liste et envoyez-la.", containerLink: "Préparer un conteneur", containerHref: "wholesale/mixed-container?lang=fr",
       visit: "Usine : zone industrielle de Feng-er, Chao'an, Chaozhou. Showroom : Hengsheng Building, Huanshi Middle Road, Yuexiu, Guangzhou.",
       visitWa: "Réserver une visite", visitMsg: "Bonjour Michael, je voudrais visiter ",
       person: "Écrivez d'abord à Michael. S'il ne répond pas, à Margaret, puis à Moses.",
-      model: function (m) { return m[0] + " : " + m[1] + ", " + m[2] + "."; }, see: "Voir ", add: "Ajouter à ma liste", added: "Ajouté",
+      model: function (m) { return m[0] + " : " + m[1] + ", " + m[2] + "."; }, see: "Voir ", add: "Ajouter à ma liste", addShort: "+ Ma liste", added: "Ajouté", picks: "Quelques modèles :",
+      needRe: [/WC/, /lavabo|vasque/i, /ensemble/i, /meuble|baignoire|douche/i, /robinet|flexible|bonde|accessoire|raccord/i, /./],
       askPrice: "Demander le prix", askMsg: function (m) { return "Bonjour Michael, je voudrais le prix du " + m + ". Port : "; },
       pass: "Bonne question ! Je la transmets à Michael sur WhatsApp.", passWa: "Envoyer à Michael", passMsg: "Bonjour Michael, ",
       nudge: "Bonjour ! Quel est votre port ? Je vous trouve les prix.", nudgeModel: function (m) { return "Bonjour ! Le prix du " + m + " livré à votre port ?"; }, addedNudge: function (m) { return "Bon choix ! Je vous obtiens un prix pour le " + m + " ?"; },
@@ -438,13 +439,14 @@
       chips: [["quote", "Get a quote"], ["models", "Main models"], ["container", "Mixed container"], ["before", "How to order"], ["visit", "Visit us"], ["person", "Talk to a person"]],
       price: "Send Michael your models, quantities and port. He replies with the price delivered there.",
       priceWa: "Send on WhatsApp", priceMsg: "Hello Michael, please quote:\n",
-      models: "Our main models:", all: "All 430 models", allHref: "products/",
+      models: "Our main models:", all: "All 1,131 models", allHref: "products/",
       catalogue: "Every model is online with its size and photos.", pdf: "Catalogue PDF (6.9 MB)", pdfHref: "downloads/maxceramic-catalogue-2023.pdf",
       container: "One 40HQ can carry several models. Make your list and send it.", containerLink: "Plan a container", containerHref: "wholesale/mixed-container",
       visit: "Factory: Feng-er Industry Area, Chao'an, Chaozhou. Showroom: Hengsheng Building, Huanshi Middle Road, Yuexiu District, Guangzhou.",
       visitWa: "Book a visit", visitMsg: "Hello Michael, I would like to visit ",
       person: "Write to Michael first. If he does not answer, Margaret, then Moses.",
-      model: function (m) { return m[0] + ": " + m[1] + ", " + m[2] + "."; }, see: "See ", add: "Add to quote list", added: "Added",
+      model: function (m) { return m[0] + ": " + m[1] + ", " + m[2] + "."; }, see: "See ", add: "Add to quote list", addShort: "+ Quote list", added: "Added", picks: "A few of them:",
+      needRe: [/WC/, /basin/i, /set/i, /cabinet|bath|shower/i, /tap|hose|waste|connector|accessor|fitting|valve/i, /./],
       askPrice: "Ask the price", askMsg: function (m) { return "Hello Michael, I would like the price of the " + m + ". Port: "; },
       pass: "Good question! I'll pass it to Michael on WhatsApp.", passWa: "Send to Michael", passMsg: "Hello Michael, ",
       nudge: "Hi! Which port do you ship to? I'll get you prices.", nudgeModel: function (m) { return "Hi! Want the " + m + " price delivered to your port?"; }, addedNudge: function (m) { return "Nice choice! Shall I get you a price for the " + m + "?"; },
@@ -528,6 +530,27 @@
       var a = el("a", wa ? "bot-wa" : "bot-a"); a.href = href; if (wa) { a.rel = "noopener"; a.setAttribute("data-wa", ""); a.innerHTML = WA_SVG; }
       a.appendChild(doc.createTextNode(text)); m.appendChild(a); return a;
     }
+    /* Product cards in the chat: photo, model, type, its page and the quote list, as chat sales tools show them */
+    function cards(rows) {
+      var row = el("div", "bot-cards");
+      rows.forEach(function (r) {
+        var c = el("div", "bot-card"), a = el("a", "bot-card-img"); a.href = BASE + r[4];
+        var im = el("img"); im.src = BASE + r[3]; im.alt = r[0] + ", " + r[1]; im.loading = "lazy"; a.appendChild(im); c.appendChild(a);
+        var t = el("a", "bot-card-name"); t.href = BASE + r[4]; t.appendChild(el("strong", null, r[0])); t.appendChild(el("span", null, r[1])); c.appendChild(t);
+        if (api()) {
+          var add = el("button", "bot-card-add", C.addShort); add.type = "button";
+          add.addEventListener("click", function () { try { api().add(r[0]); } catch (_) {} add.textContent = C.added; add.disabled = true; });
+          c.appendChild(add);
+        }
+        row.appendChild(c);
+      });
+      log.appendChild(row); scroll();
+    }
+    function pick(re, n) {
+      var out = [];
+      (window.MC_MODELS || []).some(function (r) { if (re.test(r[1])) out.push(r); return out.length >= n; });
+      return out;
+    }
     function chips(list) {
       var row = el("div", "bot-chips");
       (list || C.chips).forEach(function (c) {
@@ -546,12 +569,8 @@
       if (topic === "price") { m.appendChild(el("p", null, C.price)); link(m, C.priceWa, waHref(WA_MAIN, C.priceMsg + listText() + "\n" + T.port), true); }
       else if (topic === "models") {
         m.appendChild(el("p", null, C.models));
-        var ul = el("ul", "bot-list");
-        MAIN.forEach(function (code) {
-          var hit = (window.MC_MODELS || []).filter(function (r) { return r[0] === code; })[0];
-          var li = el("li"); if (hit) { link(li, hit[0] + ", " + hit[1], BASE + hit[4]); } else li.textContent = code; ul.appendChild(li);
-        });
-        m.appendChild(ul); link(m, C.all, BASE + C.allHref); link(m, C.pdf, BASE + C.pdfHref);
+        cards(MAIN.map(function (code) { return (window.MC_MODELS || []).filter(function (r) { return r[0] === code; })[0]; }).filter(Boolean));
+        var more = say("them"); link(more, C.all, BASE + C.allHref); link(more, C.pdf, BASE + C.pdfHref);
       }
       else if (topic === "before") { m.appendChild(el("p", null, C.beforeQ)); link(m, C.priceWa, waHref(WA_MAIN, C.priceMsg + listText() + "\n" + T.port), true); scroll(); chips(C.faq); return; }
       else if (topic === "fit") { m.appendChild(el("p", null, C.fit)); link(m, C.fitLink, BASE + C.fitHref); }
@@ -568,13 +587,8 @@
       else if (topic === "model") {
         var r = text;
         m.appendChild(el("p", null, C.model(r)));
-        link(m, C.see + r[0], BASE + r[4]);
-        if (api()) {
-          var add = el("button", "bot-a", C.add); add.type = "button";
-          add.addEventListener("click", function () { try { api().add(r[0]); } catch (_) {} add.textContent = C.added; add.disabled = true; });
-          m.appendChild(add);
-        }
-        link(m, C.askPrice, waHref(WA_MAIN, C.askMsg(r[0])), true);
+        cards([r]);
+        var pm = say("them"); link(pm, C.askPrice, waHref(WA_MAIN, C.askMsg(r[0])), true);
       }
       else { m.appendChild(el("p", null, C.pass)); link(m, C.passWa, waHref(WA_MAIN, C.passMsg + text), true); }
       scroll();
@@ -607,6 +621,11 @@
     }
     function startFlow() { flow = {i: 0, a: {}}; flowAsk(); }
     function flowAnswer(v) {
+      if (flow.i === 0) {
+        var k = C.steps[0][2].indexOf(v);
+        var rows = pick(k > -1 ? C.needRe[k] : /./, 4);
+        if (rows.length) { say("them", C.picks); cards(rows); }
+      }
       flow.a[C.steps[flow.i][0]] = v; flow.i++;
       if (flow.i < C.steps.length) { flowAsk(); return; }
       var a = flow.a, rows = [], list = items().map(function (it) { return it.model + (it.qty ? " × " + it.qty : ""); });
@@ -630,7 +649,12 @@
           if (topic && topic.indexOf("q:") === 0 && flow) { flowAnswer(topic.slice(2)); return; }
           if (topic === "menu") { flow = null; chips(); return; }
           if (topic === "quote" || topic === "price") { startFlow(); return; }
-          if (!topic && flow) { flowAnswer(text); return; }
+          if (!topic && flow) {
+            // a model number typed mid-way gets its card, then the same question again
+            var mid = findModel(text);
+            if (mid) { reply("model", mid); flowAsk(); return; }
+            flowAnswer(text); return;
+          }
           if (topic) { reply(topic); return; }
           var hit = findModel(text);
           if (hit) reply("model", hit); else if (topicOf(text) === "price") startFlow(); else reply(topicOf(text), text);
@@ -663,6 +687,12 @@
     x.addEventListener("click", close);
     doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && !box.hidden) close(); });
 
+    // a bubble that has faded leaves the page, so nobody can tab to it
+    function hideNudge() {
+      var n = nudgeEl; if (!n) return;
+      n.classList.remove("show"); nudgeEl = null;
+      setTimeout(function () { n.remove(); }, 300);
+    }
     addEventListener("mc:added", function (e) {
       if (!box.hidden || !e.detail) return;
       if (nudgeEl) nudgeEl.remove();
@@ -671,7 +701,7 @@
       nudgeEl.addEventListener("click", function () { open(); });
       doc.body.appendChild(nudgeEl);
       requestAnimationFrame(function () { requestAnimationFrame(function () { if (nudgeEl) nudgeEl.classList.add("show"); }); });
-      setTimeout(function () { if (nudgeEl) nudgeEl.classList.remove("show"); }, 9000);
+      setTimeout(hideNudge, 9000);
     });
     // once per visit, after 8 seconds or halfway down the page and never over the banner, a one-line bubble beside the launcher
     var nudgeEl = null, seen;
@@ -689,7 +719,7 @@
       nudgeEl.addEventListener("click", open);
       doc.body.appendChild(nudgeEl);
       requestAnimationFrame(function () { requestAnimationFrame(function () { if (nudgeEl) nudgeEl.classList.add("show"); }); });
-      setTimeout(function () { if (nudgeEl) { nudgeEl.classList.remove("show"); } }, 12000);
+      setTimeout(hideNudge, 12000);
     }
     var t;
     function start() { t = setTimeout(nudge, 8000); }
