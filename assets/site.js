@@ -132,7 +132,7 @@
   if (root.classList.contains("motion")) {
     $$(".sec-head, .facts-row > div, .ports-copy, .globe, .factory figure, .oem > *, .checks > div, .news-side, .news-panel, .rooms, .contact .people > li, .ask")
       .forEach(function (el) { if (!el.closest(".hero")) el.classList.add("rise"); });
-    [".cats li", ".grid > li", ".guide-cards > li", ".steps > li", ".ports-list > div"].forEach(function (sel) {
+    [".cats li", "#range .grid > li", ".guide-cards > li", ".steps > li", ".ports-list > div"].forEach(function (sel) {
       $$(sel).forEach(function (el, i) { el.classList.add("rise"); el.style.transitionDelay = ((i % 4) * 0.08).toFixed(2) + "s"; });
     });
   }
