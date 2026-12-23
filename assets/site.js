@@ -391,8 +391,16 @@
   (function assistant() {
     var C = FR ? {
       name: "Assistant MaxCeramic", open: "Ouvrir l'assistant", close: "Fermer", msg: "Message", send: "Envoyer",
-      hi: "Bonjour. Comment puis-je vous aider ?",
-      chips: [["price", "Prix livré à mon port"], ["models", "Principaux modèles"], ["container", "Conteneur mixte"], ["before", "Comment commander"], ["visit", "Nous rendre visite"], ["person", "Parler à quelqu'un"]],
+      hi: "Bonjour. Quelques questions et Michael vous fait un devis.",
+      steps: [["need", "Que vous faut-il ?", ["WC", "Lavabos", "Ensembles salle de bain", "Meubles, baignoires, douches", "Robinets et accessoires", "Un conteneur mixte"]],
+              ["qty", "Quelle quantité ?", ["Un 40HQ", "Un 20GP", "Plusieurs conteneurs", "Moins d'un conteneur", "Je ne sais pas encore"]],
+              ["port", "Quel port ou quelle ville ?", ["Je ne sais pas encore"]],
+              ["when", "Pour quand ?", ["Ce mois-ci", "Dans 1 à 3 mois", "Plus tard", "Je compare les prix"]],
+              ["who", "Vous achetez pour :", ["Import et gros", "Mon magasin", "Un projet ou un hôtel", "Mon propre bâtiment"]]],
+      labels: {need: "Produits", qty: "Quantité", port: "Port", when: "Pour quand", who: "Pour", list: "Modèles"},
+      other: "Autre question", summary: "Voici votre demande pour Michael :", waSend: "Envoyer à Michael sur WhatsApp", mailSend: "Envoyer par e-mail",
+      quoteHead: "Bonjour Michael, je voudrais un devis.", mailSubj: "Demande de devis",
+      chips: [["quote", "Obtenir un devis"], ["models", "Principaux modèles"], ["container", "Conteneur mixte"], ["before", "Comment commander"], ["visit", "Nous rendre visite"], ["person", "Parler à quelqu'un"]],
       price: "Envoyez vos modèles, quantités et port à Michael. Il vous envoie le prix livré là-bas.",
       priceWa: "Envoyer sur WhatsApp", priceMsg: "Bonjour Michael, merci de me faire un prix :\n",
       models: "Nos principaux modèles :", all: "Les 430 modèles", allHref: "fr/produits/",
@@ -418,8 +426,16 @@
       logo: "Nous posons votre logo sur la céramique et l'imprimons sur chaque carton.", logoLink: "OEM", logoHref: "fr/insights/private-label-sanitary-ware-oem"
     } : {
       name: "MaxCeramic assistant", open: "Open the assistant", close: "Close", msg: "Message", send: "Send",
-      hi: "Hello. What can I help with?",
-      chips: [["price", "Price to my port"], ["models", "Main models"], ["container", "Mixed container"], ["before", "How to order"], ["visit", "Visit us"], ["person", "Talk to a person"]],
+      hi: "Hello. A few questions and Michael can quote you.",
+      steps: [["need", "What do you need?", ["WCs", "Basins", "Bathroom sets", "Cabinets, baths, showers", "Taps and fittings", "A mixed container"]],
+              ["qty", "How much?", ["One 40HQ", "One 20GP", "Several containers", "Less than a container", "Not sure yet"]],
+              ["port", "Which port or city?", ["Not sure yet"]],
+              ["when", "When do you need the goods?", ["This month", "In 1 to 3 months", "Later", "Just comparing prices"]],
+              ["who", "You buy for:", ["Import and wholesale", "My shop", "A project or hotel", "My own building"]]],
+      labels: {need: "Products", qty: "Quantity", port: "Port", when: "When", who: "Buying for", list: "Models"},
+      other: "Something else", summary: "Here is your request for Michael:", waSend: "Send to Michael on WhatsApp", mailSend: "Send by email",
+      quoteHead: "Hello Michael, I would like a quote.", mailSubj: "Quote request",
+      chips: [["quote", "Get a quote"], ["models", "Main models"], ["container", "Mixed container"], ["before", "How to order"], ["visit", "Visit us"], ["person", "Talk to a person"]],
       price: "Send Michael your models, quantities and port. He replies with the price delivered there.",
       priceWa: "Send on WhatsApp", priceMsg: "Hello Michael, please quote:\n",
       models: "Our main models:", all: "All 430 models", allHref: "products/",
@@ -503,7 +519,9 @@
     root.classList.add("has-bot");
 
     function scroll() { log.scrollTop = log.scrollHeight; }
-    function say(who, text) { var m = el("div", "bot-m " + who); if (text) m.appendChild(el("p", null, text)); log.appendChild(m); scroll(); return m; }
+    function say(who, text) {
+      if (who === "me") $$(".bot-chips button", log).forEach(function (b) { b.disabled = true; });
+      var m = el("div", "bot-m " + who); if (text) m.appendChild(el("p", null, text)); log.appendChild(m); scroll(); return m; }
     function link(m, text, href, wa) {
       var a = el("a", wa ? "bot-wa" : "bot-a"); a.href = href; if (wa) { a.rel = "noopener"; a.setAttribute("data-wa", ""); a.innerHTML = WA_SVG; }
       a.appendChild(doc.createTextNode(text)); m.appendChild(a); return a;
@@ -575,15 +593,45 @@
       if (/model|toilet|wc|basin|sink|lavabo|vasque|modèle/.test(t)) return "models";
       return "";
     }
+    /* The quote: the questions a sales desk needs before it can price (product, quantity, port, timing, buyer),
+       one at a time, then everything in one WhatsApp message so Michael does not ask again. */
+    var flow = null;
+    function portsOf(text) { return String(text || "").replace(/\([^)]*\)/g, "").split(",").map(function (x) { return x.trim(); }).filter(Boolean); }
+    function flowAsk() {
+      var st = C.steps[flow.i], opts = st[2].slice();
+      if (st[0] === "port" && market) opts = portsOf(market[3]).concat(opts);
+      say("them", st[1]);
+      chips(opts.map(function (o) { return ["q:" + o, o]; }).concat(flow.i === 0 ? [["menu", C.other]] : []));
+    }
+    function startFlow() { flow = {i: 0, a: {}}; flowAsk(); }
+    function flowAnswer(v) {
+      flow.a[C.steps[flow.i][0]] = v; flow.i++;
+      if (flow.i < C.steps.length) { flowAsk(); return; }
+      var a = flow.a, rows = [], list = items().map(function (it) { return it.model + (it.qty ? " × " + it.qty : ""); });
+      flow = null;
+      var colon = FR ? " : " : ": ";
+      C.steps.forEach(function (st) { if (a[st[0]]) rows.push(C.labels[st[0]] + colon + a[st[0]]); });
+      if (list.length) rows.push(C.labels.list + colon + list.join(", "));
+      var m = say("them", C.summary), ul = el("ul", "bot-sum");
+      rows.forEach(function (r) { ul.appendChild(el("li", null, r)); }); m.appendChild(ul);
+      var text = C.quoteHead + "\n" + rows.join("\n");
+      link(m, C.waSend, waHref(WA_MAIN, text), true);
+      link(m, C.mailSend, "mailto:sales@maxceramic.com?subject=" + encodeURIComponent(C.mailSubj) + "&body=" + encodeURIComponent(text));
+      scroll(); chips(C.chips.filter(function (c) { return c[0] !== "quote"; }));
+    }
     function ask(text, topic) {
       say("me", text);
       var dots = say("them typing"); dots.innerHTML = "<i></i><i></i><i></i>";
       models(function () {
         setTimeout(function () {
           dots.remove();
+          if (topic && topic.indexOf("q:") === 0 && flow) { flowAnswer(topic.slice(2)); return; }
+          if (topic === "menu") { flow = null; chips(); return; }
+          if (topic === "quote" || topic === "price") { startFlow(); return; }
+          if (!topic && flow) { flowAnswer(text); return; }
           if (topic) { reply(topic); return; }
           var hit = findModel(text);
-          if (hit) reply("model", hit); else reply(topicOf(text), text);
+          if (hit) reply("model", hit); else if (topicOf(text) === "price") startFlow(); else reply(topicOf(text), text);
         }, reduce ? 0 : 650);
       });
     }
@@ -596,9 +644,10 @@
       if (nudgeEl) { nudgeEl.remove(); nudgeEl = null; }
       box.hidden = false; btn.setAttribute("aria-expanded", "true"); root.classList.add("bot-open");
       if (!started) {
-        started = true; say("them", C.hi);
-        if (market) say("them", C.at(place, market[3]) + " " + C.sells); else say("them", C.sells);
-        chips();
+        started = true;
+        say("them", market ? C.at(place, market[3]) + " " + C.sells : C.sells);
+        say("them", C.hi);
+        startFlow();
       }
       requestAnimationFrame(function () { box.classList.add("show"); });
       if (matchMedia("(pointer:fine)").matches) input.focus();
